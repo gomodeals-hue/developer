@@ -35,7 +35,7 @@ export default function AdBannerCarousel() {
   const cardHeight = isSingle ? 'h-[260px] sm:h-[320px] md:h-[380px]' : 'h-[220px] sm:h-[260px] md:h-[300px]';
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-8">
+    <section className="w-full max-w-[1680px] mx-auto px-3.5 sm:px-6 lg:px-10 xl:px-12 mt-10 mb-8">
       {/* Optional subtle section indicator when multiple banners exist */}
       {banners.length > 1 && (
         <div className="flex items-center justify-between mb-4 px-1">

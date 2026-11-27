@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, User, Phone, Calendar, ArrowRight, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
+import { Mail, Lock, User, Phone, Calendar, ArrowRight, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { motion } from 'framer-motion';
-import '../../styles/auth.css';
 import { useShop } from '../../context/ShopContext';
 import { useAuth } from '../../context/AuthContext';
 import * as authService from '../../services/authService';
+import gmdLogo from '../../assets/GMD_Logo.png';
 
 const RegisterPage = () => {
     const { t } = useShop();
@@ -78,8 +78,8 @@ const RegisterPage = () => {
                 }
             } catch (err) {
                 console.error("REGISTER ERROR:", err);
-                setErrors({ 
-                    submit: err.response?.data?.message || 'Registration failed. Please check your information.' 
+                setErrors({
+                    submit: err.response?.data?.message || 'Registration failed. Please check your information.'
                 });
             } finally {
                 setLoading(false);
@@ -88,182 +88,228 @@ const RegisterPage = () => {
     };
 
     return (
-        <div className="min-h-screen auth-bg flex items-center justify-center py-12 px-4">
-            <div className="auth-card max-w-lg w-full bg-white border border-orange-100 p-8 sm:p-10 shadow-xl rounded-sm">
-                <motion.div 
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="text-center mb-8"
-                >
-                    <span className="text-[10px] uppercase tracking-[0.4em] text-orange-600/80 block mb-2 font-bold">GoMo Deals</span>
-                    <h2 className="text-3xl sm:text-4xl font-serif italic text-orange-950 font-normal mb-2">Create Account</h2>
-                    <p className="text-orange-950/60 text-[9px] uppercase tracking-[0.18em] font-bold max-w-xs mx-auto leading-relaxed">
-                        Join GoMo Deals & unlock exclusive member privileges
-                    </p>
-                </motion.div>
+        <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-white">
+            {/* LEFT PANEL: Clean Editorial Registration Form */}
+            <div className="flex flex-col justify-between p-5 sm:p-10 lg:p-12 bg-white">
+                {/* Top Bar */}
+                <div className="flex items-center justify-between">
+                    <Link
+                        to="/"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 hover:text-stone-950 transition-colors py-1.5"
+                    >
+                        <ArrowLeft size={14} />
+                        <span>{t("back_to_home", "Back")}</span>
+                    </Link>
+                    <Link to="/" className="focus:outline-none">
+                        <img src={gmdLogo} alt="GoMo Deals" className="h-9 sm:h-10 w-auto object-contain" />
+                    </Link>
+                    <div className="w-12" />
+                </div>
 
-                {errors.submit && (
-                    <div className="p-4 mb-6 bg-rose-50 border border-rose-200 text-rose-800 text-center">
-                        <p className="text-xs font-serif italic text-orange-950 leading-tight">
-                            {errors.submit}
+                {/* Form Container */}
+                <div className="max-w-lg w-full mx-auto my-auto py-6 sm:py-8">
+                    <motion.div
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.4 }}
+                        className="mb-6"
+                    >
+                        <h1 className="font-serif text-3xl sm:text-4xl text-stone-950 font-normal tracking-tight mb-1.5">
+                            Create Account
+                        </h1>
+                        <p className="text-xs sm:text-sm text-stone-500 font-medium">
+                            Join GoMo Deals &amp; unlock exclusive member privileges
+                        </p>
+                    </motion.div>
+
+                    {errors.submit && (
+                        <div className="p-3.5 mb-5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800">
+                            <p className="text-xs font-medium text-rose-900 leading-snug">
+                                {errors.submit}
+                            </p>
+                        </div>
+                    )}
+
+                    <motion.form
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.4, delay: 0.08 }}
+                        onSubmit={handleSubmit}
+                        className="space-y-4"
+                    >
+                        {/* Full Name */}
+                        <div>
+                            <label className="text-xs font-semibold text-stone-700 block mb-1.5">Full Name *</label>
+                            <div className="relative">
+                                <User className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" size={16} />
+                                <input
+                                    type="text"
+                                    required
+                                    value={formData.fullName}
+                                    onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                                    placeholder="Alexander Hamilton"
+                                    className={`w-full h-11 pl-10 pr-4 rounded-xl bg-stone-50 border ${errors.fullName ? 'border-red-500' : 'border-stone-200'} focus:border-[#f76e28] focus:bg-white outline-none transition-all text-sm text-stone-900 placeholder:text-stone-400`}
+                                />
+                            </div>
+                            {errors.fullName && <p className="text-[11px] text-red-600 font-semibold mt-1">{errors.fullName}</p>}
+                        </div>
+
+                        {/* Email & Phone */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label className="text-xs font-semibold text-stone-700 block mb-1.5">Email Address *</label>
+                                <div className="relative">
+                                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" size={16} />
+                                    <input
+                                        type="email"
+                                        required
+                                        value={formData.email}
+                                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                        placeholder="alex@example.com"
+                                        className={`w-full h-11 pl-10 pr-4 rounded-xl bg-stone-50 border ${errors.email ? 'border-red-500' : 'border-stone-200'} focus:border-[#f76e28] focus:bg-white outline-none transition-all text-sm text-stone-900 placeholder:text-stone-400`}
+                                    />
+                                </div>
+                                {errors.email && <p className="text-[11px] text-red-600 font-semibold mt-1">{errors.email}</p>}
+                            </div>
+
+                            <div>
+                                <label className="text-xs font-semibold text-stone-700 block mb-1.5">Phone Number *</label>
+                                <div className="relative">
+                                    <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" size={16} />
+                                    <input
+                                        type="tel"
+                                        required
+                                        value={formData.phone}
+                                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                                        placeholder="+91 98765 43210"
+                                        className={`w-full h-11 pl-10 pr-4 rounded-xl bg-stone-50 border ${errors.phone ? 'border-red-500' : 'border-stone-200'} focus:border-[#f76e28] focus:bg-white outline-none transition-all text-sm text-stone-900 placeholder:text-stone-400`}
+                                    />
+                                </div>
+                                {errors.phone && <p className="text-[11px] text-red-600 font-semibold mt-1">{errors.phone}</p>}
+                            </div>
+                        </div>
+
+                        {/* DOB & Gender */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label className="text-xs font-semibold text-stone-700 block mb-1.5">Date of Birth</label>
+                                <div className="relative">
+                                    <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" size={16} />
+                                    <input
+                                        type="date"
+                                        value={formData.dateOfBirth}
+                                        onChange={(e) => setFormData({ ...formData, dateOfBirth: e.target.value })}
+                                        className="w-full h-11 pl-10 pr-4 rounded-xl bg-stone-50 border border-stone-200 focus:border-[#f76e28] focus:bg-white outline-none transition-all text-sm text-stone-900"
+                                    />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label className="text-xs font-semibold text-stone-700 block mb-1.5">Gender</label>
+                                <select
+                                    value={formData.gender}
+                                    onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
+                                    className="w-full h-11 px-3.5 rounded-xl bg-stone-50 border border-stone-200 focus:border-[#f76e28] focus:bg-white outline-none transition-all text-sm text-stone-900"
+                                >
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Prefer not to say</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        {/* Password & Confirm */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label className="text-xs font-semibold text-stone-700 block mb-1.5">Password *</label>
+                                <div className="relative">
+                                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" size={16} />
+                                    <input
+                                        type={showPassword ? "text" : "password"}
+                                        required
+                                        value={formData.password}
+                                        onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                                        placeholder="Min. 8 chars"
+                                        className={`w-full h-11 pl-10 pr-10 rounded-xl bg-stone-50 border ${errors.password ? 'border-red-500' : 'border-stone-200'} focus:border-[#f76e28] focus:bg-white outline-none transition-all text-sm text-stone-900 placeholder:text-stone-400`}
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowPassword(!showPassword)}
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-800 cursor-pointer"
+                                        aria-label={showPassword ? "Hide password" : "Show password"}
+                                    >
+                                        {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                                    </button>
+                                </div>
+                                {errors.password && <p className="text-[11px] text-red-600 font-semibold mt-1">{errors.password}</p>}
+                            </div>
+
+                            <div>
+                                <label className="text-xs font-semibold text-stone-700 block mb-1.5">Confirm Password *</label>
+                                <div className="relative">
+                                    <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" size={16} />
+                                    <input
+                                        type={showPassword ? "text" : "password"}
+                                        required
+                                        value={formData.confirmPassword}
+                                        onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                                        placeholder="Repeat password"
+                                        className={`w-full h-11 pl-10 pr-4 rounded-xl bg-stone-50 border ${errors.confirmPassword ? 'border-red-500' : 'border-stone-200'} focus:border-[#f76e28] focus:bg-white outline-none transition-all text-sm text-stone-900 placeholder:text-stone-400`}
+                                    />
+                                </div>
+                                {errors.confirmPassword && <p className="text-[11px] text-red-600 font-semibold mt-1">{errors.confirmPassword}</p>}
+                            </div>
+                        </div>
+
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className={`w-full h-12 mt-2 rounded-xl bg-stone-950 hover:bg-[#f76e28] text-white text-sm font-bold transition-all duration-200 shadow-sm flex items-center justify-center gap-2 group cursor-pointer ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
+                        >
+                            <span>{loading ? 'Creating Account...' : 'Create Account'}</span>
+                            {!loading && <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />}
+                        </button>
+                    </motion.form>
+
+                    <div className="mt-6 text-center">
+                        <p className="text-xs sm:text-sm text-stone-500 font-medium">
+                            Already have an account?{' '}
+                            <Link to="/login" className="text-stone-950 font-bold hover:text-[#f76e28] underline underline-offset-4 transition-colors">
+                                Sign In
+                            </Link>
                         </p>
                     </div>
-                )}
+                </div>
 
-                <motion.form 
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.1 }}
-                    onSubmit={handleSubmit} 
-                    className="space-y-4"
-                >
-                    {/* Full Name */}
-                    <div className="space-y-1">
-                        <label className="text-[9px] uppercase tracking-[0.25em] font-bold text-orange-950/70">Full Name *</label>
-                        <div className="relative">
-                            <User className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-950/45" size={16} strokeWidth={1.5} />
-                            <input 
-                                type="text"
-                                required
-                                value={formData.fullName}
-                                onChange={(e) => setFormData({...formData, fullName: e.target.value})}
-                                placeholder="Alexander Hamilton"
-                                className={`w-full pl-12 pr-4 py-3 bg-[#faf8f5] border ${errors.fullName ? 'border-red-500' : 'border-orange-200/60'} focus:border-orange-950 focus:bg-white outline-none transition-all text-xs tracking-wider text-orange-950 placeholder-orange-950/30`}
-                            />
-                        </div>
-                        {errors.fullName && <p className="text-[9px] text-red-500 uppercase font-bold mt-0.5">{errors.fullName}</p>}
-                    </div>
+                <div className="text-center lg:text-left text-[11px] text-stone-400 font-medium">
+                    &copy; {new Date().getFullYear()} GoMo Deals. All rights reserved.
+                </div>
+            </div>
 
-                    {/* Email & Phone */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="space-y-1">
-                            <label className="text-[9px] uppercase tracking-[0.25em] font-bold text-orange-950/70">Email Address *</label>
-                            <div className="relative">
-                                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-950/45" size={16} strokeWidth={1.5} />
-                                <input 
-                                    type="email"
-                                    required
-                                    value={formData.email}
-                                    onChange={(e) => setFormData({...formData, email: e.target.value})}
-                                    placeholder="alex@example.com"
-                                    className={`w-full pl-12 pr-4 py-3 bg-[#faf8f5] border ${errors.email ? 'border-red-500' : 'border-orange-200/60'} focus:border-orange-950 focus:bg-white outline-none transition-all text-xs tracking-wider text-orange-950 placeholder-orange-950/30`}
-                                />
-                            </div>
-                            {errors.email && <p className="text-[9px] text-red-500 uppercase font-bold mt-0.5">{errors.email}</p>}
-                        </div>
+            {/* RIGHT PANEL: Full-Bleed Editorial Visual */}
+            <div className="hidden lg:flex relative overflow-hidden bg-[#c2410c] text-white flex-col justify-between p-12">
+                <img
+                    src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=1200&auto=format&fit=crop&q=85"
+                    alt="GoMo Deals Membership"
+                    className="absolute inset-0 w-full h-full object-cover object-center mix-blend-multiply opacity-85"
+                />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#f76e28]/60 via-[#b84209]/50 to-stone-950/75" />
 
-                        <div className="space-y-1">
-                            <label className="text-[9px] uppercase tracking-[0.25em] font-bold text-orange-950/70">Phone Number *</label>
-                            <div className="relative">
-                                <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-950/45" size={16} strokeWidth={1.5} />
-                                <input 
-                                    type="tel"
-                                    required
-                                    value={formData.phone}
-                                    onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                                    placeholder="+91 98765 43210"
-                                    className={`w-full pl-12 pr-4 py-3 bg-[#faf8f5] border ${errors.phone ? 'border-red-500' : 'border-orange-200/60'} focus:border-orange-950 focus:bg-white outline-none transition-all text-xs tracking-wider text-orange-950 placeholder-orange-950/30`}
-                                />
-                            </div>
-                            {errors.phone && <p className="text-[9px] text-red-500 uppercase font-bold mt-0.5">{errors.phone}</p>}
-                        </div>
-                    </div>
+                <div className="relative z-10 flex items-center justify-between text-xs font-semibold tracking-wider uppercase text-white/90 border-b border-white/20 pb-4">
+                    <span>GoMo Deals</span>
+                    <span>VIP Membership</span>
+                </div>
 
-                    {/* DOB & Gender */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="space-y-1">
-                            <label className="text-[9px] uppercase tracking-[0.25em] font-bold text-orange-950/70">Date of Birth</label>
-                            <div className="relative">
-                                <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-950/45" size={16} strokeWidth={1.5} />
-                                <input 
-                                    type="date"
-                                    value={formData.dateOfBirth}
-                                    onChange={(e) => setFormData({...formData, dateOfBirth: e.target.value})}
-                                    className="w-full pl-12 pr-4 py-3 bg-[#faf8f5] border border-orange-200/60 focus:border-orange-950 focus:bg-white outline-none transition-all text-xs tracking-wider text-orange-950"
-                                />
-                            </div>
-                        </div>
-
-                        <div className="space-y-1">
-                            <label className="text-[9px] uppercase tracking-[0.25em] font-bold text-orange-950/70">Gender</label>
-                            <select 
-                                value={formData.gender}
-                                onChange={(e) => setFormData({...formData, gender: e.target.value})}
-                                className="w-full px-4 py-3 bg-[#faf8f5] border border-orange-200/60 focus:border-orange-950 focus:bg-white outline-none transition-all text-xs tracking-wider text-orange-950"
-                            >
-                                <option value="">Select Gender</option>
-                                <option value="male">Male</option>
-                                <option value="female">Female</option>
-                                <option value="other">Prefer not to say</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    {/* Password & Confirm */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="space-y-1">
-                            <label className="text-[9px] uppercase tracking-[0.25em] font-bold text-orange-950/70">Password *</label>
-                            <div className="relative">
-                                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-950/45" size={16} strokeWidth={1.5} />
-                                <input 
-                                    type={showPassword ? "text" : "password"}
-                                    required
-                                    value={formData.password}
-                                    onChange={(e) => setFormData({...formData, password: e.target.value})}
-                                    placeholder="Min. 8 chars"
-                                    className={`w-full pl-12 pr-10 py-3 bg-[#faf8f5] border ${errors.password ? 'border-red-500' : 'border-orange-200/60'} focus:border-orange-950 focus:bg-white outline-none transition-all text-xs tracking-wider text-orange-950 placeholder-orange-950/30`}
-                                />
-                                <button 
-                                    type="button" 
-                                    onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-orange-950/45 hover:text-orange-950"
-                                >
-                                    {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
-                                </button>
-                            </div>
-                            {errors.password && <p className="text-[9px] text-red-500 uppercase font-bold mt-0.5">{errors.password}</p>}
-                        </div>
-
-                        <div className="space-y-1">
-                            <label className="text-[9px] uppercase tracking-[0.25em] font-bold text-orange-950/70">Confirm Password *</label>
-                            <div className="relative">
-                                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-orange-950/45" size={16} strokeWidth={1.5} />
-                                <input 
-                                    type={showPassword ? "text" : "password"}
-                                    required
-                                    value={formData.confirmPassword}
-                                    onChange={(e) => setFormData({...formData, confirmPassword: e.target.value})}
-                                    placeholder="Repeat password"
-                                    className={`w-full pl-12 pr-4 py-3 bg-[#faf8f5] border ${errors.confirmPassword ? 'border-red-500' : 'border-orange-200/60'} focus:border-orange-950 focus:bg-white outline-none transition-all text-xs tracking-wider text-orange-950 placeholder-orange-950/30`}
-                                />
-                            </div>
-                            {errors.confirmPassword && <p className="text-[9px] text-red-500 uppercase font-bold mt-0.5">{errors.confirmPassword}</p>}
-                        </div>
-                    </div>
-
-                    <button 
-                        type="submit"
-                        disabled={loading}
-                        className={`w-full mt-4 py-4 bg-orange-950 text-white text-[9px] uppercase tracking-[0.4em] font-black hover:bg-orange-900 transition-all duration-300 shadow-[0_8px_30px_rgba(67,23,5,0.12)] flex items-center justify-center gap-3 cursor-pointer ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
-                    >
-                        {loading ? 'CREATING ACCOUNT...' : 'REGISTER & CONTINUE'}
-                        {!loading && <ArrowRight size={14} strokeWidth={2} />}
-                    </button>
-                </motion.form>
-
-                <div className="mt-6 text-center">
-                    <p className="text-orange-950/60 text-[10px] tracking-wider uppercase font-bold">
-                        Already have an account? {' '}
-                        <Link to="/login" className="text-orange-950 font-black border-b border-orange-950/30 pb-0.5 hover:border-orange-950 hover:text-orange-600 transition-all uppercase text-[10px] tracking-widest ml-1.5">
-                            Sign In
-                        </Link>
+                <div className="relative z-10 max-w-md my-auto">
+                    <p className="text-2xl xl:text-3xl font-normal leading-snug tracking-tight text-white">
+                        Unlock early access to flash drops, verified local artisans, and seamless doorstep delivery.
                     </p>
-                    <p className="mt-4">
-                        <Link to="/" className="text-orange-700 hover:text-orange-900 text-xs uppercase tracking-wider font-semibold">
-                            &larr; Back to Home
-                        </Link>
-                    </p>
+                </div>
+
+                <div className="relative z-10 flex items-center justify-between text-xs font-medium text-white/80 border-t border-white/20 pt-4">
+                    <span>100% Genuine Certified Catalog</span>
+                    <span>Est. 2026</span>
                 </div>
             </div>
         </div>

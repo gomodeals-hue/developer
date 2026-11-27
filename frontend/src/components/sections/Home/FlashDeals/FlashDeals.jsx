@@ -52,15 +52,15 @@ export default function FlashDeals() {
   const formatNumber = (num) => String(num).padStart(2, '0');
 
   return (
-    <section id="deals-section" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <section id="deals-section" className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-12 sm:py-16 lg:py-24">
       {/* Top Bar: Title & Countdown */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-stone-200">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-stone-200">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-widest text-stone-500 block mb-1">
+          <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#f76e28] block mb-0.5">
             Limited Daily Drop
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-stone-950">
-            Deals of the Day
+          <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-stone-950">
+            Today&apos;s Best Deals For You!
           </h2>
           <p className="text-stone-500 text-xs sm:text-sm mt-1">
             Handpicked savings on high-demand essentials. Refreshed every 24 hours.
@@ -68,29 +68,29 @@ export default function FlashDeals() {
         </div>
 
         {/* Minimalist Countdown Clock */}
-        <div className="flex items-center gap-3">
-          <Clock size={16} className="text-stone-500 shrink-0" />
-          <span className="text-xs font-bold text-stone-500">
-            Ends In:
+        <div className="flex items-center gap-2.5 self-start sm:self-auto bg-[#faf6f0] px-3 py-1.5 rounded-full border border-stone-200/80">
+          <Clock size={14} className="text-[#f76e28] shrink-0" />
+          <span className="text-[11px] font-bold text-stone-600">
+            Ends in
           </span>
-          <div className="flex items-center gap-1.5 font-mono font-bold text-sm text-stone-900">
-            <span className="bg-stone-50 w-9 h-8 rounded-lg border border-stone-200 text-stone-900 flex items-center justify-center tabular-nums">
+          <div className="flex items-center gap-1 font-mono font-bold text-xs sm:text-sm text-stone-900">
+            <span className="bg-white px-2 py-0.5 rounded-md border border-stone-200 text-stone-900 tabular-nums">
               {formatNumber(timeLeft.hours)}
             </span>
             <span className="text-stone-400 font-bold">:</span>
-            <span className="bg-stone-50 w-9 h-8 rounded-lg border border-stone-200 text-stone-900 flex items-center justify-center tabular-nums">
+            <span className="bg-white px-2 py-0.5 rounded-md border border-stone-200 text-stone-900 tabular-nums">
               {formatNumber(timeLeft.minutes)}
             </span>
             <span className="text-stone-400 font-bold">:</span>
-            <span className="bg-stone-50 w-9 h-8 rounded-lg border border-stone-200 text-stone-900 flex items-center justify-center tabular-nums">
+            <span className="bg-white px-2 py-0.5 rounded-md border border-stone-200 text-stone-900 tabular-nums">
               {formatNumber(timeLeft.seconds)}
             </span>
           </div>
         </div>
       </div>
 
-      {/* 4-Column Minimal Product Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-8">
+      {/* Responsive Product Grid: 2-Column Compact on Mobile, 4-Column on Desktop */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 pt-6">
         {dealProducts.map((product, idx) => {
           const productId = product.product_id || product.id;
           const originalPrice = product.original_price || product.mrp || Math.round(Number(product.price) * 1.35);
@@ -104,11 +104,11 @@ export default function FlashDeals() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.25, delay: idx * 0.05 }}
-              className="group flex flex-col bg-white border border-stone-200 hover:border-stone-300 rounded-2xl p-3 sm:p-3.5 shadow-xs hover:-translate-y-1 transition-all duration-200 ease-out cursor-pointer relative h-full justify-between"
+              className="group flex flex-col bg-white border border-stone-200/90 hover:border-orange-200 rounded-2xl p-2.5 sm:p-3.5 shadow-xs hover:-translate-y-1 transition-all duration-200 ease-out cursor-pointer relative h-full justify-between"
             >
               {/* Image Container with Badges */}
               <div>
-                <div className="relative aspect-square overflow-hidden bg-stone-100 rounded-xl mb-3 flex items-center justify-center flex-shrink-0">
+                <div className="relative aspect-square overflow-hidden bg-[#faf6f0] rounded-xl mb-2.5 sm:mb-3 flex items-center justify-center flex-shrink-0">
                   <Link to={`/product/${productId}`} className="w-full h-full block overflow-hidden">
                     <img
                       src={getProductImage(product)}
@@ -121,15 +121,15 @@ export default function FlashDeals() {
                     />
                   </Link>
                   {/* Clean Rectangle Discount Badge */}
-                  <div className="absolute top-2.5 left-2.5 z-10">
-                    <span className="bg-stone-900 text-white font-bold text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-md shadow-2xs">
+                  <div className="absolute top-2 left-2 z-10">
+                    <span className="bg-[#f76e28] text-white font-bold text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-md shadow-2xs">
                       {discountPercent}% OFF
                     </span>
                   </div>
                 </div>
 
                 {/* Star Rating */}
-                <div className="flex items-center gap-1.5 text-[11px] mb-1">
+                <div className="flex items-center gap-1 text-[10.5px] sm:text-[11px] mb-1">
                   <Star size={11} className="fill-amber-400 text-amber-400" />
                   <span className="font-bold text-stone-800">{product.rating || '4.8'}</span>
                   <span className="text-stone-400 text-[10px]">({product.reviews_count || 38})</span>
@@ -137,18 +137,18 @@ export default function FlashDeals() {
 
                 {/* Product Title */}
                 <Link to={`/product/${productId}`}>
-                  <h3 className="font-bold text-sm text-stone-900 min-h-[40px] line-clamp-2 leading-snug group-hover:text-orange-600 transition-colors">
+                  <h3 className="font-bold text-xs sm:text-sm text-stone-900 min-h-[34px] sm:min-h-[40px] line-clamp-2 leading-snug group-hover:text-[#f76e28] transition-colors">
                     {product.name}
                   </h3>
                 </Link>
 
                 {/* Price Block */}
-                <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-base sm:text-lg font-black text-stone-950">
+                <div className="mt-1.5 sm:mt-2 flex items-baseline gap-1.5 sm:gap-2">
+                  <span className="text-sm sm:text-lg font-black text-stone-950">
                     {formatPrice(product.price)}
                   </span>
                   {originalPrice > product.price && (
-                    <span className="text-xs text-stone-400 line-through">
+                    <span className="text-[10.5px] sm:text-xs text-stone-400 line-through">
                       {formatPrice(originalPrice)}
                     </span>
                   )}

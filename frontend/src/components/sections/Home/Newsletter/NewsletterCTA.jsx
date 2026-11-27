@@ -18,13 +18,13 @@ export default function NewsletterCTA() {
   };
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div className="relative rounded-2xl bg-gradient-to-br from-orange-600 via-amber-600 to-orange-700 p-8 sm:p-12 text-white overflow-hidden shadow-md">
+    <section className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-12 sm:py-16 lg:py-20">
+      <div className="relative rounded-3xl bg-gradient-to-br from-orange-600 via-amber-600 to-orange-700 px-6 py-12 sm:p-16 lg:p-20 text-white overflow-hidden shadow-md">
         
         {/* Decorative circle glow */}
         <div className="absolute right-0 top-0 w-96 h-96 bg-white/10 rounded-full blur-2xl pointer-events-none" />
 
-        <div className="relative z-10 max-w-2xl mx-auto text-center">
+        <div className="relative z-10 max-w-3xl mx-auto text-center">
           <span className="text-[11px] font-bold uppercase tracking-widest text-orange-200 block mb-2">
             {t("insiders_club", "GoMo Insiders Club")}
           </span>

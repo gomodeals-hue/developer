@@ -84,7 +84,7 @@ export default function FeaturedBrandShowcase() {
   if (!hasShowcase && activeVotingComps.length === 0) return null;
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-8 space-y-6 font-sans">
+    <section className="w-full max-w-[1680px] mx-auto px-3.5 sm:px-6 lg:px-10 xl:px-12 my-8 space-y-6 font-sans">
       {/* 1. WINNING BRAND SHOWCASE (Minimalist Spotlight Banner without Products Grid) */}
       {hasShowcase && (
         <motion.div 

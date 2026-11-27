@@ -69,7 +69,7 @@ const Footer = () => {
     <footer 
       className="border-t border-stone-200 bg-[#f7f2ec] text-stone-950 pt-10 pb-6 transition-colors"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3.5 mb-9">
           {[
             ['Fast Dispatch', 'Packed by verified sellers within 24 business hours.', Truck],

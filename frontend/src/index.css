@@ -162,11 +162,17 @@
     box-sizing: border-box;
   }
 
+  html {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     @apply antialiased text-stone-900;
     background-color: var(--color-bg-page);
     font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -205,8 +211,12 @@
     font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
-  .font-serif, .font-serif *, h1.font-serif, h2.font-serif, h3.font-serif, h4.font-serif {
-    font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  .font-serif {
+    font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 }
 

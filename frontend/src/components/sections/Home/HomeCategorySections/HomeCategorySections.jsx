@@ -128,8 +128,8 @@ export default function HomeCategorySections() {
   ];
 
   return (
-    <section id="product-collections" className="w-full bg-white py-12 sm:py-16 md:py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20">
+    <section id="product-collections" className="w-full bg-white py-14 sm:py-20 lg:py-24">
+      <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 space-y-16 sm:space-y-24">
 
         {/* ─── 0. BIG MINIMALISM SECTION INTRO & QUICK NAV ─── */}
         <div className="space-y-8">

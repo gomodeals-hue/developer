@@ -1225,9 +1225,9 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
       <div
         className={`w-full transition-colors duration-200 ${isTransparent ? "border-b border-white/10 bg-transparent" : "border-b border-stone-100 bg-white"}`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex items-center justify-between gap-3 md:gap-6">
+        <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-2 sm:py-3 flex items-center justify-between gap-2.5 md:gap-6">
           {/* 1. Left Group: Mobile Toggle, Brand Logo & Delivery Destination */}
-          <div className="flex items-center gap-3 sm:gap-5 lg:gap-6 flex-shrink-0">
+          <div className="flex items-center gap-2 sm:gap-5 lg:gap-6 flex-shrink-0">
             {/* Mobile Hamburger */}
             <button
               type="button"
@@ -1239,7 +1239,7 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
               }`}
               aria-label="Open navigation menu"
             >
-              <Menu size={22} />
+              <Menu size={21} />
             </button>
 
             {/* Brand Logo */}
@@ -1250,7 +1250,7 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
               <img
                 src={gmdLogo}
                 alt="GoMo Deals"
-                className="h-11 sm:h-12 md:h-13 lg:h-14 w-auto object-contain transition-transform duration-150 group-hover:scale-105 filter drop-shadow-sm"
+                className="h-9 sm:h-11 md:h-12 lg:h-13 w-auto object-contain transition-transform duration-150 group-hover:scale-105 filter drop-shadow-sm"
               />
             </Link>
 
@@ -1601,23 +1601,7 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
           </div>
 
           {/* 3. Right: Essential E-Commerce Actions */}
-          <div className="flex items-center gap-2 sm:gap-2.5 lg:gap-3 flex-shrink-0">
-            {/* Mobile Search Toggle */}
-            <button
-              type="button"
-              onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
-              className={`md:hidden p-2 rounded-xl transition-colors cursor-pointer ${
-                isTransparent
-                  ? "text-white hover:bg-white/20"
-                  : "text-stone-700 hover:text-stone-900 hover:bg-stone-100"
-              }`}
-              aria-label="Toggle mobile search"
-            >
-              <Search size={20} />
-            </button>
-
-
-
+          <div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3 flex-shrink-0">
             {/* Become a Seller Action - Fades out when search expands, fades in when search shrinks */}
             <AnimatePresence>
               {!isSearchFocused && (
@@ -2156,7 +2140,7 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
       >
         <div
           ref={navLine2Ref}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[46px] flex items-center justify-between gap-2 sm:gap-3 relative"
+          className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 min-h-[46px] flex items-center justify-between gap-2 sm:gap-3 relative"
         >
           {/* All Categories Button */}
           <button
@@ -2373,68 +2357,58 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
         </div>
       </div>
 
-      {/* Mobile Expandable Search Row */}
-      <AnimatePresence>
-        {mobileSearchOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.12, ease: "easeOut" }}
-            className="md:hidden border-b border-stone-100 px-4 py-2.5 bg-white text-stone-900 shadow-sm"
-          >
-            <form
-              onSubmit={handleSearchSubmit}
-              className="flex items-center bg-stone-50 border border-stone-200 focus-within:border-orange-500 focus-within:bg-white rounded-full px-3.5 py-1.5 gap-2 transition-all duration-120 shadow-2xs"
-              >
-                <Search size={15} className="text-orange-500 flex-shrink-0" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={t("search_placeholder_full", "Search products, brands, essentials...")}
-                  className="bg-transparent text-xs text-stone-900 placeholder-stone-400 w-full focus:outline-none"
-                  autoFocus
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery("")}
-                    className="p-1 text-stone-400 hover:text-stone-600 active:scale-90"
-                  >
-                    <X size={13} />
-                  </button>
-                )}
-                <div className="shrink-0 flex items-center justify-center">
-                  <SlingButton
-                    onSend={() => handleSearchSubmit()}
-                    padColor="#f76e28"
-                    iconColor="#ffffff"
-                    accentColor="#f76e28"
-                    wellColor="#ffedd5"
-                    bandColor="#fb923c"
-                    size={32}
-                    strokeWidth={2}
-                    armAt={26}
-                    maxPull={70}
-                    launchSpeed={2400}
-                    recoil={0.2}
-                    flight={70}
-                    particles={12}
-                    spread={50}
-                    axis="any"
-                    tapSends={true}
-                    ariaLabel={t("search", "Search")}
-                    title={t("search", "Search")}
-                  >
-                    <Search size={14} strokeWidth={2.5} />
-                  </SlingButton>
-                </div>
-                <button type="submit" className="hidden" aria-hidden="true" tabIndex={-1} />
-              </form>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Mobile Persistent Search Bar (Always accessible like reference mobile e-commerce UI) */}
+      <div className="md:hidden border-b border-stone-100 px-3.5 py-2 bg-white text-stone-900">
+        <form
+          onSubmit={handleSearchSubmit}
+          className="flex items-center bg-stone-100/90 border border-stone-200/80 focus-within:border-[#f76e28] focus-within:bg-white rounded-full pl-3.5 pr-1.5 py-1 gap-2 transition-all duration-150"
+        >
+          <Search size={15} className="text-[#f76e28] flex-shrink-0" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={t("search_placeholder_full", "Search products, brands, deals...")}
+            className="bg-transparent text-xs text-stone-900 placeholder-stone-400 w-full focus:outline-none py-1"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="p-1 text-stone-400 hover:text-stone-600 active:scale-90"
+              aria-label="Clear search"
+            >
+              <X size={13} />
+            </button>
+          )}
+          <div className="shrink-0 flex items-center justify-center">
+            <SlingButton
+              onSend={() => handleSearchSubmit()}
+              padColor="#f76e28"
+              iconColor="#ffffff"
+              accentColor="#f76e28"
+              wellColor="#ffedd5"
+              bandColor="#fb923c"
+              size={30}
+              strokeWidth={2}
+              armAt={24}
+              maxPull={70}
+              launchSpeed={2400}
+              recoil={0.2}
+              flight={70}
+              particles={12}
+              spread={50}
+              axis="any"
+              tapSends={true}
+              ariaLabel={t("search", "Search")}
+              title={t("search", "Search")}
+            >
+              <Search size={13} strokeWidth={2.5} />
+            </SlingButton>
+          </div>
+          <button type="submit" className="hidden" aria-hidden="true" tabIndex={-1} />
+        </form>
+      </div>
 
       {/* Universal All Departments & Catalog Navigation Drawer (Mobile + Desktop) */}
       <AllDepartmentsDrawer
