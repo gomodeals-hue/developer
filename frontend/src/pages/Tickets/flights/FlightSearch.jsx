@@ -142,11 +142,11 @@ export default function FlightSearch() {
   };
 
   return (
-    <div className="bg-[#f5f5f7] min-h-screen text-zinc-900 font-sans pb-24">
+    <div className="bg-[#f3f1ed] min-h-screen text-zinc-900 font-sans pb-24">
       {/* ======================================================== */}
       {/* 1. HERO FLIGHT / AEROPLANE SEARCH BANNER                 */}
       {/* ======================================================== */}
-      <section className="bg-gradient-to-b from-[#101b2b] via-[#0d1624] to-zinc-950 text-white pt-8 pb-16 px-4 sm:px-6 lg:px-8 border-b border-zinc-800 relative overflow-hidden">
+      <section className="bg-gradient-to-b from-[#f76e28] via-[#ea580c] to-[#c2410c] text-white pt-8 pb-16 px-4 sm:px-6 lg:px-8 border-b border-zinc-800 relative overflow-hidden">
         <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#38bdf8_1.5px,transparent_1.5px)] [background-size:24px_24px]"></div>
         
         <div className="max-w-[1440px] mx-auto relative z-10">
@@ -338,7 +338,7 @@ export default function FlightSearch() {
       {/* ======================================================== */}
       {/* 2. LIVE FLIGHT RESULTS LISTING SECTION                   */}
       {/* ======================================================== */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <section className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 pt-8">
         
         {/* Results Header with Airline Filter */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">

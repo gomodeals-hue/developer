@@ -79,7 +79,7 @@ export default function BusConfirmation() {
   const toCode = getCityCode(booking.to_city);
 
   return (
-    <div className="min-h-screen bg-[#f5f5f7] flex flex-col items-center justify-center p-4 sm:p-6 py-12 font-sans text-zinc-900">
+    <div className="min-h-screen bg-[#f3f1ed] flex flex-col items-center justify-center p-4 sm:p-6 py-12 font-sans text-zinc-900">
       
       {/* SUCCESS CELEBRATION HEADER */}
       <div className="max-w-2xl w-full text-center mb-6 space-y-2 animate-fadeIn">
@@ -298,13 +298,13 @@ export default function BusConfirmation() {
           {/* 4. REALISTIC PERFORATED TEAR-LINE WITH CUTOUT NOTCHES */}
           <div className="relative py-2 bg-white flex items-center">
             {/* Left Circular Cutout Notch */}
-            <div className="absolute -left-4 w-8 h-8 rounded-full bg-[#f5f5f7] border-r border-zinc-300 z-10"></div>
+            <div className="absolute -left-4 w-8 h-8 rounded-full bg-[#f3f1ed] border-r border-zinc-300 z-10"></div>
             
             {/* Dashed Tear Line */}
             <div className="w-full border-b-2 border-dashed border-zinc-300 mx-5"></div>
             
             {/* Right Circular Cutout Notch */}
-            <div className="absolute -right-4 w-8 h-8 rounded-full bg-[#f5f5f7] border-l border-zinc-300 z-10"></div>
+            <div className="absolute -right-4 w-8 h-8 rounded-full bg-[#f3f1ed] border-l border-zinc-300 z-10"></div>
           </div>
 
           {/* 5. BOTTOM TURNSTILE & SCANNER BOARDING STUB */}

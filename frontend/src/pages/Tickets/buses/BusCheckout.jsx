@@ -187,7 +187,7 @@ export default function BusCheckout() {
   };
 
   return (
-    <div className="bg-[#f5f5f7] min-h-screen text-zinc-900 font-sans pb-32">
+    <div className="bg-[#f3f1ed] min-h-screen text-zinc-900 font-sans pb-32">
       
       {/* 1. TOP HOLD TIMER BAR */}
       <div className="bg-amber-500 text-zinc-950 font-bold text-xs py-2.5 px-4 sticky top-18 z-30 shadow-xs border-b border-amber-600">
@@ -206,7 +206,7 @@ export default function BusCheckout() {
       </div>
 
       {/* 2. MAIN CHECKOUT GRID */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+      <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 mt-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
           {/* LEFT 7 COLS: PASSENGERS & CONTACT DETAILS */}

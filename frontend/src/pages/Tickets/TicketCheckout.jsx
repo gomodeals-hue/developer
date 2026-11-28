@@ -241,10 +241,10 @@ export default function TicketCheckout() {
   };
 
   return (
-    <div className="bg-[#f5f5f7] min-h-screen font-sans text-zinc-900 pb-24">
+    <div className="bg-[#f3f1ed] min-h-screen font-sans text-zinc-900 pb-24">
       {/* Top Breadcrumb & Hold Timer Banner */}
       <div className="bg-white border-b border-zinc-200">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs text-zinc-500">
             <button
               onClick={() => navigate(-1)}
@@ -263,7 +263,7 @@ export default function TicketCheckout() {
         </div>
       </div>
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
           {/* Left Column: Customer Details, Offers & Mock Payment */}

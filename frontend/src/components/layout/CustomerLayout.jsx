@@ -27,7 +27,7 @@ const CustomerLayout = () => {
     return (
         <div className="font-sans antialiased text-stone-900 bg-white min-h-screen flex flex-col pb-16 md:pb-0">
             {!isAuthPage && <Navbar />}
-            <main className={`flex-grow relative ${isHome || isAuthPage ? 'pt-0' : 'pt-[136px] md:pt-[112px]'}`}>
+            <main className={`flex-grow relative ${isHome || isAuthPage ? 'pt-0' : 'pt-[156px] md:pt-[116px]'}`}>
                 <Outlet />
             </main>
             {!isAuthPage && <Footer />}

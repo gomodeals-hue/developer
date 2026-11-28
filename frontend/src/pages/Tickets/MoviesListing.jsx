@@ -70,10 +70,10 @@ export default function MoviesListing() {
   }
 
   return (
-    <div className="bg-[#f5f5f7] min-h-screen text-zinc-900 font-sans pb-24">
+    <div className="bg-[#f3f1ed] min-h-screen text-zinc-900 font-sans pb-24">
       {/* Page Header */}
       <div className="bg-white border-b border-zinc-200">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 text-xs text-zinc-500 mb-1">
@@ -104,7 +104,7 @@ export default function MoviesListing() {
         </div>
       </div>
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
           {/* Left Column: Filter Sidebar */}

@@ -93,7 +93,7 @@ export default function BusSearch() {
   const todayStr = new Date().toISOString().split('T')[0];
 
   return (
-    <div className="bg-[#f5f5f7] min-h-screen text-zinc-900 font-sans pb-24">
+    <div className="bg-[#f3f1ed] min-h-screen text-zinc-900 font-sans pb-24">
       
       {/* 1. HERO SEARCH BANNER WITH GOMO ORANGE BRAND ACCENT */}
       <section className="bg-gradient-to-b from-[#1f2533] to-[#121620] text-white pt-8 pb-16 px-4 sm:px-6 lg:px-8 border-b border-zinc-800 relative overflow-hidden">
@@ -295,7 +295,7 @@ export default function BusSearch() {
       </section>
 
       {/* 2. PROMOTIONAL OFFERS SECTION */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 -mt-6">
+      <section className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 -mt-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {PROMO_OFFERS.map((promo) => (
             <div 
@@ -320,7 +320,7 @@ export default function BusSearch() {
       </section>
 
       {/* 3. POPULAR ROUTES WITH 1-CLICK INSTANT SEARCH */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+      <section className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 mt-12">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-xl sm:text-2xl font-black text-zinc-900 tracking-tight flex items-center gap-2">
@@ -378,7 +378,7 @@ export default function BusSearch() {
       </section>
 
       {/* LUXURY FLEET SHOWCASE TEASER (MATCHING USER'S VEHICLE SHOWCASE SPECIFICATION) */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-14">
+      <section className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 mt-14">
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-zinc-200/90 shadow-sm hover:border-orange-300 anim-hover-lift transition-all">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             
@@ -428,7 +428,7 @@ export default function BusSearch() {
       </section>
 
       {/* 4. FEATURED BUS OPERATORS */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-14">
+      <section className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 mt-14">
         <h2 className="text-xl sm:text-2xl font-black text-zinc-900 tracking-tight mb-2 flex items-center gap-2">
           <Award size={22} className="text-[#f76e28]" />
           <span>Featured Partner Bus Operators</span>
@@ -459,7 +459,7 @@ export default function BusSearch() {
       </section>
 
       {/* 5. GOMO PROMISE & SECURITY BANNER */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-14">
+      <section className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 mt-14">
         <div className="bg-[#1f2533] text-white rounded-3xl p-8 sm:p-10 border border-zinc-800 grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-2xl bg-orange-500/20 text-[#f76e28] flex items-center justify-center flex-shrink-0">

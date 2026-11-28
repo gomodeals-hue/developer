@@ -45,7 +45,7 @@ export default function EasyShoppingExplainer() {
   ];
 
   return (
-    <section className="py-14 sm:py-20 lg:py-24 bg-[#faf6f0] border-y border-stone-200">
+    <section className="py-10 sm:py-14 lg:py-16 bg-[#faf6f0] border-y border-stone-200">
       <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10">
         
         {/* Section Header */}

@@ -1,176 +1,102 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, ChevronRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useShop } from '../../../../context/ShopContext';
 
 export default function EditorialShowcase() {
   const { t } = useShop();
   return (
-    <section className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-12 sm:py-16 lg:py-24">
-      {/* Section Header */}
-      <div className="flex items-end justify-between mb-6 sm:mb-9">
-        <div>
-          <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#f76e28] block mb-0.5">
-            {t("our_new_collection", "Our New Collection")}
-          </span>
-          <h2 className="text-lg sm:text-2xl md:text-3xl font-extrabold text-stone-900 tracking-tight">
-            {t("curated_season_highlights", "Curated Season Highlights")}
-          </h2>
-        </div>
-        <Link
-          to="/categories"
-          className="group flex items-center gap-1 text-xs font-bold text-stone-600 hover:text-[#f76e28] transition-colors shrink-0"
-        >
-          <span>{t("see_all_collections", "See All")}</span>
-          <ChevronRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
-        </Link>
-      </div>
+    <section className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-10 sm:py-16 lg:py-20">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
 
-      {/* Bento Grid with Equal Gutters */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-5">
-        
-        {/* Left Column: Tall High-Fashion Card (Span 5) */}
+        {/* LEFT COLUMN: Clean Editorial Intro + Outlined Pill CTA (Reference Style) */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="md:col-span-5 relative rounded-2xl overflow-hidden min-h-[360px] sm:min-h-[480px] lg:min-h-[600px] group shadow-xs bg-stone-100 border border-stone-200 flex flex-col justify-end p-6 sm:p-8 lg:p-10"
+          transition={{ duration: 0.4 }}
+          className="lg:col-span-4 flex flex-col items-start text-left"
         >
-          <img
-            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&auto=format&fit=crop&q=80"
-            alt="New Collection"
-            className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-103"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/30 to-transparent" />
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium text-stone-950 tracking-tight leading-[1.08]">
+            <span className="block">{t("curated_line1", "Curated")}</span>
+            <span className="block">{t("curated_line2", "Inspirations")}</span>
+          </h2>
 
-          <div className="relative z-10 text-white">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-stone-300 block mb-2">
-              {t("trending_edit", "Trending Edit")}
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
-              {t("modern_minimalist", "Modern Minimalist Silhouette")}
-            </h3>
-            <p className="text-xs text-stone-200 mt-1.5 line-clamp-2 max-w-sm">
-              {t("modern_minimalist_desc", "Discover effortless styling with pure breathable fabrics and timeless tailored cuts.")}
-            </p>
-            <div className="mt-5">
-              <Link
-                to="/collection/clothing?section=women"
-                className="inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-white text-stone-900 text-xs font-bold hover:bg-[#f76e28] hover:text-white transition-colors shadow-xs"
-              >
-                <span>{t("shop_collection", "Shop Collection")}</span>
-                <ArrowRight size={13} />
-              </Link>
-            </div>
-          </div>
+          <p className="mt-3 sm:mt-4 text-xs sm:text-sm text-stone-500 font-normal leading-relaxed max-w-xs">
+            {t(
+              "curated_desc",
+              "Our favorite combinations across artisan fashion, sacred pooja essentials, and smart tech for your everyday lifestyle."
+            )}
+          </p>
+
+          <Link
+            to="/categories"
+            className="mt-5 sm:mt-7 inline-flex items-center justify-center h-10 sm:h-11 px-6 rounded-full border border-stone-900 text-stone-900 hover:bg-[#f76e28] hover:border-[#f76e28] hover:text-white text-[11px] font-bold uppercase tracking-[0.14em] transition-all duration-200"
+          >
+            {t("browse_inspirations", "BROWSE COLLECTIONS")}
+          </Link>
         </motion.div>
 
-        {/* Right Column: Stacked Bento Cards (Span 7) with Equal Gaps */}
-        <div className="md:col-span-7 flex flex-col gap-5">
-          
-          {/* Top Wide Banner: Contemporary Group */}
+        {/* RIGHT COLUMN: 2 Side-by-Side Rounded Editorial Cards */}
+        <div className="lg:col-span-8 grid grid-cols-2 gap-3 sm:gap-5">
+          {/* Card 1: Contemporary Urban Chic */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="relative rounded-2xl overflow-hidden min-h-[220px] sm:min-h-[270px] lg:min-h-[300px] group shadow-xs bg-stone-100 border border-stone-200 flex flex-col justify-end p-6 sm:p-8"
+            transition={{ duration: 0.45, delay: 0.06 }}
+            className="relative rounded-2xl sm:rounded-3xl overflow-hidden h-[195px] sm:h-[300px] lg:h-[360px] group bg-[#f5f1eb] border border-stone-200/80 shadow-xs"
           >
-            <img
-              src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&auto=format&fit=crop&q=80"
-              alt="Contemporary Fashion"
-              className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-103"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/35 to-transparent" />
-
-            <div className="relative z-10 text-white">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-stone-300 block mb-1">
-                {t("whats_new", "Fresh Arrivals")}
-              </span>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-                Contemporary Urban Chic
-              </h3>
-              <p className="text-xs text-stone-200 mt-1 max-w-sm">
-                Smart casuals, tailored shirts & everyday elegance.
-              </p>
-            </div>
+            <Link to="/collection/clothing?section=men" className="block w-full h-full">
+              <img
+                src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&auto=format&fit=crop&q=80"
+                alt="Contemporary Urban Chic"
+                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/20 to-transparent" />
+              <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-6 sm:left-6 sm:right-6 z-10 flex items-end justify-between gap-2 text-white">
+                <h3 className="text-sm sm:text-xl lg:text-2xl font-medium leading-tight tracking-tight">
+                  <span className="block">Say it with</span>
+                  <span className="block">Urban Chic</span>
+                </h3>
+                <ArrowUpRight
+                  size={18}
+                  className="shrink-0 text-white group-hover:text-[#f9975b] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                />
+              </div>
+            </Link>
           </motion.div>
 
-          {/* Bottom Split Row: Two Curated Cards (2-col even on mobile) */}
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 flex-grow">
-            
-            {/* Split Card 1: Sacred Pooja Traditions */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="relative rounded-2xl overflow-hidden min-h-[190px] sm:min-h-[230px] lg:min-h-[275px] group shadow-xs bg-stone-100 border border-stone-200 flex flex-col justify-end p-4 sm:p-6"
-            >
+          {/* Card 2: Smart Tech & Audio */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: 0.12 }}
+            className="relative rounded-2xl sm:rounded-3xl overflow-hidden h-[195px] sm:h-[300px] lg:h-[360px] group bg-stone-900 border border-stone-200/80 shadow-xs"
+          >
+            <Link to="/collection/electronics" className="block w-full h-full">
               <img
-                src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=600&auto=format&fit=crop&q=80"
-                alt="Sacred Pooja"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-103"
+                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&auto=format&fit=crop&q=80"
+                alt="Flagship Audio & Tech"
+                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/30 to-transparent" />
-
-              <div className="relative z-10 text-white">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-stone-300 block mb-0.5">
-                  {t("sacred_traditions", "Artisan Sacred")}
-                </span>
-                <h4 className="text-base sm:text-lg font-extrabold text-white tracking-tight">
-                  Pooja Essentials & Brass Idols
-                </h4>
-                <Link
-                  to="/collection/pooja-items"
-                  className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200"
-                >
-                  <span>{t("explore_pooja", "Explore Sacred Edit")}</span>
-                  <ArrowRight size={12} />
-                </Link>
+              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/20 to-transparent" />
+              <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-6 sm:left-6 sm:right-6 z-10 flex items-end justify-between gap-2 text-white">
+                <h3 className="text-sm sm:text-xl lg:text-2xl font-medium leading-tight tracking-tight">
+                  <span className="block">Flagship Tech</span>
+                  <span className="block">never gets old</span>
+                </h3>
+                <ArrowUpRight
+                  size={18}
+                  className="shrink-0 text-white group-hover:text-[#f9975b] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                />
               </div>
-            </motion.div>
-
-            {/* Split Card 2: Smart Tech & Audio */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="relative rounded-2xl overflow-hidden min-h-[190px] sm:min-h-[230px] lg:min-h-[275px] group shadow-xs bg-stone-100 border border-stone-200 flex flex-col justify-end p-4 sm:p-6"
-            >
-              <img
-                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80"
-                alt="Smart Devices"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-103"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/30 to-transparent" />
-
-              <div className="relative z-10 text-white">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-stone-300 block mb-0.5">
-                  {t("electronics", "Flagship Tech")}
-                </span>
-                <h4 className="text-base sm:text-lg font-extrabold text-white tracking-tight">
-                  {t("premium_audio", "Premium Audio & Wearables")}
-                </h4>
-                <Link
-                  to="/collection/electronics"
-                  className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-stone-200 hover:text-white"
-                >
-                  <span>{t("explore_tech", "Shop Smart Tech")}</span>
-                  <ArrowRight size={12} />
-                </Link>
-              </div>
-            </motion.div>
-
-          </div>
-
+            </Link>
+          </motion.div>
         </div>
 
       </div>

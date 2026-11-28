@@ -93,11 +93,11 @@ export default function BusResults() {
   };
 
   return (
-    <div className="bg-[#f5f5f7] min-h-screen text-zinc-900 font-sans pb-24">
+    <div className="bg-[#f3f1ed] min-h-screen text-zinc-900 font-sans pb-24">
       
       {/* 1. TOP ROUTE SUMMARY HEADER */}
       <div className="bg-white border-b border-zinc-200 sticky top-18 z-20 shadow-xs">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-3.5 flex flex-wrap items-center justify-between gap-4">
           
           <div className="flex items-center gap-4">
             <Link 
@@ -151,7 +151,7 @@ export default function BusResults() {
       </div>
 
       {/* Live Route Verification Strip */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+      <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 mt-4">
         <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3 flex items-center justify-between text-xs text-emerald-900">
           <span className="flex items-center gap-2">
             <ShieldCheck size={16} className="text-emerald-600 flex-shrink-0" />
@@ -164,7 +164,7 @@ export default function BusResults() {
       </div>
 
       {/* 2. MAIN RESULTS LAYOUT (FILTERS SIDEBAR + TRIP CARDS) */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+      <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 mt-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
           {/* LEFT FILTERS SIDEBAR */}

@@ -92,10 +92,10 @@ export default function EventDetails() {
   };
 
   return (
-    <div className="bg-[#f5f5f7] min-h-screen text-zinc-900 font-sans pb-24">
+    <div className="bg-[#f3f1ed] min-h-screen text-zinc-900 font-sans pb-24">
       {/* Breadcrumb Navigation */}
       <div className="bg-white border-b border-zinc-200">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between text-xs text-zinc-500">
+        <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-3 flex items-center justify-between text-xs text-zinc-500">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             <Link to="/tickets" className="hover:text-[#f76e28] transition-colors">Tickets</Link>
             <ChevronRight size={14} className="text-zinc-400" />
@@ -134,7 +134,7 @@ export default function EventDetails() {
 
       {/* Hero Cover Artwork & Meta Section */}
       <section className="bg-zinc-950 text-white relative overflow-hidden py-8 md:py-12 border-b border-zinc-800">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             
             {/* Event Cover Image Card */}
@@ -206,7 +206,7 @@ export default function EventDetails() {
       </section>
 
       {/* Main Content Area: Category Tiers & Summary */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
           {/* Left Column: Tiers Selection & Overview */}

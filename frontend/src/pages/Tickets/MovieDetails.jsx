@@ -179,7 +179,7 @@ export default function MovieDetails() {
         </div>
 
         {/* Content Container */}
-        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-12">
+        <div className="relative z-10 w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-14 flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-12">
           
           {/* Vertical Movie Poster with Trailer & In Cinemas badges */}
           <div className="flex-shrink-0 flex flex-col items-center">
@@ -328,7 +328,7 @@ export default function MovieDetails() {
       {/* ======================================================== */}
       {/* 2. THEATRES & SHOWTIMES VIEW (Matching Screenshot 4)     */}
       {/* ======================================================== */}
-      <section ref={showtimesSectionRef} className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <section ref={showtimesSectionRef} className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 pt-8">
         
         {/* Title Header */}
         <div className="pb-4 border-b border-zinc-200">
@@ -501,7 +501,7 @@ export default function MovieDetails() {
       {/* ======================================================== */}
       {/* 3. ABOUT THE MOVIE, CAST, CREW & REVIEWS                 */}
       {/* ======================================================== */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 space-y-12">
+      <section className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 pt-16 space-y-12">
         {/* Synopsis */}
         <div className="bg-zinc-50 border border-zinc-200 rounded-2xl p-6 sm:p-10 space-y-6 shadow-2xs">
           <div>

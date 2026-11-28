@@ -175,8 +175,8 @@ const Footer = () => {
         </div>
 
         {/* Compact Integrated Bottom Strip */}
-        <div className="pt-5 border-t border-stone-200/90 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
-          <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-stone-600 font-medium">
+        <div className="pt-5 pb-4 md:pb-0 border-t border-stone-200/90 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500 text-center sm:text-left">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-[11px] text-stone-600 font-medium">
             <span>&copy; {new Date().getFullYear()} GoMo Deals. {t("all_rights_reserved")}</span>
             <span className="hidden sm:inline h-2.5 w-px bg-stone-300" />
             <Link to="/terms" className="hover:text-orange-600 transition-colors">{t("Terms & Conditions")}</Link>

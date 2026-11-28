@@ -143,10 +143,10 @@ export default function MyTicketBookings() {
   });
 
   return (
-    <div className="bg-[#f5f5f7] min-h-screen font-sans text-zinc-900 pb-24">
+    <div className="bg-[#f3f1ed] min-h-screen font-sans text-zinc-900 pb-24">
       {/* Top Breadcrumb */}
       <div className="bg-white border-b border-zinc-200">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+        <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs text-zinc-500">
             <Link to="/tickets" className="hover:text-[#f76e28]">Tickets</Link>
             <span>/</span>
@@ -160,7 +160,7 @@ export default function MyTicketBookings() {
         </div>
       </div>
 
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-8">
         
         {/* User Profile Card */}
         <div className="bg-white rounded-2xl p-6 border border-zinc-200 mb-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
@@ -293,8 +293,8 @@ export default function MyTicketBookings() {
                   {/* Left Ticket Stub with Perforation Notches */}
                   <div className="bg-[#1f2533] text-white p-5 sm:w-48 flex flex-col items-center justify-between text-center relative border-b sm:border-b-0 sm:border-r border-dashed border-zinc-700 shrink-0">
                     {/* Top & Bottom Perforation Notches */}
-                    <div className="hidden sm:block absolute -top-3.5 -right-3.5 w-7 h-7 rounded-full bg-[#f5f5f7] border-b border-zinc-300 z-10"></div>
-                    <div className="hidden sm:block absolute -bottom-3.5 -right-3.5 w-7 h-7 rounded-full bg-[#f5f5f7] border-t border-zinc-300 z-10"></div>
+                    <div className="hidden sm:block absolute -top-3.5 -right-3.5 w-7 h-7 rounded-full bg-[#f3f1ed] border-b border-zinc-300 z-10"></div>
+                    <div className="hidden sm:block absolute -bottom-3.5 -right-3.5 w-7 h-7 rounded-full bg-[#f3f1ed] border-t border-zinc-300 z-10"></div>
 
                     <div className="space-y-1">
                       <span className="text-[9px] font-black uppercase tracking-widest text-[#f76e28] flex items-center justify-center gap-1">

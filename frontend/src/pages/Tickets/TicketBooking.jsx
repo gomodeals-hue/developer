@@ -231,7 +231,7 @@ export default function TicketBooking() {
       {/* 1. CINEMA DARK THEME TOP HEADER BAR                      */}
       {/* ======================================================== */}
       <header className="sticky top-0 z-40 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800 shadow-xl">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
+        <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 h-18 flex items-center justify-between gap-4">
           
           {/* Back & Movie Info */}
           <div className="flex items-center gap-3 sm:gap-4">

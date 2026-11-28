@@ -44,7 +44,7 @@ export default function TicketSuccess() {
     : (Array.isArray(seats) ? seats.map(s => typeof s === 'string' ? s : (s.id || s.number || s)).join(', ') : 'Admit Pass');
 
   return (
-    <div className="min-h-screen bg-[#f5f5f7] flex flex-col items-center justify-center p-4 sm:p-6 py-12 font-sans text-zinc-900">
+    <div className="min-h-screen bg-[#f3f1ed] flex flex-col items-center justify-center p-4 sm:p-6 py-12 font-sans text-zinc-900">
       <div className="bg-white rounded-3xl p-6 sm:p-10 max-w-lg w-full text-center border border-zinc-200/90 shadow-2xl space-y-6">
         
         {/* Success Icon */}

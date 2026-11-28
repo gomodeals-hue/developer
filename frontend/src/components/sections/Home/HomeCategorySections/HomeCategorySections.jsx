@@ -155,28 +155,21 @@ export default function HomeCategorySections() {
             </Link>
           </div>
 
-          {/* Simple Text Tabs with Smooth Underline (No Pills, No Count Badges) */}
-          <div className="flex items-center gap-6 overflow-x-auto no-scrollbar border-b border-stone-200">
+          {/* Clean Pill Filter Tabs (Reference UI Kit Style) */}
+          <div className="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-1">
             {departments.map((dept) => {
               const isActive = activeTab === dept.id;
               return (
                 <button
                   key={dept.id}
                   onClick={() => setActiveTab(dept.id)}
-                  className={`relative pb-3 text-xs sm:text-sm font-bold transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                  className={`px-4 sm:px-5 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all duration-150 cursor-pointer whitespace-nowrap border ${
                     isActive
-                      ? 'text-stone-950 font-extrabold'
-                      : 'text-stone-500 hover:text-stone-800'
+                      ? 'bg-stone-950 text-white border-stone-950 shadow-xs'
+                      : 'bg-white text-stone-600 border-stone-200 hover:border-[#f76e28]/60 hover:text-[#f76e28]'
                   }`}
                 >
-                  <span>{dept.label}</span>
-                  {isActive && (
-                    <motion.div
-                      layoutId="selectedProductsTabUnderline"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#f76e28]"
-                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                    />
-                  )}
+                  {dept.label}
                 </button>
               );
             })}
@@ -207,7 +200,7 @@ export default function HomeCategorySections() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-7">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-7">
               {fashionProducts.map((p) => (
                 <ProductCard key={p.product_id || p.id} product={p} />
               ))}
@@ -224,7 +217,7 @@ export default function HomeCategorySections() {
                 <span className="text-[10px] font-bold uppercase tracking-widest text-stone-500 block mb-2">
                   {t("Organic & Wild")}
                 </span>
-                <h4 className="text-lg sm:text-xl font-extrabold text-stone-950 leading-tight whitespace-nowrap">
+                <h4 className="text-base sm:text-xl font-extrabold text-stone-950 leading-tight">
                   {t("Pure Raw Honey")}
                 </h4>
                 <p className="text-xs text-stone-600 mt-1.5 font-medium leading-relaxed">
@@ -255,7 +248,7 @@ export default function HomeCategorySections() {
                 <span className="text-[10px] font-bold uppercase tracking-widest text-stone-500 block mb-2">
                   {t("Lossless Audio")}
                 </span>
-                <h4 className="text-lg sm:text-xl font-extrabold text-stone-950 leading-tight whitespace-nowrap">
+                <h4 className="text-base sm:text-xl font-extrabold text-stone-950 leading-tight">
                   {t("Wireless Headphones")}
                 </h4>
                 <p className="text-xs text-stone-600 mt-1.5 font-medium leading-relaxed">
@@ -337,7 +330,7 @@ export default function HomeCategorySections() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-7">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-7">
               {bestSellers.map((p) => (
                 <ProductCard key={p.product_id || p.id} product={p} />
               ))}
@@ -403,7 +396,7 @@ export default function HomeCategorySections() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-7">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-7">
               {personalCareProducts.map((p) => (
                 <ProductCard key={p.product_id || p.id} product={p} />
               ))}
@@ -435,7 +428,7 @@ export default function HomeCategorySections() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-7">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-7">
               {electronicsProducts.map((p) => (
                 <ProductCard key={p.product_id || p.id} product={p} />
               ))}
@@ -467,7 +460,7 @@ export default function HomeCategorySections() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-7">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-7">
               {poojaProducts.map((p) => (
                 <ProductCard key={p.product_id || p.id} product={p} />
               ))}
@@ -499,7 +492,7 @@ export default function HomeCategorySections() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-7">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-7">
               {newLaunches.map((p) => (
                 <ProductCard key={p.product_id || p.id} product={p} />
               ))}

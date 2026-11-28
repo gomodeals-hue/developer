@@ -117,7 +117,7 @@ export default function BusDetails() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f5f5f7] flex items-center justify-center">
+      <div className="min-h-screen bg-[#f3f1ed] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#f76e28]"></div>
           <span className="text-xs font-bold text-zinc-600">Loading Vehicle Specifications...</span>
@@ -129,11 +129,11 @@ export default function BusDetails() {
   const currentTrip = trip || {};
 
   return (
-    <div className="bg-[#f5f5f7] min-h-screen text-zinc-900 font-sans pb-32">
+    <div className="bg-[#f3f1ed] min-h-screen text-zinc-900 font-sans pb-32">
       
       {/* 1. TOP BREADCRUMB NAVIGATION (EXACTLY AS IN USER'S PROVIDED DESIGN) */}
       <div className="bg-white border-b border-zinc-200">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+        <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-3.5">
           <nav className="flex items-center gap-2 text-xs text-zinc-400 font-medium">
             <Link to="/" className="hover:text-[#f76e28] transition-colors">Main page</Link>
             <span>›</span>
@@ -148,7 +148,7 @@ export default function BusDetails() {
         </div>
       </div>
 
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 mt-8 space-y-10">
+      <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 mt-8 space-y-10">
         
         {/* 2. HERO SHOWCASE SECTION (2 COLUMNS: GALLERY & SPECS CARD) */}
         <div className="bg-white rounded-3xl border border-zinc-200/90 shadow-sm p-6 sm:p-8 lg:p-10">

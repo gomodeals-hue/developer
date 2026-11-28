@@ -92,7 +92,7 @@ export default function BusSeatSelection() {
 
   if (loading) {
     return (
-      <div className="bg-[#f5f5f7] min-h-screen flex items-center justify-center p-4">
+      <div className="bg-[#f3f1ed] min-h-screen flex items-center justify-center p-4">
         <div className="text-center">
           <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#f76e28] mx-auto mb-3"></div>
           <p className="text-sm font-bold text-zinc-700">Loading interactive bus seat map...</p>
@@ -103,7 +103,7 @@ export default function BusSeatSelection() {
 
   if (!trip || !layout) {
     return (
-      <div className="bg-[#f5f5f7] min-h-screen flex items-center justify-center p-4">
+      <div className="bg-[#f3f1ed] min-h-screen flex items-center justify-center p-4">
         <div className="bg-white rounded-2xl p-8 border border-zinc-200 text-center max-w-md">
           <AlertCircle size={36} className="text-rose-500 mx-auto mb-3" />
           <h3 className="text-lg font-black text-zinc-900">Trip Not Found</h3>
@@ -122,11 +122,11 @@ export default function BusSeatSelection() {
     : layout.main_deck;
 
   return (
-    <div className="bg-[#f5f5f7] min-h-screen text-zinc-900 font-sans pb-32">
+    <div className="bg-[#f3f1ed] min-h-screen text-zinc-900 font-sans pb-32">
       
       {/* 1. TOP BREADCRUMB & TRIP BRIEF */}
       <div className="bg-white border-b border-zinc-200">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-3.5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button 
               onClick={() => navigate(-1)}
@@ -156,7 +156,7 @@ export default function BusSeatSelection() {
       </div>
 
       {/* 2. MAIN SEAT SELECTION & BOARDING CONTAINER */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+      <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 mt-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
           {/* LEFT 7 COLS: INTERACTIVE BUS SEAT LAYOUT */}
