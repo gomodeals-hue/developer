@@ -308,7 +308,7 @@ export default function BusConfirmation() {
           </div>
 
           {/* 5. BOTTOM TURNSTILE & SCANNER BOARDING STUB */}
-          <div className="bg-[#1f2533] text-white p-6 sm:p-7">
+          <div className="bg-gradient-to-r from-[#f76e28] to-[#de5713] text-white p-6 sm:p-7">
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
               
               {/* QR Code in High-Definition Bracket Frame */}
@@ -322,7 +322,7 @@ export default function BusConfirmation() {
                   
                   <QrCode size={100} className="text-zinc-900" />
                 </div>
-                <span className="font-mono text-[9px] text-zinc-400 mt-2 uppercase font-bold tracking-wider">
+                <span className="font-mono text-[9px] text-orange-100 mt-2 uppercase font-bold tracking-wider">
                   Gate Scanner Pass
                 </span>
               </div>
@@ -332,10 +332,10 @@ export default function BusConfirmation() {
                 
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] text-zinc-400 uppercase font-black tracking-wider">
+                    <span className="text-[10px] text-orange-100 uppercase font-black tracking-wider">
                       Turnstile Reference
                     </span>
-                    <span className="text-[10px] font-mono text-emerald-400 font-bold bg-emerald-950/70 border border-emerald-800/80 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono text-white font-bold bg-white/20 border border-white/30 px-2 py-0.5 rounded">
                       AUTH OK • PASS #{booking.id.slice(-6)}
                     </span>
                   </div>
@@ -362,10 +362,10 @@ export default function BusConfirmation() {
                 </div>
 
                 {/* Total Paid & Payment Status */}
-                <div className="flex items-center justify-between pt-1 border-t border-zinc-800 text-xs">
+                <div className="flex items-center justify-between pt-1 border-t border-white/25 text-xs">
                   <div>
-                    <span className="text-[10px] text-zinc-400 uppercase font-bold block">Payment Captured</span>
-                    <span className="font-bold text-emerald-400 text-xs">
+                    <span className="text-[10px] text-orange-100 uppercase font-bold block">Payment Captured</span>
+                    <span className="font-bold text-white text-xs">
                       {booking.payment_method?.toUpperCase() || 'UPI'} • ₹{booking.total_amount}
                     </span>
                   </div>
@@ -408,7 +408,7 @@ export default function BusConfirmation() {
 
           <Link 
             to="/tickets/buses"
-            className="py-3.5 rounded-xl bg-zinc-900 hover:bg-black text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-1.5 anim-click-press"
+            className="py-3.5 rounded-xl bg-[#f76e28] hover:bg-[#de5713] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-1.5 anim-click-press"
           >
             <span>Book Another Ride</span>
             <ChevronRight size={14} />

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Building, Calendar, Ticket, DollarSign, Plus, X, Settings2, BarChart3, Clock, CheckCircle2, Trash2, Activity, LayoutDashboard, Film, PieChart as PieChartIcon, List as ListIcon, Menu, Users, TrendingUp, Edit2, Award, LogOut, Tag, Download } from 'lucide-react';
+import { Building, Calendar, Ticket, DollarSign, Plus, X, Settings2, BarChart3, Clock, CheckCircle2, Trash2, Activity, LayoutDashboard, Film, PieChart as PieChartIcon, List as ListIcon, Menu, Users, TrendingUp, Edit2, Award, LogOut, Tag, Download, Camera } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip as RechartsTooltip, ResponsiveContainer, PieChart, Pie, Cell, AreaChart, Area } from 'recharts';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useToast } from '../../context/ToastContext';
@@ -1347,7 +1347,7 @@ export default function OwnerDashboard() {
                       className="bg-slate-100 hover:bg-slate-200 text-slate-700 px-6 py-4 rounded-2xl font-black uppercase tracking-widest text-sm transition-all active:scale-95 flex items-center justify-center"
                       title="Scan QR Code"
                     >
-                      📷
+                      <Camera size={18} />
                     </button>
                   </div>
 

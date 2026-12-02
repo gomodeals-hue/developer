@@ -4,13 +4,13 @@ import { ArrowLeft, ArrowRight, Eye, EyeOff, Mail, ShieldCheck, User, Lock, Refr
 import { useAdminAuth } from "../../../context/AdminAuthContext.jsx";
 import { useToast } from "../../../hooks/use-toast";
 import { getPortalUrl } from "../../../utils/subdomain";
-import { 
-  adminLogin, 
-  adminRegister, 
+import {
+  adminLogin,
+  adminRegister,
   sendAdminRegisterOTP,
-  verifySuperAdminLogin, 
-  requestAdminPasswordReset, 
-  verifyAdminPasswordReset 
+  verifySuperAdminLogin,
+  requestAdminPasswordReset,
+  verifyAdminPasswordReset
 } from "../../../services/authService";
 import gmdLogo from "../../../assets/GMD_Logo.png";
 
@@ -27,7 +27,7 @@ export default function AdminAuthPage() {
   const navigate = useNavigate();
   const { loginAdmin } = useAdminAuth();
   const { toast } = useToast();
-  
+
   const [isLogin, setIsLogin] = useState(true);
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -45,7 +45,7 @@ export default function AdminAuthPage() {
   const [registerOtp, setRegisterOtp] = useState("");
   const [otpTimer, setOtpTimer] = useState(0);
   const timerRef = useRef(null);
-  
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -74,7 +74,7 @@ export default function AdminAuthPage() {
     return `${m}:${s}`;
   };
 
-const dynamicCss = `@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+  const dynamicCss = `@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 :root {
   --font-sans: 'Inter', sans-serif;
   --primary: #0284c7; /* Copper Sulphate Blue */
@@ -426,14 +426,14 @@ p {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    
+
     // Registration now handled by handleSendRegisterOTP / handleVerifyRegisterOTP
     // handleSubmit is login-only now
     const successMsg = "Welcome back, Admin.";
 
     try {
       const resData = await adminLogin(formData);
-      
+
       if (resData.success) {
         if (resData.requires2FA) {
           toast({ title: "2FA Required", description: resData.message });
@@ -449,10 +449,10 @@ p {
       }
     } catch (err) {
       const isValidationError = !!err.response?.data?.message;
-      toast({ 
-        variant: "destructive", 
-        title: isValidationError ? "Authentication Failed" : "Network Error", 
-        description: err.response?.data?.message || "Could not connect to authentication server." 
+      toast({
+        variant: "destructive",
+        title: isValidationError ? "Authentication Failed" : "Network Error",
+        description: err.response?.data?.message || "Could not connect to authentication server."
       });
     } finally {
       setLoading(false);
@@ -508,7 +508,7 @@ p {
     setLoading(true);
     try {
       const resData = await verifySuperAdminLogin(loginEmail, formData.password, formData.type, loginOtp);
-      
+
       if (resData.success) {
         loginAdmin(resData.data, resData.token);
         toast({ title: "Welcome Super Admin.", description: "Accessing elevated dashboard." });
@@ -528,18 +528,18 @@ p {
   return (
     <div className="admin-bg admin-auth-container">
       <style>{dynamicCss}</style>
-      
+
       <div className={`admin-right-form ${!isLogin ? 'register-mode' : ''}`}>
         <div className="animate-fade w-full">
-          
+
           {show2FA ? (
             <>
               <div style={{ marginBottom: "3rem" }}>
                 <Link to="/" style={{ display: "inline-block", marginBottom: "1.25rem" }} title="Return to GoMo Deals Storefront">
-                  <img 
-                    src={gmdLogo} 
-                    alt="GoMo Deals" 
-                    style={{ height: "46px", width: "auto", objectFit: "contain", filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.25))" }} 
+                  <img
+                    src={gmdLogo}
+                    alt="GoMo Deals"
+                    style={{ height: "46px", width: "auto", objectFit: "contain", filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.25))" }}
                   />
                 </Link>
                 <h2 style={{ fontSize: "2rem", fontFamily: "var(--font-sans)", fontWeight: 800, color: G.text, marginBottom: "1rem" }}>
@@ -570,14 +570,14 @@ p {
               <div style={{ marginBottom: "2.5rem" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1.25rem" }}>
                   <Link to="/" style={{ display: "inline-block" }} title="Return to GoMo Deals Storefront">
-                    <img 
-                      src={gmdLogo} 
-                      alt="GoMo Deals" 
-                      style={{ height: "46px", width: "auto", objectFit: "contain", filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.25))" }} 
+                    <img
+                      src={gmdLogo}
+                      alt="GoMo Deals"
+                      style={{ height: "46px", width: "auto", objectFit: "contain", filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.25))" }}
                     />
                   </Link>
-                  <Link 
-                    to="/" 
+                  <Link
+                    to="/"
                     style={{ fontSize: "0.75rem", color: "#38bdf8", fontWeight: 700, textDecoration: "none", letterSpacing: "0.05em" }}
                   >
                     ← Storefront
@@ -668,160 +668,160 @@ p {
                   </div>
                 </div>
               ) : (
-              /* ======= MAIN FORM (Login + Registration Step 1) ======= */
-              <form onSubmit={isLogin ? handleSubmit : handleSendRegisterOTP} className="admin-form-container" style={{ borderTop: "1px solid rgba(63, 63, 70, 0.4)" }}>
-                {/* Access Role Row */}
-                <div className="admin-form-row">
-                  <div className="admin-row-label-container">
-                    <span className="admin-row-label">Access Role</span>
-                    <span className="admin-row-sublabel">Select administration authorization tier</span>
-                  </div>
-                  <div className="admin-row-input-container">
-                    <div className="admin-role-btn-group">
-                      <button 
-                        type="button"
-                        onClick={() => setFormData({...formData, type: 'admin'})}
-                        className={`admin-role-btn ${formData.type === 'admin' ? 'active' : ''}`}
-                      >
-                        Admin
-                      </button>
-                      <button 
-                        type="button"
-                        onClick={() => setFormData({...formData, type: 'super_admin'})}
-                        className={`admin-role-btn ${formData.type === 'super_admin' ? 'active' : ''}`}
-                      >
-                        Super Admin
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Full Name Row (Registration mode only) */}
-                {!isLogin && (
+                /* ======= MAIN FORM (Login + Registration Step 1) ======= */
+                <form onSubmit={isLogin ? handleSubmit : handleSendRegisterOTP} className="admin-form-container" style={{ borderTop: "1px solid rgba(63, 63, 70, 0.4)" }}>
+                  {/* Access Role Row */}
                   <div className="admin-form-row">
                     <div className="admin-row-label-container">
-                      <span className="admin-row-label">Full Name</span>
-                      <span className="admin-row-sublabel">Your administrative staff identity</span>
+                      <span className="admin-row-label">Access Role</span>
+                      <span className="admin-row-sublabel">Select administration authorization tier</span>
                     </div>
                     <div className="admin-row-input-container">
-                      <div className="admin-input-box">
-                        <User size={16} />
-                        <input type="text" placeholder="Your identity" required 
-                          value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
+                      <div className="admin-role-btn-group">
+                        <button
+                          type="button"
+                          onClick={() => setFormData({ ...formData, type: 'admin' })}
+                          className={`admin-role-btn ${formData.type === 'admin' ? 'active' : ''}`}
+                        >
+                          Admin
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setFormData({ ...formData, type: 'super_admin' })}
+                          className={`admin-role-btn ${formData.type === 'super_admin' ? 'active' : ''}`}
+                        >
+                          Super Admin
+                        </button>
                       </div>
                     </div>
                   </div>
-                )}
 
-                {/* Official Email Row */}
-                <div className="admin-form-row">
-                  <div className="admin-row-label-container">
-                    <span className="admin-row-label">Official Email</span>
-                    <span className="admin-row-sublabel">Registered staff email address</span>
-                  </div>
-                  <div className="admin-row-input-container">
-                    <div className="admin-input-box">
-                      <Mail size={16} />
-                      <input type="email" placeholder="admin@domain.com" required 
-                        value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
+                  {/* Full Name Row (Registration mode only) */}
+                  {!isLogin && (
+                    <div className="admin-form-row">
+                      <div className="admin-row-label-container">
+                        <span className="admin-row-label">Full Name</span>
+                        <span className="admin-row-sublabel">Your administrative staff identity</span>
+                      </div>
+                      <div className="admin-row-input-container">
+                        <div className="admin-input-box">
+                          <User size={16} />
+                          <input type="text" placeholder="Your identity" required
+                            value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} />
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
+                  )}
 
-                {/* Password Row */}
-                <div className="admin-form-row">
-                  <div className="admin-row-label-container">
-                    <span className="admin-row-label">Password</span>
-                    <span className="admin-row-sublabel">Staff access security password</span>
-                  </div>
-                  <div className="admin-row-input-container">
-                    <div className="admin-input-box">
-                      <Lock size={16} />
-                      <input 
-                        type={showPassword ? "text" : "password"} 
-                        placeholder="••••••••" 
-                        required 
-                        value={formData.password} 
-                        onChange={e => setFormData({...formData, password: e.target.value})} 
-                      />
-                      <button 
-                        type="button" 
-                        className="eye-toggle"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setShowPassword(!showPassword);
-                        }}
-                      >
-                        {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Master Security Key Row (Registration mode only) */}
-                {!isLogin && (
+                  {/* Official Email Row */}
                   <div className="admin-form-row">
                     <div className="admin-row-label-container">
-                      <span className="admin-row-label">Master Security Key</span>
-                      <span className="admin-row-sublabel">System override key required for registry</span>
+                      <span className="admin-row-label">Official Email</span>
+                      <span className="admin-row-sublabel">Registered staff email address</span>
                     </div>
                     <div className="admin-row-input-container">
                       <div className="admin-input-box">
-                        <ShieldCheck size={16} />
-                        <input type="password" placeholder="System override key" required 
-                          value={formData.masterKey} onChange={e => setFormData({...formData, masterKey: e.target.value})} />
+                        <Mail size={16} />
+                        <input type="email" placeholder="admin@domain.com" required
+                          value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} />
                       </div>
                     </div>
                   </div>
-                )}
 
-                {isLogin && (
-                  <div style={{ textAlign: "right", marginTop: "1rem" }}>
-                    <Link 
-                      to="/admin/forgot-password"
-                      style={{ background: "none", border: "none", color: G.muted, fontSize: "0.7rem", cursor: "pointer", fontWeight: 400, letterSpacing: "0.05em", textDecoration: "none" }}
-                    >
-                      Forgot Password?
-                    </Link>
+                  {/* Password Row */}
+                  <div className="admin-form-row">
+                    <div className="admin-row-label-container">
+                      <span className="admin-row-label">Password</span>
+                      <span className="admin-row-sublabel">Staff access security password</span>
+                    </div>
+                    <div className="admin-row-input-container">
+                      <div className="admin-input-box">
+                        <Lock size={16} />
+                        <input
+                          type={showPassword ? "text" : "password"}
+                          placeholder="••••••••"
+                          required
+                          value={formData.password}
+                          onChange={e => setFormData({ ...formData, password: e.target.value })}
+                        />
+                        <button
+                          type="button"
+                          className="eye-toggle"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            setShowPassword(!showPassword);
+                          }}
+                        >
+                          {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                )}
 
-                <button type="submit" disabled={loading} className="admin-submit-btn">
-                  {loading ? "Processing..." : (isLogin ? "Authenticate" : "Send Verification Code")}
-                </button>
+                  {/* Master Security Key Row (Registration mode only) */}
+                  {!isLogin && (
+                    <div className="admin-form-row">
+                      <div className="admin-row-label-container">
+                        <span className="admin-row-label">Master Security Key</span>
+                        <span className="admin-row-sublabel">System override key required for registry</span>
+                      </div>
+                      <div className="admin-row-input-container">
+                        <div className="admin-input-box">
+                          <ShieldCheck size={16} />
+                          <input type="password" placeholder="System override key" required
+                            value={formData.masterKey} onChange={e => setFormData({ ...formData, masterKey: e.target.value })} />
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
-                {isLogin && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setFormData({
-                        ...formData,
-                        email: "admin@gomodeals.com",
-                        password: "Admin@123",
-                        type: "admin"
-                      });
-                    }}
-                    style={{
-                      width: "100%",
-                      padding: "10px",
-                      marginTop: "12px",
-                      background: "rgba(247, 110, 40, 0.15)",
-                      border: "1px dashed #f76e28",
-                      borderRadius: "10px",
-                      color: "#f76e28",
-                      fontSize: "0.75rem",
-                      fontWeight: 800,
-                      cursor: "pointer",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: "6px"
-                    }}
-                  >
-                    <span>⚡ Quick-Fill Admin Login (admin@gomodeals.com)</span>
+                  {isLogin && (
+                    <div style={{ textAlign: "right", marginTop: "1rem" }}>
+                      <Link
+                        to="/admin/forgot-password"
+                        style={{ background: "none", border: "none", color: G.muted, fontSize: "0.7rem", cursor: "pointer", fontWeight: 400, letterSpacing: "0.05em", textDecoration: "none" }}
+                      >
+                        Forgot Password?
+                      </Link>
+                    </div>
+                  )}
+
+                  <button type="submit" disabled={loading} className="admin-submit-btn">
+                    {loading ? "Processing..." : (isLogin ? "Authenticate" : "Send Verification Code")}
                   </button>
-                )}
-              </form>
+
+                  {isLogin && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFormData({
+                          ...formData,
+                          email: "admin@gomodeals.com",
+                          password: "Admin@123",
+                          type: "admin"
+                        });
+                      }}
+                      style={{
+                        width: "100%",
+                        padding: "10px",
+                        marginTop: "12px",
+                        background: "rgba(247, 110, 40, 0.15)",
+                        border: "1px dashed #f76e28",
+                        borderRadius: "10px",
+                        color: "#f76e28",
+                        fontSize: "0.75rem",
+                        fontWeight: 800,
+                        cursor: "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: "6px"
+                      }}
+                    >
+                      <span>Quick-Fill Admin Login (admin@gomodeals.com)</span>
+                    </button>
+                  )}
+                </form>
               )}
 
               <div style={{ marginTop: "2.5rem", textAlign: "center", fontSize: "0.75rem", letterSpacing: "0.05em", padding: "1rem", borderRadius: "12px", background: "rgba(15, 23, 42, 0.4)", border: "1px solid rgba(56, 189, 248, 0.15)" }}>

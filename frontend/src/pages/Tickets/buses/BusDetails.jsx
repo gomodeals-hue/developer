@@ -570,30 +570,30 @@ export default function BusDetails() {
         </div>
 
         {/* 6. BOTTOM STICKY ACTION BAR */}
-        <div className="bg-[#1f2533] text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl border border-zinc-800">
+        <div className="bg-gradient-to-r from-[#f76e28] to-[#de5713] text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl border border-orange-200">
           <div>
-            <span className="text-[10px] font-black uppercase tracking-widest text-[#f76e28] block">
+            <span className="text-[10px] font-black uppercase tracking-widest text-orange-100 block">
               Ready for departure
             </span>
             <h3 className="text-xl sm:text-2xl font-black text-white mt-1">
               Travel between {currentTrip.from_city} and {currentTrip.to_city}
             </h3>
-            <p className="text-xs text-zinc-400 mt-0.5">
+            <p className="text-xs text-orange-50 mt-0.5">
               Instant e-ticket • Free SMS & WhatsApp updates • 100% refund on timely cancellation
             </p>
           </div>
 
           <div className="flex items-center gap-4 w-full sm:w-auto">
             <div className="text-right hidden sm:block">
-              <span className="text-[10px] text-zinc-400 uppercase font-bold block">Base Fare</span>
-              <span className="text-2xl font-black text-[#f76e28]">
+              <span className="text-[10px] text-orange-100 uppercase font-bold block">Base Fare</span>
+              <span className="text-2xl font-black text-white">
                 {formatLocalPrice(currentTrip.base_fare || 850)}
               </span>
             </div>
 
             <button
               onClick={handleSelectSeats}
-              className="w-full sm:w-auto py-3.5 px-8 rounded-2xl bg-[#f76e28] hover:bg-[#de5713] active:scale-97 text-white font-black text-xs uppercase tracking-wider shadow-md hover:shadow-orange-500/20 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto py-3.5 px-8 rounded-2xl bg-white hover:bg-orange-50 active:scale-97 text-[#de5713] font-black text-xs uppercase tracking-wider shadow-md transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Book This Coach</span>
               <ArrowRight size={15} />

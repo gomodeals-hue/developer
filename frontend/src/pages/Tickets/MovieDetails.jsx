@@ -160,22 +160,22 @@ export default function MovieDetails() {
   return (
     <div className="bg-white min-h-screen text-zinc-900 font-sans pb-24">
       {/* ======================================================== */}
-      {/* 1. CINEMATIC HERO BANNER (Matching Screenshot 2)         */}
+      {/* 1. BRIGHT COPPER SULPHATE BLUE HERO BANNER               */}
       {/* ======================================================== */}
-      <div className="relative bg-[#18181b] text-white overflow-hidden">
-        {/* Full-bleed Backdrop Artwork */}
+      <div className="relative bg-gradient-to-r from-[#ea580c] via-[#f76e28] to-[#de5713] text-white overflow-hidden">
+        {/* Full-bleed Brightened Backdrop Artwork */}
         <div className="absolute inset-0 w-full h-full">
           <img 
             src={movie.backdrop || '/images/cinematic_backdrop_1_1780401309164.png'} 
             alt={movie.title}
-            className="w-full h-full object-cover object-top opacity-35 filter brightness-75 scale-105"
+            className="w-full h-full object-cover object-top opacity-75 filter brightness-105 scale-105"
             onError={(e) => {
               e.target.onerror = null;
               e.target.src = '/images/cinematic_backdrop_1_1780401309164.png';
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#18181b] via-[#18181b]/80 to-transparent"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#18181b] via-transparent to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#652304]/85 via-[#8c3207]/50 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#652304]/60 via-transparent to-transparent"></div>
         </div>
 
         {/* Content Container */}
@@ -183,7 +183,7 @@ export default function MovieDetails() {
           
           {/* Vertical Movie Poster with Trailer & In Cinemas badges */}
           <div className="flex-shrink-0 flex flex-col items-center">
-            <div className="relative w-56 sm:w-64 lg:w-72 aspect-[2/3] rounded-2xl overflow-hidden shadow-2xl border border-zinc-700/80 bg-zinc-900 group">
+            <div className="relative w-56 sm:w-64 lg:w-72 aspect-[2/3] rounded-2xl overflow-hidden shadow-2xl border border-white/30 bg-orange-100/70 group">
               <img 
                 src={movie.poster || '/images/action_poster_1780401266913.png'} 
                 alt={movie.title}
@@ -197,14 +197,14 @@ export default function MovieDetails() {
               {/* Trailers (2) pill overlay */}
               <button
                 onClick={() => setShowTrailer(true)}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4 py-2 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 border border-white/20 transition-all hover:scale-105 cursor-pointer shadow-lg"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4 py-2 rounded-full bg-[#de5713]/85 hover:bg-[#f76e28] backdrop-blur-md text-white text-xs font-bold uppercase tracking-wider flex items-center gap-2 border border-white/30 transition-all hover:scale-105 cursor-pointer shadow-lg"
               >
                 <Play size={14} fill="currentColor" />
                 <span>Trailers (2)</span>
               </button>
 
               {/* In cinemas badge at bottom */}
-              <div className="absolute bottom-0 inset-x-0 py-1.5 bg-black/85 text-center text-[11px] font-bold uppercase tracking-widest text-zinc-300">
+              <div className="absolute bottom-0 inset-x-0 py-1.5 bg-[#de5713]/95 text-center text-[11px] font-bold uppercase tracking-widest text-orange-100">
                 In cinemas
               </div>
             </div>
@@ -407,7 +407,8 @@ export default function MovieDetails() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between py-3 text-xs text-zinc-500 border-b border-zinc-100 gap-2">
           {showSubtitleNotice ? (
             <div className="flex items-center gap-2 text-zinc-600">
-              <span>💬 indicates subtitle language, if available</span>
+              <MessageSquare size={13} className="text-[#f76e28]" />
+              <span>Indicates subtitle language, if available</span>
               <button onClick={() => setShowSubtitleNotice(false)} className="text-zinc-400 hover:text-zinc-700 p-0.5">
                 <X size={13} />
               </button>

@@ -160,7 +160,7 @@ export const BankOtpModal = ({
                     }}
                     className="text-[11px] text-orange-600 hover:text-orange-700 font-bold hover:underline cursor-pointer flex items-center gap-1"
                   >
-                    <span>⚡ Quick-Fill Test OTP (123456)</span>
+                    <span>Quick-Fill Test OTP (123456)</span>
                   </button>
 
                   {/* Resend Timer */}

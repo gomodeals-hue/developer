@@ -1,25 +1,32 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams, useOutletContext } from 'react-router-dom';
-import { 
-  Calendar, MapPin, Filter, Search, RotateCcw, 
-  ChevronRight, Heart, Sparkles, Star, Ticket 
+import {
+  Calendar, MapPin, Filter, Search, RotateCcw,
+  Heart, Star, Ticket, Music, Mic, ArrowLeft, ShieldCheck, Users
 } from 'lucide-react';
 import { MOCK_EVENTS, toggleTicketWishlist, isTicketWishlisted } from '../../data/mockTicketData';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useToast } from '../../context/ToastContext';
 
-export default function EventsListing() {
+export default function EventsListing({ defaultCategory = '' }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const context = useOutletContext() || {};
   const selectedCity = context.selectedCity || 'Coimbatore';
   const { formatLocalPrice } = useCurrency();
   const { showToast } = useToast();
 
-  const [activeCategory, setActiveCategory] = useState(searchParams.get('category') || 'all');
+  const initialCat = defaultCategory || searchParams.get('category') || 'all';
+  const [activeCategory, setActiveCategory] = useState(initialCat);
   const [activePriceRange, setActivePriceRange] = useState('all');
+  const [activeLanguage, setActiveLanguage] = useState('all');
   const [sortBy, setSortBy] = useState('popular');
   const [searchTerm, setSearchTerm] = useState(searchParams.get('search') || '');
   const [wishlistRefresh, setWishlistRefresh] = useState(0);
+
+  useEffect(() => {
+    const paramCat = defaultCategory || searchParams.get('category') || 'all';
+    setActiveCategory(paramCat);
+  }, [defaultCategory, searchParams]);
 
   const handleWishlist = (e, evt) => {
     e.preventDefault();
@@ -32,12 +39,15 @@ export default function EventsListing() {
   const resetFilters = () => {
     setActiveCategory('all');
     setActivePriceRange('all');
+    setActiveLanguage('all');
     setSearchTerm('');
     setSortBy('popular');
     setSearchParams({});
   };
 
-  // Filter events
+  const isConcertsMode = activeCategory.toLowerCase().includes('concert');
+  const isComedyMode = activeCategory.toLowerCase().includes('comedy');
+
   let filtered = MOCK_EVENTS.filter(evt => {
     if (activeCategory !== 'all' && evt.category.toLowerCase() !== activeCategory.toLowerCase()) {
       return false;
@@ -45,19 +55,22 @@ export default function EventsListing() {
     if (activePriceRange === 'under_1000' && evt.price >= 1000) return false;
     if (activePriceRange === '1000_3000' && (evt.price < 1000 || evt.price > 3000)) return false;
     if (activePriceRange === 'above_3000' && evt.price <= 3000) return false;
+    if (activeLanguage !== 'all' && (!evt.languages || !evt.languages.some(l => l.toLowerCase().includes(activeLanguage.toLowerCase())))) {
+      return false;
+    }
 
     if (searchTerm.trim()) {
       const q = searchTerm.toLowerCase().trim();
       const matchTitle = evt.title.toLowerCase().includes(q);
       const matchArtist = evt.artist.toLowerCase().includes(q);
       const matchVenue = evt.venue.toLowerCase().includes(q);
+      const matchCity = evt.city?.toLowerCase().includes(q);
       const matchCategory = evt.category.toLowerCase().includes(q);
-      if (!matchTitle && !matchArtist && !matchVenue && !matchCategory) return false;
+      if (!matchTitle && !matchArtist && !matchVenue && !matchCity && !matchCategory) return false;
     }
     return true;
   });
 
-  // Sort
   if (sortBy === 'price_asc') {
     filtered.sort((a, b) => a.price - b.price);
   } else if (sortBy === 'price_desc') {
@@ -67,82 +80,139 @@ export default function EventsListing() {
   }
 
   return (
-    <div className="bg-[#f3f1ed] min-h-screen text-zinc-900 font-sans pb-24">
-      {/* Page Header */}
-      <div className="bg-white border-b border-zinc-200">
-        <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2 text-xs text-zinc-500 mb-1">
-                <Link to="/tickets" className="hover:text-[#f76e28]">Home</Link>
-                <span>/</span>
-                <span className="text-zinc-900 font-semibold">Live Events</span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-black text-zinc-900 tracking-tight">
-                Live Events, Concerts & Experiences
-              </h1>
-              <p className="text-xs text-zinc-500 mt-0.5">
-                From arena rock tours and live stand-up comedy to high-stakes sports matches and workshops.
-              </p>
-            </div>
+    <div className="bg-[#fdfaf6] min-h-screen text-stone-900 font-sans pb-24">
+      {/* Dedicated Breadcrumb */}
+      <div className="bg-white border-b border-stone-200">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between text-xs">
+          <div className="flex items-center gap-2 text-stone-500">
+            <Link to="/tickets" className="hover:text-[#f76e28] font-semibold flex items-center gap-1">
+              <ArrowLeft size={13} /> All Categories
+            </Link>
+            <span>/</span>
+            <span className="text-stone-900 font-black">
+              {isConcertsMode ? 'Live Concerts & Festivals' : isComedyMode ? 'Stand-up Comedy Shows' : 'Live Experiences'}
+            </span>
+          </div>
 
-            {/* Quick Search */}
-            <div className="relative max-w-xs w-full">
-              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" />
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search by event, artist or venue..."
-                className="w-full pl-9 pr-4 py-2 bg-zinc-50 border border-zinc-200 focus:border-[#f76e28] rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-[#f76e28]/20 transition-all"
-              />
-            </div>
+          <div className="flex items-center gap-2">
+            <Link
+              to="/tickets/concerts"
+              className={`px-3 py-1 rounded-full font-bold transition-all ${isConcertsMode ? 'bg-[#f76e28] text-white' : 'bg-orange-50 text-stone-900'}`}
+            >
+              Concerts
+            </Link>
+            <Link
+              to="/tickets/comedy"
+              className={`px-3 py-1 rounded-full font-bold transition-all ${isComedyMode ? 'bg-[#f76e28] text-white' : 'bg-orange-50 text-[#f76e28]'}`}
+            >
+              Stand-up Comedy
+            </Link>
           </div>
         </div>
       </div>
 
-      <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 pt-8">
+      {/* Hero Section — Bright Copper Sulphate Blue */}
+      <section className="bg-gradient-to-br from-[#ea580c] via-[#f76e28] to-[#de5713] text-white py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-black uppercase tracking-wider text-orange-200 mb-3">
+              {isComedyMode ? <Mic size={13} /> : <Music size={13} />}
+              {isComedyMode
+                ? 'Intimate Comedy Clubs & Auditorium Tours'
+                : isConcertsMode
+                ? 'Arena Headliners, Music Festivals & Symphonies'
+                : 'Verified GoMo Live Passes'}
+            </span>
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+              {isComedyMode
+                ? `Stand-Up Comedy Specials & Open Mics`
+                : isConcertsMode
+                ? `Live Music Concerts & Festival Passes`
+                : `Concerts, Stand-Up Comedy & Live Shows`}
+            </h1>
+            <p className="text-xs sm:text-sm text-orange-100 mt-2 leading-relaxed">
+              {isComedyMode
+                ? 'Reserve Front-Row Cabaret tables, Club Seating, or Auditorium Stalls at top venues including The Comedy Theatre, The Music Academy, Medai & CODISSIA.'
+                : 'Book official Phase-1 & Phase-2 General Admission (GA), Super Fan Pit barricades, and VIP Elevated Deck passes with guaranteed QR entry.'}
+            </p>
+          </div>
+
+          {/* Quick Search Input */}
+          <div className="w-full md:w-80 bg-white rounded-2xl p-2 shadow-xl text-stone-900">
+            <div className="relative flex items-center">
+              <Search size={16} className="absolute left-3 text-[#f76e28]" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Search artist, venue, or city..."
+                className="w-full pl-9 pr-4 py-2.5 bg-[#fdfaf6] rounded-xl text-xs font-semibold outline-none focus:bg-white"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* Left Column: Filter Sidebar */}
+
+          {/* Left Column: Filters */}
           <div className="lg:col-span-3 space-y-6">
-            <div className="bg-white rounded-2xl p-6 shadow-xs border border-zinc-200 space-y-6">
-              <div className="flex items-center justify-between pb-3 border-b border-zinc-100">
+            <div className="bg-white rounded-2xl p-6 shadow-xs border border-stone-200 space-y-6">
+              <div className="flex items-center justify-between pb-3 border-b border-stone-200">
                 <div className="flex items-center gap-2">
                   <Filter size={16} className="text-[#f76e28]" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-zinc-900">Filters</span>
+                  <span className="text-xs font-black uppercase tracking-wider text-stone-900">Refine Shows</span>
                 </div>
                 <button
                   onClick={resetFilters}
-                  className="text-[11px] font-semibold text-[#f76e28] hover:text-[#e05b16] flex items-center gap-1 cursor-pointer"
+                  className="text-[11px] font-bold text-[#f76e28] hover:underline flex items-center gap-1 cursor-pointer"
                 >
-                  <RotateCcw size={11} />
-                  <span>Reset</span>
+                  <RotateCcw size={11} /> Reset
                 </button>
               </div>
 
               {/* Category Filter */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2.5">Category</h4>
+                <h4 className="text-xs font-black uppercase tracking-wider text-stone-900 mb-2.5">Category</h4>
                 <div className="space-y-1.5">
                   {[
-                    { id: 'all', label: 'All Categories' },
-                    { id: 'concerts', label: 'Concerts & Music' },
+                    { id: 'all', label: 'All Live Experiences' },
+                    { id: 'concerts', label: 'Concerts & Music Festivals' },
                     { id: 'stand-up comedy', label: 'Stand-up Comedy' },
                     { id: 'sports', label: 'Sports & Matches' },
-                    { id: 'theatre', label: 'Theatre & Plays' },
-                    { id: 'activities', label: 'Workshops & Activities' }
+                    { id: 'theatre', label: 'Theatre & Stage Plays' }
                   ].map((c) => (
                     <button
                       key={c.id}
                       onClick={() => setActiveCategory(c.id)}
-                      className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
-                        activeCategory === c.id 
-                          ? 'bg-[#f76e28] text-white shadow-xs' 
-                          : 'bg-zinc-50 hover:bg-zinc-100 text-zinc-700'
+                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        activeCategory.toLowerCase() === c.id
+                          ? 'bg-[#f76e28] text-white shadow-xs'
+                          : 'bg-[#fdfaf6] hover:bg-orange-100/70/70 text-stone-700'
                       }`}
                     >
-                      <span>{c.label}</span>
+                      {c.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Language */}
+              <div>
+                <h4 className="text-xs font-black uppercase tracking-wider text-stone-900 mb-2.5">Show Language</h4>
+                <div className="flex flex-wrap gap-1.5">
+                  {['all', 'English', 'Hindi', 'Tamil'].map(l => (
+                    <button
+                      key={l}
+                      onClick={() => setActiveLanguage(l)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${
+                        activeLanguage === l
+                          ? 'bg-[#f76e28] text-white'
+                          : 'bg-orange-50 text-stone-700 hover:bg-orange-100/70'
+                      }`}
+                    >
+                      {l === 'all' ? 'All' : l}
                     </button>
                   ))}
                 </div>
@@ -150,49 +220,56 @@ export default function EventsListing() {
 
               {/* Price Filter */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2.5">Price Range</h4>
+                <h4 className="text-xs font-black uppercase tracking-wider text-stone-900 mb-2.5">Pass Budget</h4>
                 <div className="space-y-1.5">
                   {[
                     { id: 'all', label: 'Any Price' },
                     { id: 'under_1000', label: 'Under ₹1,000' },
                     { id: '1000_3000', label: '₹1,000 to ₹3,000' },
-                    { id: 'above_3000', label: 'Above ₹3,000' }
+                    { id: 'above_3000', label: 'VIP & Fan Pit (₹3,000+)' }
                   ].map((p) => (
                     <button
                       key={p.id}
                       onClick={() => setActivePriceRange(p.id)}
-                      className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold flex items-center justify-between transition-all cursor-pointer ${
-                        activePriceRange === p.id 
-                          ? 'bg-zinc-900 text-white shadow-xs' 
-                          : 'bg-zinc-50 hover:bg-zinc-100 text-zinc-700'
+                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                        activePriceRange === p.id
+                          ? 'bg-[#f76e28] text-white shadow-xs'
+                          : 'bg-[#fdfaf6] hover:bg-orange-100/70/70 text-stone-700'
                       }`}
                     >
-                      <span>{p.label}</span>
+                      {p.label}
                     </button>
                   ))}
                 </div>
               </div>
 
+              {/* Authentic Booking Tip Box */}
+              <div className="p-3.5 rounded-2xl bg-orange-50 border border-orange-200 text-[11px] text-stone-700 space-y-1">
+                <span className="font-black text-stone-900 flex items-center gap-1">
+                  <ShieldCheck size={14} className="text-emerald-600" /> Official Primary Tickets
+                </span>
+                <p className="leading-relaxed">
+                  Verified RFID wristbands &amp; dynamic QR M-Tickets directly from official festival &amp; comedy club organizers.
+                </p>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Events Grid & Sorting */}
+          {/* Right Column: Events Grid */}
           <div className="lg:col-span-9 space-y-6">
-            
-            {/* Top Toolbar */}
-            <div className="flex items-center justify-between bg-white px-5 py-3.5 rounded-xl border border-zinc-200">
-              <span className="text-xs font-bold text-zinc-700">
-                Showing <strong className="text-zinc-900">{filtered.length}</strong> Experiences
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-white px-5 py-3.5 rounded-2xl border border-stone-200">
+              <span className="text-xs font-bold text-stone-700">
+                Showing <strong className="text-stone-900">{filtered.length}</strong> Verified Live Shows
               </span>
 
               <div className="flex items-center gap-2 text-xs">
-                <span className="text-zinc-400 font-medium">Sort By:</span>
+                <span className="text-stone-400 font-medium">Sort By:</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-zinc-50 border border-zinc-200 text-zinc-800 font-semibold py-1 px-2.5 rounded-lg focus:outline-none cursor-pointer text-xs"
+                  className="bg-orange-50 border border-orange-200 text-stone-900 font-bold py-1.5 px-3 rounded-xl focus:outline-none cursor-pointer text-xs"
                 >
-                  <option value="popular">Popularity</option>
+                  <option value="popular">Trending</option>
                   <option value="rating">Top Rated</option>
                   <option value="price_asc">Price: Low to High</option>
                   <option value="price_desc">Price: High to Low</option>
@@ -200,19 +277,15 @@ export default function EventsListing() {
               </div>
             </div>
 
-            {/* Events Grid */}
             {filtered.length === 0 ? (
-              <div className="bg-white rounded-2xl p-12 text-center border border-zinc-200 space-y-4">
-                <Ticket size={36} className="text-zinc-300 mx-auto" />
-                <h3 className="text-lg font-black text-zinc-900">No Events Match Your Selected Criteria</h3>
-                <p className="text-xs text-zinc-500 max-w-sm mx-auto">
-                  Try clearing some filter options or exploring all categories.
-                </p>
+              <div className="bg-white rounded-2xl p-12 text-center border border-orange-200 space-y-4">
+                <Ticket size={36} className="text-[#f76e28] mx-auto" />
+                <h3 className="text-lg font-black text-stone-900">No Shows Match Your Filters</h3>
                 <button
                   onClick={resetFilters}
-                  className="px-5 py-2 rounded-lg bg-[#f76e28] text-white font-bold text-xs uppercase tracking-wider"
+                  className="px-5 py-2 rounded-xl bg-[#f76e28] text-white font-bold text-xs uppercase tracking-wider cursor-pointer"
                 >
-                  Clear All Filters
+                  Reset All Filters
                 </button>
               </div>
             ) : (
@@ -224,10 +297,9 @@ export default function EventsListing() {
                     <Link
                       key={evt.id}
                       to={`/tickets/event/${evt.id}`}
-                      className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-zinc-200/80 hover:shadow-xl transition-all duration-300 flex flex-col group-hover:-translate-y-1"
+                      className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-stone-200 hover:border-[#f76e28] hover:shadow-xl transition-all duration-300 flex flex-col"
                     >
-                      {/* Cover Artwork */}
-                      <div className="relative aspect-[16/10] w-full bg-zinc-950 overflow-hidden">
+                      <div className="relative aspect-[16/10] w-full bg-orange-100/70 overflow-hidden">
                         <img
                           src={evt.cover_image}
                           alt={evt.title}
@@ -238,60 +310,61 @@ export default function EventsListing() {
                           }}
                         />
 
-                        {/* Category Badge */}
-                        <div className="absolute top-3 left-3 bg-black/75 backdrop-blur-xs text-[#f76e28] text-[9px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md border border-[#f76e28]/30">
+                        <div className="absolute top-3 left-3 bg-[#f76e28]/95 text-white text-[9px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">
                           {evt.category}
                         </div>
 
-                        {/* Wishlist Heart */}
+                        {evt.phaseStatus && (
+                          <div className="absolute top-3 right-12 bg-[#f76e28] text-white text-[9px] font-black uppercase px-2 py-1 rounded-full shadow-xs">
+                            {evt.phaseStatus}
+                          </div>
+                        )}
+
                         <button
                           onClick={(e) => handleWishlist(e, evt)}
-                          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center transition-transform hover:scale-110 z-10"
+                          className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-stone-900 flex items-center justify-center shadow-md transition-transform hover:scale-110 z-10 cursor-pointer"
                           title="Wishlist"
                         >
                           <Heart size={14} className={isWishlisted ? 'fill-rose-500 text-rose-500' : ''} />
                         </button>
 
-                        {/* Date overlay bar */}
-                        <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black via-black/80 to-transparent p-3 pt-6 flex items-center justify-between text-white text-xs font-bold">
-                          <span className="flex items-center gap-1.5 text-amber-400">
-                            <Calendar size={13} />
-                            <span>{evt.date}</span>
+                        <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-stone-900/90 via-stone-900/60 to-transparent p-3 pt-6 flex items-center justify-between text-white text-xs font-bold">
+                          <span className="flex items-center gap-1.5 text-amber-300">
+                            <Calendar size={13} /> {evt.date}
                           </span>
-                          <span className="text-[11px] text-zinc-300 font-medium">
-                            {evt.time}
-                          </span>
+                          <span className="text-[11px] text-orange-100">{evt.time}</span>
                         </div>
                       </div>
 
-                      {/* Content Card */}
                       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                         <div>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">
-                            {evt.genre}
-                          </span>
-                          <h3 className="font-bold text-zinc-900 text-base leading-snug group-hover:text-[#f76e28] transition-colors line-clamp-1">
-                            {evt.title}
-                          </h3>
-                          <p className="text-xs text-zinc-500 line-clamp-1 mt-1">
-                            {evt.artist}
-                          </p>
-                          <p className="text-xs text-zinc-400 flex items-center gap-1 mt-2 truncate">
-                            <MapPin size={12} className="shrink-0" />
-                            <span className="truncate">{evt.venue}</span>
-                          </p>
-                        </div>
-
-                        {/* Bottom Price & Action */}
-                        <div className="pt-4 mt-4 border-t border-zinc-100 flex items-center justify-between">
-                          <div>
-                            <span className="block text-[10px] text-zinc-400 uppercase font-bold">Starts from</span>
-                            <span className="text-base font-black text-zinc-900">
-                              {formatLocalPrice(evt.price)}
+                          <div className="flex items-center justify-between gap-2 mb-1">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-[#f76e28]">{evt.genre}</span>
+                            <span className="text-[10px] font-bold text-amber-600 flex items-center gap-0.5">
+                              <Star size={11} className="fill-amber-400 text-amber-400" /> {evt.rating}
                             </span>
                           </div>
+                          <h3 className="font-black text-stone-900 text-base leading-snug group-hover:text-[#f76e28] transition-colors line-clamp-1">
+                            {evt.title}
+                          </h3>
+                          <p className="text-xs text-stone-600 font-medium line-clamp-1 mt-0.5">{evt.artist}</p>
+                          <p className="text-xs text-stone-500 flex items-center gap-1 mt-2 truncate">
+                            <MapPin size={12} className="text-[#f76e28] shrink-0" />
+                            <span className="truncate">{evt.venue}, {evt.city}</span>
+                          </p>
+                          {evt.entryFormat && (
+                            <p className="text-[10px] text-[#f76e28] font-semibold mt-1.5 line-clamp-1">
+                              {evt.entryFormat}
+                            </p>
+                          )}
+                        </div>
 
-                          <span className="px-3 py-1.5 rounded-lg bg-orange-50 text-[#f76e28] group-hover:bg-[#f76e28] group-hover:text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                        <div className="pt-4 mt-4 border-t border-sky-50 flex items-center justify-between">
+                          <div>
+                            <span className="block text-[10px] text-stone-400 uppercase font-bold">Tickets from</span>
+                            <span className="text-base font-black text-stone-900">{formatLocalPrice(evt.price)}</span>
+                          </div>
+                          <span className="px-3.5 py-2 rounded-xl bg-[#f76e28] text-white font-bold text-xs uppercase tracking-wider shadow-xs">
                             Book Passes
                           </span>
                         </div>

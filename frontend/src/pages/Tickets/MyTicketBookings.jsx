@@ -16,7 +16,8 @@ export default function MyTicketBookings() {
   const [selectedTicketModal, setSelectedTicketModal] = useState(null);
   const [cancelModalBooking, setCancelModalBooking] = useState(null);
   const [cancelling, setCancelling] = useState(false);
-  const [activeCategoryTab, setActiveCategoryTab] = useState('all'); // 'all' | 'movie' | 'bus'
+  const [activeCategoryTab, setActiveCategoryTab] = useState('all'); // 'all' | 'movie' | 'bus' | 'train' | 'flight'
+  const [statusTab, setStatusTab] = useState('all'); // 'all' | 'upcoming' | 'completed' | 'cancelled'
 
   const navigate = useNavigate();
   const { formatLocalPrice } = useCurrency();
@@ -132,8 +133,15 @@ export default function MyTicketBookings() {
     document.body.removeChild(link);
   };
 
-  // Filter by category tab
+  // Filter by category and status tab
   const displayedBookings = bookings.filter(b => {
+    const isCancelled = b.status === 'Cancelled' || b.status === 'cancelled';
+    const bookingDateStr = b.booking_date;
+    const isPast = bookingDateStr ? new Date(bookingDateStr) < new Date(new Date().toDateString()) : false;
+    if (statusTab === 'cancelled' && !isCancelled) return false;
+    if (statusTab === 'completed' && (isCancelled || !isPast)) return false;
+    if (statusTab === 'upcoming' && (isCancelled || isPast)) return false;
+
     if (activeCategoryTab === 'all') return true;
     if (activeCategoryTab === 'train') return b.booking_type === 'train' || b.type === 'train';
     if (activeCategoryTab === 'flight') return b.booking_type === 'flight' || b.type === 'flight';
@@ -167,10 +175,10 @@ export default function MyTicketBookings() {
           <div className="text-center md:text-left">
             <div className="flex items-center justify-center md:justify-start gap-2">
               <h1 className="text-xl sm:text-2xl font-black text-zinc-900 tracking-tight">
-                {user?.full_name || 'Guest Booking Account'}
+                My Trips &amp; Passes
               </h1>
               <span className="text-[10px] font-bold uppercase tracking-wider bg-orange-50 text-[#f76e28] px-2 py-0.5 rounded-md border border-orange-200">
-                Verified Profile
+                {user?.full_name || 'Travel Wallet'}
               </span>
             </div>
             <p className="text-xs text-zinc-500 mt-1 flex items-center justify-center md:justify-start gap-1.5">
@@ -198,7 +206,7 @@ export default function MyTicketBookings() {
             </Link>
             <Link
               to="/tickets/flights"
-              className="px-3.5 py-2 rounded-xl bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 text-xs font-bold transition-all shadow-2xs"
+              className="px-3.5 py-2 rounded-xl bg-orange-50 text-sky-700 hover:bg-orange-100/70 border border-orange-200 text-xs font-bold transition-all shadow-2xs"
             >
               + Flight
             </Link>
@@ -246,9 +254,30 @@ export default function MyTicketBookings() {
             ))}
           </div>
 
-          <span className="text-xs font-bold text-zinc-500">
-            Showing {displayedBookings.length} {displayedBookings.length === 1 ? 'Pass' : 'Passes'}
-          </span>
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex items-center gap-1 bg-white border border-zinc-200 rounded-xl p-1">
+              {[
+                { id: 'all', label: 'All' },
+                { id: 'upcoming', label: 'Upcoming' },
+                { id: 'completed', label: 'Completed' },
+                { id: 'cancelled', label: 'Cancelled' }
+              ].map(st => (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => setStatusTab(st.id)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                    statusTab === st.id ? 'bg-[#f76e28] text-white' : 'text-zinc-600 hover:text-[#f76e28]'
+                  }`}
+                >
+                  {st.label}
+                </button>
+              ))}
+            </div>
+            <span className="text-xs font-bold text-zinc-500">
+              Showing {displayedBookings.length} {displayedBookings.length === 1 ? 'Pass' : 'Passes'}
+            </span>
+          </div>
         </div>
 
         {/* Bookings Cards Grid */}
@@ -268,7 +297,7 @@ export default function MyTicketBookings() {
               </Link>
               <Link
                 to="/tickets/buses"
-                className="px-5 py-2.5 rounded-xl bg-[#1f2533] text-white text-xs font-bold uppercase tracking-wider shadow-md"
+                className="px-5 py-2.5 rounded-xl bg-[#f76e28] hover:bg-[#de5713] text-white text-xs font-bold uppercase tracking-wider shadow-md"
               >
                 Book Bus
               </Link>
@@ -291,15 +320,15 @@ export default function MyTicketBookings() {
                   }`}
                 >
                   {/* Left Ticket Stub with Perforation Notches */}
-                  <div className="bg-[#1f2533] text-white p-5 sm:w-48 flex flex-col items-center justify-between text-center relative border-b sm:border-b-0 sm:border-r border-dashed border-zinc-700 shrink-0">
+                  <div className="bg-gradient-to-br from-[#f76e28] to-[#de5713] text-white p-5 sm:w-48 flex flex-col items-center justify-between text-center relative border-b sm:border-b-0 sm:border-r border-dashed border-orange-200/40 shrink-0">
                     {/* Top & Bottom Perforation Notches */}
                     <div className="hidden sm:block absolute -top-3.5 -right-3.5 w-7 h-7 rounded-full bg-[#f3f1ed] border-b border-zinc-300 z-10"></div>
                     <div className="hidden sm:block absolute -bottom-3.5 -right-3.5 w-7 h-7 rounded-full bg-[#f3f1ed] border-t border-zinc-300 z-10"></div>
 
                     <div className="space-y-1">
-                      <span className="text-[9px] font-black uppercase tracking-widest text-[#f76e28] flex items-center justify-center gap-1">
+                      <span className="text-[9px] font-black uppercase tracking-widest text-orange-100 flex items-center justify-center gap-1">
                         {isBus ? <Bus size={11} /> : <Film size={11} />}
-                        <span>{isBus ? 'GOMO BUS' : 'GOMO CINEMA'}</span>
+                        <span>{isBus ? 'GOMO BUS' : 'GOMO TICKETS'}</span>
                       </span>
                       <p className="text-xs font-black text-white truncate max-w-[140px]">
                         {displayTitle}
@@ -312,11 +341,11 @@ export default function MyTicketBookings() {
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-mono font-bold text-zinc-400 block">
+                      <span className="text-[10px] font-mono font-bold text-orange-100 block">
                         {b.booking_id || b.id}
                       </span>
                       {b.pnr && (
-                        <span className="text-[10px] font-mono text-emerald-400 block font-bold bg-emerald-950/60 px-2 py-0.5 rounded mt-0.5 border border-emerald-800/80">
+                        <span className="text-[10px] font-mono text-white block font-bold bg-white/20 px-2 py-0.5 rounded mt-0.5 border border-white/30">
                           {b.pnr}
                         </span>
                       )}
@@ -346,10 +375,18 @@ export default function MyTicketBookings() {
                             {displaySub}
                           </p>
                         </div>
-                        <span className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md shrink-0 ${
-                          isCancelled ? 'bg-rose-50 text-rose-600 border border-rose-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                        <span className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shrink-0 border ${
+                          isCancelled
+                            ? 'bg-rose-50 text-rose-700 border-rose-200'
+                            : (b.booking_date && new Date(b.booking_date) < new Date(new Date().toDateString()))
+                              ? 'bg-stone-100 text-stone-600 border-stone-200'
+                              : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                         }`}>
-                          {b.status || 'Confirmed'}
+                          {isCancelled
+                            ? 'Cancelled'
+                            : (b.booking_date && new Date(b.booking_date) < new Date(new Date().toDateString()))
+                              ? 'Completed'
+                              : (b.status || 'Confirmed • Upcoming')}
                         </span>
                       </div>
 
@@ -538,19 +575,19 @@ export default function MyTicketBookings() {
               </div>
 
               {/* QR Turnstile Scanner Frame */}
-              <div className="bg-[#1f2533] text-white p-4 rounded-2xl flex items-center gap-4">
+              <div className="bg-gradient-to-r from-[#f76e28] to-[#de5713] text-white p-4 rounded-2xl flex items-center gap-4">
                 <div className="p-2 bg-white rounded-xl shrink-0">
                   <QrCode size={72} className="text-zinc-900" />
                 </div>
                 <div className="space-y-1">
-                  <span className="text-[9px] font-mono font-bold text-emerald-400 uppercase tracking-widest block">
+                  <span className="text-[9px] font-mono font-bold text-orange-100 uppercase tracking-widest block">
                     GATE TURNSTILE SCANNER
                   </span>
                   <span className="font-mono text-xs font-bold text-white block">
                     {selectedTicketModal.booking_id || selectedTicketModal.id}
                   </span>
-                  <span className="text-[10px] text-zinc-400 block">
-                    Total: <strong className="text-amber-400">{formatLocalPrice(selectedTicketModal.total_amount)}</strong>
+                  <span className="text-[10px] text-orange-100 block">
+                    Total: <strong className="text-white">{formatLocalPrice(selectedTicketModal.total_amount)}</strong>
                   </span>
                 </div>
               </div>

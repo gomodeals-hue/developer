@@ -388,7 +388,7 @@ const SellerOffers = ({ onOfferUpdate }) => {
                 
                 {/* Visual guidelines */}
                 <div className="text-[9px] uppercase tracking-wider text-orange-500 bg-amber-50/40 border border-amber-200/55 p-3 leading-relaxed text-left">
-                  ⚠️ Note: Counter offers will be proposed directly back to the customer's dashboard. Customer must accept or counter again to finalize the discount token.
+                  Note: Counter offers will be proposed directly back to the customer's dashboard. Customer must accept or counter again to finalize the discount token.
                 </div>
 
                 {errorMsg && (

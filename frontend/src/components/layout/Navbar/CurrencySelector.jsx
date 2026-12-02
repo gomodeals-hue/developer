@@ -1,19 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Coins, ChevronDown, Check, Sparkles } from "lucide-react";
+import { Coins, ChevronDown, Check, Sparkles, Globe } from "lucide-react";
 import { useShop } from "../../../context/ShopContext";
-
-// Flag emoji map for country codes
-const FLAG_MAP = {
-  IN: "🇮🇳",
-  US: "🇺🇸",
-  GB: "🇬🇧",
-  EU: "🇪🇺",
-  CA: "🇨🇦",
-  AU: "🇦🇺",
-  JP: "🇯🇵",
-  AE: "🇦🇪",
-};
 
 /**
  * CurrencySelector component
@@ -36,7 +24,7 @@ const CurrencySelector = ({ isTransparent = false, isMobile = false }) => {
   };
 
   const current = selectedCountry || fallbackCountry;
-  const currentFlag = FLAG_MAP[current.code] || "🇮🇳";
+  const currentCode = (current.code || "IN").toUpperCase();
 
   // Close on click outside or Escape
   useEffect(() => {
@@ -97,9 +85,11 @@ const CurrencySelector = ({ isTransparent = false, isMobile = false }) => {
               : "bg-stone-50 hover:bg-white text-stone-800 border-2 border-stone-200/90 hover:border-orange-300 hover:shadow-sm"
         }`}
       >
-        {/* Country Flag */}
-        <span className="text-base sm:text-lg leading-none filter drop-shadow-xs">
-          {currentFlag}
+        {/* Country Badge */}
+        <span className={`inline-flex items-center justify-center px-1.5 py-0.5 rounded text-[10px] font-black leading-none ${
+          isTransparent ? "bg-white/25 text-white" : "bg-orange-100 text-[#f76e28]"
+        }`}>
+          {currentCode}
         </span>
 
         {/* Currency Code & Symbol */}
@@ -147,7 +137,7 @@ const CurrencySelector = ({ isTransparent = false, isMobile = false }) => {
               {list.map((c) => {
                 const isSelected = (current.name || "").toLowerCase() === (c.name || "").toLowerCase() ||
                                    (current.currency || "") === c.currency;
-                const flag = FLAG_MAP[c.code] || "🌐";
+                const badgeCode = (c.code || "").toUpperCase();
 
                 return (
                   <button
@@ -161,8 +151,8 @@ const CurrencySelector = ({ isTransparent = false, isMobile = false }) => {
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="text-xl leading-none filter drop-shadow-xs shrink-0">
-                        {flag}
+                      <span className="w-7 h-7 rounded-lg bg-orange-50 border border-orange-200 text-[#f76e28] text-[10px] font-black flex items-center justify-center shrink-0">
+                        {badgeCode || <Globe size={13} />}
                       </span>
                       <div className="min-w-0">
                         <div className="text-xs font-bold leading-tight truncate">

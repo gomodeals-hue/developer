@@ -1,27 +1,70 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useParams, useSearchParams, useNavigate, Link } from 'react-router-dom';
+import React, { useState, useEffect, useMemo } from 'react';
+import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  ArrowLeft, CreditCard, Armchair, ZoomIn, ZoomOut, 
-  Edit2, Accessibility, ShieldCheck, Check, Sparkles, X, 
-  ChevronRight, Bike, Car, Truck, Clock, MapPin, Film, 
-  RotateCcw, Info, Star, Volume2, Popcorn
+import {
+  ArrowLeft, ZoomIn, ZoomOut, Edit2, Accessibility,
+  Check, ChevronRight, MapPin, Popcorn, Armchair, ShieldCheck, Info,
+  Bike, Car, Bus, Users
 } from 'lucide-react';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useToast } from '../../context/ToastContext';
 import AddonsModal from '../../components/Tickets/AddonsModal';
 import { API } from '../../config/ticketApi';
+import { getMovieById } from '../../data/mockTicketData';
 
-const VEHICLE_TIERS = [
-  { count: 1, label: '1 Ticket', type: 'Cycle', icon: '🚲' },
-  { count: 2, label: '2 Tickets', type: 'Scooter', icon: '🛵' },
-  { count: 3, label: '3 Tickets', type: 'Auto', icon: '🛺' },
-  { count: 4, label: '4 Tickets', type: 'Mini', icon: '🚗' },
-  { count: 5, label: '5 Tickets', type: 'Sedan', icon: '🚘' },
-  { count: 6, label: '6 Tickets', type: 'SUV', icon: '🚙' },
-  { count: 7, label: '7 Tickets', type: 'Van', icon: '🚐' },
-  { count: 8, label: '8 Tickets', type: 'Bus', icon: '🚌' }
+const SEAT_COUNT_OPTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+const VEHICLE_FOR_COUNT = {
+  1: { Icon: Bike, label: 'Solo Ride' },
+  2: { Icon: Bike, label: 'Two Wheeler' },
+  3: { Icon: Car, label: 'Compact Ride' },
+  4: { Icon: Car, label: 'Hatchback' },
+  5: { Icon: Car, label: 'Sedan' },
+  6: { Icon: Car, label: 'SUV' },
+  7: { Icon: Bus, label: 'MPV Van' },
+  8: { Icon: Bus, label: 'Mini Bus' },
+  9: { Icon: Users, label: 'Traveller' },
+  10: { Icon: Users, label: 'Coach Group' }
+};
+
+const SHOWTIME_SLOTS = [
+  { time: '11:25 AM', format: '4K DOLBY ATMOS' },
+  { time: '12:10 PM', format: '4K DOLBY ATMOS' },
+  { time: '03:00 PM', format: '4K DOLBY ATMOS' },
+  { time: '05:50 PM', format: '4K DOLBY ATMOS' },
+  { time: '06:20 PM', format: '4K DOLBY ATMOS' },
+  { time: '09:30 PM', format: '4K DOLBY ATMOS' },
+  { time: '10:00 PM', format: '4K DOLBY ATMOS' },
+  { time: '10:30 PM', format: 'GOLD' }
 ];
+
+// Authentic Theatre Rows (Top = Back of Hall / Elite, Bottom = Front Rows Closest to Screen / Economy)
+const ELITE_ROWS = [
+  { row: 'A', left: [1, 2, 3, 4, 5, 6, 7, 8, 9], center: [10, 11], right: [12, 13, 14, 15, 16, 17, 18], sold: [1, 2, 17, 18], bestseller: [] },
+  { row: 'B', left: [1, 2, 3, 4, 5, 6, 7, 8, 9], center: [], right: [10, 11, 12, 13, 14, 15, 16, 17], sold: [10, 11], bestseller: [] },
+  { row: 'C', left: [1, 2, 3, 4, 5, 6, 7, 8, 9], center: [], right: [10, 11, 12, 13, 14, 15, 16, 17], sold: [], bestseller: [5, 6, 12, 13] },
+  { row: 'D', left: [1, 2, 3, 4, 5, 6, 7, 8, 9], center: [], right: [10, 11, 12, 13, 14, 15, 16, 17], sold: [4, 5], bestseller: [6, 7, 11, 12] },
+  { row: 'E', left: [1, 2, 3, 4, 5, 6, 7, 8, 9], center: [], right: [10, 11, 12, 13, 14, 15, 16, 17], sold: [8, 9], bestseller: [4, 5, 12, 13] },
+  { row: 'F', left: [1, 2, 3, 4, 5, 6, 7, 8, 9], center: [], right: [10, 11, 12, 13, 14], sold: [], bestseller: [5, 6] },
+  { row: 'G', left: [1, 2, 3, 4, 5, 6, 7, 8, 9], center: [], right: [10, 11, 12, 13, 14], sold: [], bestseller: [] },
+  { row: 'H', left: [1, 2, 3, 4, 5, 6, 7, 8, 9], center: [], right: [10, 11, 12, 13, 14], sold: [], bestseller: [] },
+  { row: 'I', left: [1, 2, 3, 4, 5, 6, 7, 8, 9], center: [], right: [10, 11, 12, 13, 14], sold: [], bestseller: [] },
+  { row: 'J', left: [1, 2, 3, 4, 5, 6, 7, 8, 9], center: [], right: [10, 11, 12, 13, 14], sold: [8, 9, 10, 11, 12], bestseller: [] }
+];
+
+const ELITE_LOWER_ROWS = [
+  { row: 'K', left: [1, 2, 3, 4, 5, 6, 7, 8, 9], right: [10, 11, 12, 13, 14, 15, 16, 17], sold: [] },
+  { row: 'L', left: [1, 2, 3, 4, 5, 6, 7, 8, 9], right: [10, 11, 12, 13, 14, 15, 16, 17], sold: [] },
+  { row: 'M', left: [1, 2, 3, 4, 5, 6, 7, 8, 9], right: [], sold: [] }
+];
+
+const ECONOMY_ROWS = [
+  { row: 'M', left: [], right: [10, 11, 12, 13, 14, 15, 16, 17], sold: [10, 11, 12, 13] },
+  { row: 'N', left: [1, 2, 3, 4, 5, 6, 7, 8, 9], right: [10, 11, 12, 13, 14, 15, 16], sold: [] }
+];
+
+const ELITE_PRICE = 183.80;
+const ECONOMY_PRICE = 54.35;
 
 export default function TicketBooking() {
   const { showtimeId } = useParams();
@@ -30,85 +73,80 @@ export default function TicketBooking() {
   const { showToast } = useToast();
   const { formatLocalPrice } = useCurrency();
 
-  const time = searchParams.get('time') || '01:20 PM';
-  const theatre = searchParams.get('theatre') || 'KG Cinemas: Coimbatore';
-  const date = searchParams.get('date') || '2026-10-16';
-  const lang = searchParams.get('lang') || 'English';
+  const movieIdParam = searchParams.get('movie') || 'mov_street_fighter';
+  const initialTime = searchParams.get('time') || '12:10 PM';
+  const theatre = searchParams.get('theatre') || 'Broadway Cinemas: Coimbatore';
+  const date = searchParams.get('date') || '2026-12-02';
+  const lang = searchParams.get('lang') || 'Tamil';
 
+  const [activeTime, setActiveTime] = useState(initialTime);
   const [seats, setSeats] = useState([]);
   const [showtime, setShowtime] = useState(null);
-  const [movie, setMovie] = useState(null);
-  const [selectedSeats, setSelectedSeats] = useState(['A04', 'A05']); // Default 2 seats
+  const [movie, setMovie] = useState(() => getMovieById(movieIdParam));
+  const [selectedSeats, setSelectedSeats] = useState([]);
   const [maxTickets, setMaxTickets] = useState(2);
-  const [showTicketModal, setShowTicketModal] = useState(false);
+  const [pendingSeatCount, setPendingSeatCount] = useState(2);
+  const [showTicketModal, setShowTicketModal] = useState(true);
+  const [preferBestseller, setPreferBestseller] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
   const [isAddonsModalOpen, setIsAddonsModalOpen] = useState(false);
-  const [hoveredSeat, setHoveredSeat] = useState(null);
   const [quickPopcornAdded, setQuickPopcornAdded] = useState(false);
 
-  // 10-minute seat lock countdown timer
-  const [timeLeft, setTimeLeft] = useState(600);
-
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(prev => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const formatTimer = (seconds) => {
-    const m = Math.floor(seconds / 60).toString().padStart(2, '0');
-    const s = (seconds % 60).toString().padStart(2, '0');
-    return `${m}:${s}`;
-  };
-
-  useEffect(() => {
-    fetch(`${API}/api/showtimes/${showtimeId}/seats?date=${date}&time=${encodeURIComponent(time)}`)
+    fetch(`${API}/api/showtimes/${showtimeId}/seats?date=${date}&time=${encodeURIComponent(activeTime)}`)
       .then(res => res.json())
       .then(data => {
         if (data && data.seats && data.seats.length > 0) {
           setSeats(data.seats);
-          setShowtime(data.showtime);
-          setMovie(data.movie);
+          if (data.showtime) setShowtime(data.showtime);
+          if (data.movie) setMovie(data.movie);
         }
       })
       .catch(() => {});
-  }, [showtimeId, date, time]);
+  }, [showtimeId, date, activeTime]);
 
-  // Toggle seat selection with tactile feel
-  const handleSeatClick = (seat) => {
-    if (seat.isBooked || seat.isHeld) return;
+  const handleConfirmSeatCountModal = () => {
+    setMaxTickets(pendingSeatCount);
+    setSelectedSeats(prev => prev.slice(0, pendingSeatCount));
+    setShowTicketModal(false);
 
+    if (preferBestseller) {
+      // Auto-suggest available bestseller seats in Row D
+      const suggestions = ['D06', 'D07', 'D11', 'D12'].slice(0, pendingSeatCount);
+      setSelectedSeats(suggestions);
+      showToast(`Auto-highlighted ${suggestions.length} Bestseller seat(s) in Row D`, 'success');
+    }
+  };
+
+  const handleSeatClick = (seatId, price, tier, isSold) => {
+    if (isSold) return;
     setSelectedSeats(prev => {
-      if (prev.includes(seat.id)) {
-        return prev.filter(id => id !== seat.id);
+      if (prev.includes(seatId)) {
+        return prev.filter(id => id !== seatId);
       }
       if (prev.length >= maxTickets) {
-        showToast(`You have selected ${maxTickets} ticket(s). Change count with 'Edit Tickets'`, "info");
-        return [...prev.slice(1), seat.id];
+        return [...prev.slice(1), seatId];
       }
-      return [...prev, seat.id];
+      return [...prev, seatId];
     });
   };
 
-  // Subtotal calculation in local INR currency
-  const calculateTotal = () => {
-    let base = selectedSeats.reduce((sum, seatId) => {
-      const seat = seats.find(s => s.id === seatId);
-      if (seat) return sum + Number(seat.price);
-      if (seatId.startsWith('H')) return sum + 61.74;
-      return sum + 210.98;
-    }, 0);
+  const getSeatPrice = (seatId) => {
+    const apiSeat = seats.find(s => s.id === seatId);
+    if (apiSeat) return Number(apiSeat.price);
+    if (seatId.startsWith('N')) return ECONOMY_PRICE;
+    if (seatId.startsWith('M') && Number(seatId.slice(1)) >= 10) return ECONOMY_PRICE;
+    return ELITE_PRICE;
+  };
 
-    if (quickPopcornAdded) {
-      base += 249;
-    }
-    return base;
+  const calculateTotal = () => {
+    const base = selectedSeats.reduce((sum, id) => sum + getSeatPrice(id), 0);
+    return base + (quickPopcornAdded ? 249 : 0);
   };
 
   const handleProceed = () => {
     if (selectedSeats.length === 0) {
-      showToast("Please select at least one seat to proceed", "warning");
+      showToast('Please select at least one seat to continue', 'warning');
       return;
     }
     setIsAddonsModalOpen(true);
@@ -116,14 +154,14 @@ export default function TicketBooking() {
 
   const handleProceedWithAddons = (addons) => {
     const selectedSeatObjects = selectedSeats.map(id => {
-      const s = seats.find(x => x.id === id);
-      const isBudget = id.startsWith('H');
-      return s || { 
-        id, 
-        number: id.slice(1), 
-        row: id[0], 
-        price: isBudget ? 61.74 : 210.98, 
-        tier: id.startsWith('A') ? 'XLSLIDER' : (isBudget ? 'BUDGET' : 'PREMIUMXL') 
+      const price = getSeatPrice(id);
+      const isEconomy = price === ECONOMY_PRICE;
+      return {
+        id,
+        number: id.slice(1),
+        row: id[0],
+        price,
+        tier: isEconomy ? 'ECONOMY' : 'ELITE'
       };
     });
 
@@ -142,600 +180,554 @@ export default function TicketBooking() {
         showtimeId,
         selectedSeats: selectedSeatObjects,
         theatre,
-        time,
+        time: activeTime,
         date,
-        showtime: showtime || { 
-          id: showtimeId, 
-          theatre: theatre || 'KG Cinemas: 4K DOLBY ATMOS, Coimbatore', 
-          base_price: 210.98,
+        showtime: showtime || {
+          id: showtimeId,
+          theatre,
+          base_price: ELITE_PRICE,
           screen: 'Screen 1'
         },
-        movie: movie || { 
-          id: 'mov_street_fighter', 
-          title: 'Street Fighter (2026)', 
-          poster: '/images/action_poster_1780401266913.png' 
+        movie: movie || {
+          id: movieIdParam,
+          title: 'Street Fighter (2026)',
+          poster: '/images/action_poster_1780401266913.png'
         },
         addons: finalAddons
       }
     });
   };
 
-  const formattedDate = new Date(date).toLocaleDateString('en-US', {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  });
+  const formattedDate = useMemo(() => {
+    const parsed = new Date(date);
+    if (isNaN(parsed.getTime())) return date;
+    return parsed.toLocaleDateString('en-US', {
+      weekday: 'short',
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    });
+  }, [date]);
 
-  // Modern Ergonomic Seat Component with Framer Motion Animation
-  const renderSeatButton = (seatId, num, row, tier, price, isSold = false, isBestseller = false) => {
+  const renderSeatBox = (row, num, tier, price, soldList = [], bestsellerList = []) => {
+    const numStr = String(num).padStart(2, '0');
+    const seatId = `${row}${numStr}`;
+    const isSold = soldList.includes(num);
+    const isBestseller = bestsellerList.includes(num) && !isSold;
     const isSelected = selectedSeats.includes(seatId);
-    const isRecliner = row === 'A';
 
     return (
-      <div 
-        key={seatId} 
-        className="relative group/seat flex flex-col items-center"
-        onMouseEnter={() => setHoveredSeat({ id: seatId, row, num, tier, price, isSold })}
-        onMouseLeave={() => setHoveredSeat(null)}
+      <button
+        key={`${tier}-${seatId}`}
+        type="button"
+        disabled={isSold}
+        onClick={() => handleSeatClick(seatId, price, tier, isSold)}
+        title={`${seatId} • ${tier} • ${formatLocalPrice(price)}`}
+        className={`w-6 h-6 sm:w-7 sm:h-7 rounded-[4px] text-[10px] font-bold flex items-center justify-center transition-all select-none ${
+          isSold
+            ? 'bg-stone-200 text-stone-400 border border-stone-200 cursor-not-allowed'
+            : isSelected
+            ? 'bg-[#16a34a] text-white border border-[#15803d] shadow-xs scale-105 cursor-pointer'
+            : isBestseller
+            ? 'bg-amber-50 text-amber-800 border border-amber-400 hover:bg-amber-100 cursor-pointer'
+            : 'bg-white text-emerald-700 border border-emerald-500 hover:bg-emerald-50 cursor-pointer'
+        }`}
       >
-        <motion.button
-          type="button"
-          disabled={isSold}
-          whileHover={!isSold ? { scale: 1.15, y: -2 } : {}}
-          whileTap={!isSold ? { scale: 0.92 } : {}}
-          onClick={() => handleSeatClick({ id: seatId, row, number: num, tier, price })}
-          className={`relative w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-[10px] sm:text-[11px] font-black flex flex-col items-center justify-center transition-colors duration-150 cursor-pointer select-none ${
-            isSold 
-              ? 'bg-zinc-800/60 text-zinc-600 border border-zinc-800/80 cursor-not-allowed opacity-60' 
-              : isSelected 
-                ? 'bg-[#f76e28] text-white shadow-[0_0_15px_rgba(247,110,40,0.6)] border-2 border-[#ff8c42]' 
-                : isRecliner
-                  ? 'bg-zinc-900 border-2 border-purple-500/80 text-purple-300 hover:bg-purple-950/60 hover:border-purple-400'
-                  : isBestseller
-                    ? 'bg-zinc-900 border-2 border-amber-400/90 text-amber-300 hover:bg-amber-950/50 hover:border-amber-300'
-                    : 'bg-zinc-900/90 border border-emerald-500/70 text-emerald-400 hover:bg-emerald-950/50 hover:border-emerald-400'
-          }`}
-        >
-          {/* Headrest contour line */}
-          <span className={`w-3.5 h-0.5 rounded-full mb-0.5 transition-colors ${
-            isSelected ? 'bg-white/80' : isSold ? 'bg-zinc-700' : 'bg-current opacity-60'
-          }`} />
-
-          {/* Seat Number */}
-          <span className="leading-none">{num}</span>
-
-          {/* Luxury Crown on Royal Recliner A Row */}
-          {isRecliner && !isSelected && !isSold && (
-            <span className="absolute -top-1.5 -right-1 text-[8px]">👑</span>
-          )}
-
-          {/* Selected checkmark indicator */}
-          {isSelected && (
-            <motion.div 
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-white text-[#f76e28] rounded-full flex items-center justify-center shadow-xs"
-            >
-              <Check size={9} strokeWidth={3} />
-            </motion.div>
-          )}
-        </motion.button>
-      </div>
+        {numStr}
+      </button>
     );
   };
 
+  const vehicleInfo = VEHICLE_FOR_COUNT[pendingSeatCount] || VEHICLE_FOR_COUNT[2];
+
   return (
-    <div className="bg-[#0b0e14] min-h-screen text-zinc-100 font-sans flex flex-col selection:bg-[#f76e28] selection:text-white">
-      {/* ======================================================== */}
-      {/* 1. CINEMA DARK THEME TOP HEADER BAR                      */}
-      {/* ======================================================== */}
-      <header className="sticky top-0 z-40 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800 shadow-xl">
-        <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 h-18 flex items-center justify-between gap-4">
-          
-          {/* Back & Movie Info */}
-          <div className="flex items-center gap-3 sm:gap-4">
+    <div className="bg-white min-h-screen text-stone-900 font-sans flex flex-col selection:bg-[#f76e28] selection:text-white">
+      {/* ===================================================================== */}
+      {/* 1. TOP THEATRE & SHOW INFO BAR                                        */}
+      {/* ===================================================================== */}
+      <header className="sticky top-0 z-40 bg-white border-b border-stone-200">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => navigate(-1)}
-              className="p-2.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-800 transition-colors cursor-pointer"
+              className="p-2 rounded-full hover:bg-orange-50 text-stone-700 hover:text-[#f76e28] transition-colors cursor-pointer shrink-0"
               aria-label="Back"
             >
-              <ArrowLeft size={18} />
+              <ArrowLeft size={19} />
             </button>
-
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-sm sm:text-base md:text-lg font-black text-white leading-tight">
-                  {movie?.title || 'Street Fighter (2026)'}
-                </h1>
-                <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-orange-500/20 text-[#f76e28] border border-orange-500/30">
-                  {lang}
-                </span>
-                <span className="hidden md:inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-zinc-800 text-zinc-300">
-                  IMAX 2D • DOLBY ATMOS
-                </span>
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-0.5">
+                <span>Showtime</span>
+                <span>→</span>
+                <span className="text-[#f76e28]">Select Your Seats</span>
+                <span>→</span>
+                <span>Checkout</span>
               </div>
-              <p className="text-xs text-zinc-400 font-medium flex items-center gap-1.5 mt-0.5">
-                <MapPin size={12} className="text-[#f76e28]" />
-                <span>{theatre}</span>
-                <span>•</span>
-                <span>{formattedDate}</span>
-                <span>•</span>
-                <span className="text-amber-400 font-bold">{time}</span>
+              <h1 className="text-sm sm:text-base font-black text-stone-900 truncate">
+                {movie?.title || 'Street Fighter (2026)'} - {lang}
+              </h1>
+              <p className="text-[11px] sm:text-xs text-stone-500 font-medium truncate flex items-center gap-1">
+                <MapPin size={11} className="text-[#f76e28] shrink-0" />
+                <span>{theatre} | {formattedDate} | {activeTime}</span>
               </p>
             </div>
           </div>
 
-          {/* Right Action Buttons: Countdown & Edit Tickets */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            
-            {/* Live Countdown Seat Lock Pill */}
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs">
-              <Clock size={14} className="text-[#f76e28] animate-pulse" />
-              <span className="font-mono font-black text-white">{formatTimer(timeLeft)}</span>
-              <span className="hidden sm:inline text-[10px] text-zinc-400 font-semibold">Seat Lock</span>
-            </div>
-
-            {/* Edit Ticket Quantity Button */}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setShowTicketModal(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-orange-500/10 hover:bg-orange-500/20 border border-[#f76e28]/50 text-[#f76e28] text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-2xs"
+          <div className="flex items-center gap-2.5 shrink-0">
+            <span
+              className="hidden sm:flex w-8 h-8 rounded-full border border-stone-200 text-stone-500 items-center justify-center"
+              title="Wheelchair Accessible Auditorium"
             >
-              <Edit2 size={13} />
+              <Accessibility size={16} />
+            </span>
+
+            <button
+              type="button"
+              onClick={() => {
+                setPendingSeatCount(maxTickets);
+                setShowTicketModal(true);
+              }}
+              className="flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg border border-orange-300 bg-orange-50/70 hover:bg-orange-100 text-[#f76e28] text-xs font-bold transition-colors cursor-pointer"
+            >
+              <Edit2 size={12} />
               <span>{maxTickets} {maxTickets === 1 ? 'Ticket' : 'Tickets'}</span>
-            </motion.button>
+            </button>
+          </div>
+        </div>
+
+        {/* =================================================================== */}
+        {/* 2. HORIZONTAL SHOWTIME PICKER STRIP                                 */}
+        {/* =================================================================== */}
+        <div className="bg-[#fdfaf6] border-t border-stone-200/80 py-2.5 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-[1440px] mx-auto flex items-center gap-2.5 overflow-x-auto no-scrollbar">
+            {SHOWTIME_SLOTS.map((slot) => {
+              const isActive = activeTime === slot.time;
+              return (
+                <button
+                  key={slot.time}
+                  type="button"
+                  onClick={() => {
+                    setActiveTime(slot.time);
+                    setSelectedSeats([]);
+                  }}
+                  className={`px-3.5 py-1.5 rounded-md border text-center shrink-0 transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-[#16a34a] border-[#15803d] text-white shadow-xs'
+                      : 'bg-white border-emerald-500/70 hover:bg-emerald-50 text-emerald-700'
+                  }`}
+                >
+                  <span className="block text-xs font-bold leading-tight">{slot.time}</span>
+                  <span className={`block text-[8px] font-black uppercase tracking-wider mt-0.5 ${isActive ? 'text-emerald-100' : 'text-stone-400'}`}>
+                    {slot.format}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </header>
 
-      {/* ======================================================== */}
-      {/* 2. MAIN CINEMA SEAT AUDITORIUM CANVAS                    */}
-      {/* ======================================================== */}
-      <div className="flex-1 relative overflow-auto py-8 px-4 sm:px-6 lg:px-8 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-zinc-900/60 via-[#0b0e14] to-black">
-        
-        {/* Floating Zoom Controls */}
-        <div className="fixed bottom-24 right-6 sm:right-10 flex flex-col bg-zinc-900/95 backdrop-blur-md rounded-2xl shadow-2xl border border-zinc-800 overflow-hidden z-30">
-          <button 
-            onClick={() => setZoomLevel(prev => Math.min(prev + 0.15, 1.35))}
-            className="p-3 hover:bg-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-            title="Zoom In"
-          >
-            <ZoomIn size={18} />
-          </button>
-          <div className="w-full h-px bg-zinc-800"></div>
-          <button 
-            onClick={() => setZoomLevel(1)}
-            className="p-2.5 hover:bg-zinc-800 text-[10px] font-black text-zinc-400 hover:text-white transition-colors cursor-pointer text-center"
-            title="Reset Zoom"
-          >
-            {Math.round(zoomLevel * 100)}%
-          </button>
-          <div className="w-full h-px bg-zinc-800"></div>
-          <button 
-            onClick={() => setZoomLevel(prev => Math.max(prev - 0.15, 0.75))}
-            className="p-3 hover:bg-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer"
-            title="Zoom Out"
-          >
-            <ZoomOut size={18} />
-          </button>
-        </div>
+      {/* ===================================================================== */}
+      {/* 3. AUDITORIUM SEAT LAYOUT + RIGHT MINI-MAP PREVIEW                    */}
+      {/* ===================================================================== */}
+      <div className="flex-1 relative bg-white py-6 px-3 sm:px-6 lg:px-10 overflow-x-auto">
+        <div className="max-w-[1380px] mx-auto relative flex items-start justify-center gap-8">
 
-        {/* Hover Seat Details Tooltip Floating Capsule */}
-        <AnimatePresence>
-          {hoveredSeat && (
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              className="fixed top-22 left-1/2 -translate-x-1/2 z-40 bg-zinc-900/95 backdrop-blur-md px-4 py-2 rounded-full border border-zinc-700 shadow-xl flex items-center gap-3 text-xs pointer-events-none"
-            >
-              <span className="font-black text-[#f76e28]">{hoveredSeat.id}</span>
-              <span className="text-zinc-500">|</span>
-              <span className="font-bold text-zinc-200">{hoveredSeat.tier}</span>
-              <span className="text-zinc-500">|</span>
-              <span className="font-black text-emerald-400">{formatLocalPrice(hoveredSeat.price)}</span>
-              {hoveredSeat.isSold && (
-                <span className="px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-400 text-[10px] font-bold">
-                  Sold Out
-                </span>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <div className="max-w-4xl mx-auto">
-          <div 
+          {/* MAIN SEAT GRID COLUMN */}
+          <div
             style={{ transform: `scale(${zoomLevel})`, transformOrigin: 'top center' }}
-            className="transition-transform duration-200 select-none pb-28"
+            className="transition-transform duration-200 select-none flex-1 max-w-4xl pb-12"
           >
-            {/* ---------------------------------------------------- */}
-            {/* 3D CURVED LASER CINEMA SCREEN                        */}
-            {/* ---------------------------------------------------- */}
-            <div className="text-center mb-14 pt-4">
-              <div className="w-full max-w-lg mx-auto relative px-4">
-                
-                {/* Ambient Projection Rays */}
-                <div className="absolute inset-x-8 -top-8 h-20 bg-gradient-to-b from-[#f76e28]/20 via-[#3b82f6]/10 to-transparent blur-xl pointer-events-none"></div>
+            {/* TIER 1 HEADER: ELITE */}
+            <div className="text-center mb-4">
+              <div className="inline-flex items-center gap-3 w-full max-w-2xl">
+                <div className="h-px bg-stone-200 flex-1" />
+                <span className="text-xs font-bold text-stone-700 tracking-wide uppercase">
+                  {formatLocalPrice(ELITE_PRICE)} ELITE
+                </span>
+                <div className="h-px bg-stone-200 flex-1" />
+              </div>
+            </div>
+
+            {/* ROWS A TO J */}
+            <div className="space-y-1.5 mb-5">
+              {ELITE_ROWS.map((r) => (
+                <div key={r.row} className="flex items-center justify-center">
+                  <span className="w-6 text-left font-bold text-[11px] text-stone-400 mr-2 sm:mr-4 shrink-0">
+                    {r.row}
+                  </span>
+
+                  <div className="flex items-center gap-1 sm:gap-1.5">
+                    {r.left.map(n => renderSeatBox(r.row, n, 'ELITE', ELITE_PRICE, r.sold, r.bestseller))}
+
+                    {r.center.length > 0 ? (
+                      <div className="flex items-center gap-1 sm:gap-1.5 mx-1 sm:mx-2">
+                        {r.center.map(n => renderSeatBox(r.row, n, 'ELITE', ELITE_PRICE, r.sold, r.bestseller))}
+                      </div>
+                    ) : (
+                      <div className="w-6 sm:w-12 shrink-0" />
+                    )}
+
+                    {r.right.map(n => renderSeatBox(r.row, n, 'ELITE', ELITE_PRICE, r.sold, r.bestseller))}
+                    {/* Align Rows F-J cleanly against A-E */}
+                    {r.right.length === 5 && <div className="w-[100px] sm:w-[114px] shrink-0" />}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* AISLE WALKWAY GAP */}
+            <div className="flex items-center justify-center my-3 text-[9px] text-stone-300 font-bold uppercase tracking-widest">
+              <span className="w-6 mr-4 text-left text-stone-300">-</span>
+              <div className="flex-1 max-w-lg h-px border-b border-dashed border-stone-200" />
+            </div>
+
+            {/* ROWS K, L, M (ELITE LOWER) */}
+            <div className="space-y-1.5 mb-8">
+              {ELITE_LOWER_ROWS.map((r) => (
+                <div key={`lower-${r.row}`} className="flex items-center justify-center">
+                  <span className="w-6 text-left font-bold text-[11px] text-stone-400 mr-2 sm:mr-4 shrink-0">
+                    {r.row}
+                  </span>
+
+                  <div className="flex items-center gap-1 sm:gap-1.5">
+                    {r.left.map(n => renderSeatBox(r.row, n, 'ELITE', ELITE_PRICE, r.sold))}
+                    <div className="w-6 sm:w-12 shrink-0" />
+                    {r.right.length > 0 ? (
+                      r.right.map(n => renderSeatBox(r.row, n, 'ELITE', ELITE_PRICE, r.sold))
+                    ) : (
+                      <div className="w-[228px] sm:w-[270px] shrink-0" />
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* TIER 2 HEADER: ECONOMY (FRONT ROWS NEAREST SCREEN) */}
+            <div className="text-center mb-4">
+              <div className="inline-flex items-center gap-3 w-full max-w-2xl">
+                <div className="h-px bg-stone-200 flex-1" />
+                <span className="text-xs font-bold text-stone-700 tracking-wide uppercase">
+                  {formatLocalPrice(ECONOMY_PRICE)} ECONOMY
+                </span>
+                <div className="h-px bg-stone-200 flex-1" />
+              </div>
+            </div>
+
+            {/* ECONOMY ROWS M (right) & N (front) */}
+            <div className="space-y-1.5 mb-10">
+              {ECONOMY_ROWS.map((r) => (
+                <div key={`econ-${r.row}`} className="flex items-center justify-center">
+                  <span className="w-6 text-left font-bold text-[11px] text-stone-400 mr-2 sm:mr-4 shrink-0">
+                    {r.row}
+                  </span>
+
+                  <div className="flex items-center gap-1 sm:gap-1.5">
+                    {r.left.length > 0 ? (
+                      r.left.map(n => renderSeatBox(r.row, n, 'ECONOMY', ECONOMY_PRICE, r.sold))
+                    ) : (
+                      <div className="w-[260px] sm:w-[306px] shrink-0" />
+                    )}
+                    <div className="w-6 sm:w-12 shrink-0" />
+                    {r.right.map(n => renderSeatBox(r.row, n, 'ECONOMY', ECONOMY_PRICE, r.sold))}
+                    {r.row === 'N' && <div className="w-7 sm:w-8 shrink-0" />}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* =============================================================== */}
+            {/* BOTTOM CURVED SCREEN FACING UPWARD TOWARD ARRANGED SEATS        */}
+            {/* =============================================================== */}
+            <div className="text-center pt-4 pb-6">
+              <div className="w-full max-w-md mx-auto relative px-4">
+                {/* Upward Light Cone Facing Row N -> Row A */}
+                <div className="mx-auto w-[85%] h-8 bg-gradient-to-t from-orange-200/45 via-sky-100/40 to-transparent blur-sm pointer-events-none" />
 
                 <svg
-                  viewBox="0 0 460 50"
-                  className="w-full h-12 overflow-visible filter drop-shadow-[0_6px_25px_rgba(247,110,40,0.35)]"
+                  viewBox="0 0 460 44"
+                  className="w-full h-10 overflow-visible drop-shadow-[0_-4px_12px_rgba(247,110,40,0.25)]"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                 >
                   <defs>
-                    <linearGradient id="screenLaserGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#f76e28" stopOpacity="0.4" />
-                      <stop offset="30%" stopColor="#f76e28" stopOpacity="1" />
-                      <stop offset="50%" stopColor="#ffb380" stopOpacity="1" />
-                      <stop offset="70%" stopColor="#f76e28" stopOpacity="1" />
-                      <stop offset="100%" stopColor="#f76e28" stopOpacity="0.4" />
+                    <linearGradient id="screenCurveOrange" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#f76e28" stopOpacity="0.45" />
+                      <stop offset="50%" stopColor="#f76e28" stopOpacity="1" />
+                      <stop offset="100%" stopColor="#f76e28" stopOpacity="0.45" />
                     </linearGradient>
-
-                    <linearGradient id="screenSurfaceDark" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#1e293b" stopOpacity="0.8" />
-                      <stop offset="50%" stopColor="#0f172a" stopOpacity="0.5" />
-                      <stop offset="100%" stopColor="#020617" stopOpacity="0.1" />
+                    <linearGradient id="screenGlassUp" x1="0%" y1="100%" x2="0%" y2="0%">
+                      <stop offset="0%" stopColor="#fed7aa" stopOpacity="0.85" />
+                      <stop offset="100%" stopColor="#fff7ed" stopOpacity="0.25" />
                     </linearGradient>
                   </defs>
 
-                  {/* Screen Body */}
+                  {/* Trapezoid angled UP toward the seats (narrower front-edge at bottom, wider illuminated screen plane facing rows) */}
                   <path
-                    d="M 28 8 Q 230 24 432 8 L 452 28 Q 230 46 8 28 Z"
-                    fill="url(#screenSurfaceDark)"
+                    d="M 10 10 Q 230 2 450 10 L 424 30 Q 230 22 36 30 Z"
+                    fill="url(#screenGlassUp)"
                     stroke="#f76e28"
                     strokeWidth="1.2"
-                    strokeOpacity="0.4"
+                    strokeOpacity="0.45"
                   />
 
-                  {/* Luminous Top Curved Edge */}
+                  {/* Glowing Top Edge Facing Audience */}
                   <path
-                    d="M 28 8 Q 230 24 432 8"
-                    stroke="url(#screenLaserGrad)"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                  />
-
-                  {/* Bottom Outline */}
-                  <path
-                    d="M 8 28 Q 230 46 452 28"
-                    stroke="#f76e28"
-                    strokeWidth="1.5"
-                    strokeOpacity="0.5"
+                    d="M 10 10 Q 230 2 450 10"
+                    stroke="url(#screenCurveOrange)"
+                    strokeWidth="3.5"
                     strokeLinecap="round"
                   />
                 </svg>
-              </div>
 
-              <div className="flex items-center justify-center gap-2 mt-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#f76e28] animate-ping" />
-                <p className="text-xs font-bold uppercase tracking-widest text-zinc-400">
-                  Curved Laser Screen • All Eyes This Way
+                <p className="text-[11px] font-bold text-stone-500 tracking-wide mt-2">
+                  All eyes this way please! (Screen faces Rows N → A)
                 </p>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#f76e28] animate-ping" />
               </div>
             </div>
-
-            {/* ---------------------------------------------------- */}
-            {/* TIER 1: ROYAL RECLINER (Row A)                       */}
-            {/* ---------------------------------------------------- */}
-            <div className="mb-12 text-center">
-              <div className="flex items-center justify-center gap-4 mb-4">
-                <div className="h-px bg-zinc-800 flex-1 max-w-xs" />
-                <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-purple-400 bg-purple-950/40 px-3 py-1 rounded-full border border-purple-800/60 shadow-xs">
-                  <span>👑</span>
-                  <span>Royal Recliner XL Slider • {formatLocalPrice(210.98)}</span>
-                </div>
-                <div className="h-px bg-zinc-800 flex-1 max-w-xs" />
-              </div>
-
-              <div className="flex items-center justify-center">
-                <span className="w-6 sm:w-8 text-center font-black text-xs text-purple-400 mr-2 shrink-0">
-                  A
-                </span>
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  {Array.from({ length: 13 }, (_, i) => {
-                    const num = String(i + 1).padStart(2, '0');
-                    const seatId = `A${num}`;
-                    const isSold = [1, 2, 7, 8, 9].includes(i + 1);
-                    return renderSeatButton(seatId, num, 'A', 'Royal Recliner (XLSLIDER)', 210.98, isSold);
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* ---------------------------------------------------- */}
-            {/* TIER 2: PRIME DOLBY ATMOS XL (Rows B to G)           */}
-            {/* ---------------------------------------------------- */}
-            <div className="mb-12 text-center">
-              <div className="flex items-center justify-center gap-4 mb-3">
-                <div className="h-px bg-zinc-800 flex-1 max-w-xs" />
-                <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-emerald-400 bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-800/60 shadow-xs">
-                  <span>⭐</span>
-                  <span>Prime Dolby Atmos XL • {formatLocalPrice(210.98)}</span>
-                </div>
-                <div className="h-px bg-zinc-800 flex-1 max-w-xs" />
-              </div>
-
-              {/* Sweetspot Viewzone Tag */}
-              <div className="flex items-center justify-center gap-1 text-[10px] font-bold text-amber-400 mb-4">
-                <Volume2 size={12} />
-                <span>Rows C & D: Optimal Acoustic & Visual Sweetspot</span>
-              </div>
-
-              <div className="space-y-2.5">
-                {['B', 'C', 'D', 'E', 'F', 'G'].map((rowLetter) => {
-                  const isSweetspot = ['C', 'D'].includes(rowLetter);
-
-                  return (
-                    <div key={rowLetter} className="flex items-center justify-center">
-                      <span className={`w-6 sm:w-8 text-center font-black text-xs mr-2 shrink-0 ${
-                        isSweetspot ? 'text-amber-400' : 'text-zinc-500'
-                      }`}>
-                        {rowLetter}
-                      </span>
-
-                      {/* Left Block: 9 seats */}
-                      <div className="flex items-center gap-1 sm:gap-1.5">
-                        {Array.from({ length: 9 }, (_, idx) => {
-                          const num = String(idx + 1).padStart(2, '0');
-                          const seatId = `${rowLetter}${num}`;
-                          const isSold = (rowLetter === 'C' && [3, 4, 5].includes(idx + 1)) ||
-                                         (rowLetter === 'D' && [1, 2, 8, 9].includes(idx + 1)) ||
-                                         (rowLetter === 'F' && [4, 5, 6].includes(idx + 1));
-                          const isBestseller = isSweetspot && [4, 5, 6].includes(idx + 1);
-
-                          return renderSeatButton(seatId, num, rowLetter, 'Prime Dolby XL', 210.98, isSold, isBestseller);
-                        })}
-                      </div>
-
-                      {/* Central Walking Aisle */}
-                      <div className="w-6 sm:w-10 shrink-0 text-center">
-                        <span className="text-[8px] text-zinc-700 uppercase font-black tracking-widest hidden sm:inline">Aisle</span>
-                      </div>
-
-                      {/* Right Block: 9 seats */}
-                      <div className="flex items-center gap-1 sm:gap-1.5">
-                        {Array.from({ length: 9 }, (_, idx) => {
-                          const num = String(idx + 10).padStart(2, '0');
-                          const seatId = `${rowLetter}${num}`;
-                          const isSold = (rowLetter === 'B' && [10, 11].includes(idx + 10)) ||
-                                         (rowLetter === 'E' && [14, 15, 16].includes(idx + 10)) ||
-                                         (rowLetter === 'G' && [17, 18].includes(idx + 10));
-                          const isBestseller = isSweetspot && [10, 11, 12].includes(idx + 10);
-
-                          return renderSeatButton(seatId, num, rowLetter, 'Prime Dolby XL', 210.98, isSold, isBestseller);
-                        })}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* ---------------------------------------------------- */}
-            {/* TIER 3: CLASSIC CINEMA (Row H)                       */}
-            {/* ---------------------------------------------------- */}
-            <div className="mb-10 text-center">
-              <div className="flex items-center justify-center gap-4 mb-4">
-                <div className="h-px bg-zinc-800 flex-1 max-w-xs" />
-                <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-zinc-400 bg-zinc-900 px-3 py-1 rounded-full border border-zinc-800 shadow-xs">
-                  <span>🎟️</span>
-                  <span>Classic Cinema • {formatLocalPrice(61.74)}</span>
-                </div>
-                <div className="h-px bg-zinc-800 flex-1 max-w-xs" />
-              </div>
-
-              <div className="flex items-center justify-center">
-                <span className="w-6 sm:w-8 text-center font-black text-xs text-zinc-500 mr-2 shrink-0">
-                  H
-                </span>
-
-                {/* Left Block */}
-                <div className="flex items-center gap-1 sm:gap-1.5">
-                  {Array.from({ length: 9 }, (_, idx) => {
-                    const num = String(idx + 1).padStart(2, '0');
-                    const seatId = `H${num}`;
-                    const isSold = [3, 4, 8].includes(idx + 1);
-                    return renderSeatButton(seatId, num, 'H', 'Classic Cinema', 61.74, isSold);
-                  })}
-                </div>
-
-                {/* Central Aisle */}
-                <div className="w-6 sm:w-10 shrink-0"></div>
-
-                {/* Right Block */}
-                <div className="flex items-center gap-1 sm:gap-1.5">
-                  {Array.from({ length: 9 }, (_, idx) => {
-                    const num = String(idx + 10).padStart(2, '0');
-                    const seatId = `H${num}`;
-                    const isSold = [10, 11, 14, 15].includes(idx + 10);
-                    return renderSeatButton(seatId, num, 'H', 'Classic Cinema', 61.74, isSold);
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* ---------------------------------------------------- */}
-            {/* SEAT STATE LEGEND & OFFERS                           */}
-            {/* ---------------------------------------------------- */}
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-4 text-xs font-semibold text-zinc-400 bg-zinc-950/80 border border-zinc-800/80 p-3.5 rounded-2xl max-w-2xl mx-auto">
-              <div className="flex items-center gap-2">
-                <span className="w-4 h-4 rounded-md border border-emerald-500 bg-zinc-900 inline-block"></span>
-                <span>Available</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-4 h-4 rounded-md bg-[#f76e28] shadow-sm inline-block"></span>
-                <span className="text-white font-bold">Selected</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-4 h-4 rounded-md bg-zinc-800 border border-zinc-700 opacity-60 inline-block"></span>
-                <span>Sold Out</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-4 h-4 rounded-md border-2 border-amber-400 bg-zinc-900 inline-block"></span>
-                <span>Sweetspot</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-4 h-4 rounded-md border-2 border-purple-500 bg-zinc-900 inline-block"></span>
-                <span>Royal Recliner</span>
-              </div>
-            </div>
-
           </div>
-        </div>
-      </div>
 
-      {/* ======================================================== */}
-      {/* 3. STICKY MODERN FLOATING CHECKOUT BAR                   */}
-      {/* ======================================================== */}
-      <AnimatePresence>
-        {selectedSeats.length > 0 && (
-          <motion.div 
-            initial={{ y: 80, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 80, opacity: 0 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-            className="sticky bottom-0 z-50 bg-zinc-950/95 backdrop-blur-xl border-t border-zinc-800 shadow-[0_-10px_35px_rgba(0,0,0,0.7)] py-3 px-4 sm:px-8"
-          >
-            <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
-              
-              {/* Left Side: Selected Seats Pill Badges */}
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-orange-500/10 border border-[#f76e28]/30 text-[#f76e28] flex items-center justify-center shrink-0">
-                  <Armchair size={20} />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[10px] uppercase font-black tracking-wider text-zinc-400">
-                      Seats ({selectedSeats.length}):
-                    </span>
-                    {selectedSeats.map(id => (
-                      <span 
-                        key={id}
-                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#f76e28]/20 border border-[#f76e28]/50 text-white font-mono font-bold text-xs"
-                      >
-                        <span>{id}</span>
-                        <button
-                          onClick={() => setSelectedSeats(prev => prev.filter(x => x !== id))}
-                          className="hover:text-rose-400 transition-colors cursor-pointer"
-                        >
-                          <X size={10} />
-                        </button>
-                      </span>
-                    ))}
+          {/* RIGHT SIDE MINI-MAP AUDITORIUM PREVIEW & ZOOM CONTROLS (Matches Screenshot 2) */}
+          <div className="hidden xl:flex flex-col items-end gap-4 sticky top-36 shrink-0">
+            <div className="w-48 bg-[#6b7280]/90 rounded-lg p-3 shadow-lg border border-stone-300 text-white">
+              <div className="text-[7px] font-black text-center text-stone-200 tracking-wider uppercase mb-1">
+                {formatLocalPrice(ELITE_PRICE)} ELITE
+              </div>
+              <div className="h-[2px] bg-rose-400/90 mb-1.5" />
+
+              {/* Miniature dot representation of seat blocks */}
+              <div className="space-y-[3px] px-1">
+                {[0, 1, 2, 3, 4, 5, 6, 7].map(rowIdx => (
+                  <div key={rowIdx} className="flex justify-between gap-2">
+                    <div className="flex gap-[2px]">
+                      {Array.from({ length: 9 }).map((_, i) => (
+                        <span key={i} className="w-1.5 h-1.5 rounded-[1px] bg-white/90 inline-block" />
+                      ))}
+                    </div>
+                    <div className="flex gap-[2px]">
+                      {Array.from({ length: rowIdx > 3 ? 5 : 8 }).map((_, i) => (
+                        <span key={i} className="w-1.5 h-1.5 rounded-[1px] bg-white/90 inline-block" />
+                      ))}
+                    </div>
                   </div>
-                  <p className="text-[11px] text-zinc-400 mt-0.5">
-                    Live Lock Active • Instant Ticket with verified QR Entry
-                  </p>
-                </div>
-              </div>
+                ))}
 
-              {/* Middle: Quick F&B Addon Toggle */}
-              <div 
-                onClick={() => setQuickPopcornAdded(!quickPopcornAdded)}
-                className={`hidden lg:flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl border cursor-pointer transition-all ${
-                  quickPopcornAdded 
-                    ? 'bg-amber-950/40 border-amber-500/80 text-amber-300' 
-                    : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700'
-                }`}
-              >
-                <Popcorn size={16} className={quickPopcornAdded ? 'text-amber-400 animate-bounce' : ''} />
-                <div className="text-left leading-tight">
-                  <span className="text-xs font-bold block">Caramel Popcorn & Coke</span>
-                  <span className="text-[10px] text-zinc-400">+₹249 (Special 25% Off)</span>
-                </div>
-                <div className={`w-4 h-4 rounded-full border flex items-center justify-center ml-1 ${
-                  quickPopcornAdded ? 'bg-amber-500 border-amber-400 text-black' : 'border-zinc-600'
-                }`}>
-                  {quickPopcornAdded && <Check size={11} strokeWidth={3} />}
-                </div>
-              </div>
-
-              {/* Right Side: Total & Pay Button */}
-              <div className="flex items-center justify-between md:justify-end gap-5">
-                <div className="text-right">
-                  <span className="text-[10px] uppercase font-bold text-zinc-400 tracking-wider">Total Amount</span>
-                  <p className="text-xl sm:text-2xl font-black text-white leading-none">
-                    {formatLocalPrice(calculateTotal())}
-                  </p>
-                </div>
-
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={handleProceed}
-                  className="px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#f76e28] to-[#ff8c42] hover:from-[#e05b16] hover:to-[#f76e28] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_20px_rgba(247,110,40,0.5)] transition-all flex items-center gap-2 cursor-pointer"
-                >
-                  <span>Pay {formatLocalPrice(calculateTotal())}</span>
-                  <ChevronRight size={16} />
-                </motion.button>
-              </div>
-
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* ======================================================== */}
-      {/* 4. MODERN TICKET QUANTITY PICKER MODAL                   */}
-      {/* ======================================================== */}
-      <AnimatePresence>
-        {showTicketModal && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 16 }}
-              className="relative w-full max-w-md bg-zinc-950 rounded-3xl p-6 sm:p-7 shadow-2xl border border-zinc-800 text-center"
-            >
-              <div className="w-12 h-12 rounded-2xl bg-orange-500/10 border border-[#f76e28]/30 text-[#f76e28] flex items-center justify-center mx-auto mb-3">
-                <Armchair size={24} />
-              </div>
-
-              <h3 className="text-lg font-black text-white mb-1">How Many Tickets?</h3>
-              <p className="text-xs text-zinc-400 mb-6">Choose how many seats you want to reserve together</p>
-
-              {/* Vehicle tiers grid */}
-              <div className="grid grid-cols-4 gap-3 mb-6">
-                {VEHICLE_TIERS.map((v) => (
-                  <motion.button
-                    key={v.count}
-                    whileHover={{ scale: 1.06, y: -2 }}
-                    whileTap={{ scale: 0.94 }}
-                    onClick={() => {
-                      setMaxTickets(v.count);
-                      setShowTicketModal(false);
-                      showToast(`Seat selection updated to ${v.count} seat(s)`, "info");
-                    }}
-                    className={`p-3 rounded-2xl border flex flex-col items-center gap-1 transition-all cursor-pointer ${
-                      maxTickets === v.count 
-                        ? 'border-[#f76e28] bg-[#f76e28]/15 text-[#f76e28] font-bold shadow-[0_0_15px_rgba(247,110,40,0.3)]' 
-                        : 'border-zinc-800/90 hover:border-zinc-700 bg-zinc-900/60 text-zinc-300 hover:bg-zinc-900'
-                    }`}
-                  >
-                    <span className="text-2xl">{v.icon}</span>
-                    <span className="text-xs font-black text-white">{v.count}</span>
-                    <span className="text-[9px] uppercase tracking-wider text-zinc-400">{v.type}</span>
-                  </motion.button>
+                <div className="h-1" />
+                {[0, 1].map(rowIdx => (
+                  <div key={rowIdx} className="flex justify-between gap-2">
+                    <div className="flex gap-[2px]">
+                      {Array.from({ length: 9 }).map((_, i) => (
+                        <span key={i} className="w-1.5 h-1.5 rounded-[1px] bg-white/90 inline-block" />
+                      ))}
+                    </div>
+                    <div className="flex gap-[2px]">
+                      {Array.from({ length: 7 }).map((_, i) => (
+                        <span key={i} className="w-1.5 h-1.5 rounded-[1px] bg-white/90 inline-block" />
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
 
+              <div className="text-[6px] font-bold text-center text-stone-200 tracking-wider uppercase mt-2 mb-1">
+                {formatLocalPrice(ECONOMY_PRICE)} ECONOMY
+              </div>
+              <div className="h-[2px] bg-rose-400/90 mb-2" />
+
+              {/* Miniature Screen Trapezoid at BOTTOM matching seat orientation */}
+              <div className="w-20 h-2.5 mx-auto bg-sky-200/80 rounded-t-sm clip-screen" style={{ clipPath: 'polygon(0 0, 100% 0, 88% 100%, 12% 100%)' }} />
+            </div>
+
+            {/* Zoom +/- Circle Controls */}
+            <div className="flex flex-col gap-2">
               <button
-                onClick={() => setShowTicketModal(false)}
-                className="w-full py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer border border-zinc-800"
+                type="button"
+                onClick={() => setZoomLevel(p => Math.min(p + 0.12, 1.3))}
+                className="w-9 h-9 rounded-full bg-white border border-stone-200 hover:border-[#f76e28] text-stone-700 hover:text-[#f76e28] shadow-sm flex items-center justify-center cursor-pointer"
+                title="Zoom In"
               >
-                Cancel
+                <ZoomIn size={16} />
               </button>
+              <button
+                type="button"
+                onClick={() => setZoomLevel(p => Math.max(p - 0.12, 0.8))}
+                className="w-9 h-9 rounded-full bg-white border border-stone-200 hover:border-[#f76e28] text-stone-700 hover:text-[#f76e28] shadow-sm flex items-center justify-center cursor-pointer"
+                title="Zoom Out"
+              >
+                <ZoomOut size={16} />
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      {/* ===================================================================== */}
+      {/* 4. BOTTOM LEGEND & STICKY PAY BAR                                     */}
+      {/* ===================================================================== */}
+      <div className="sticky bottom-0 z-40 bg-white border-t border-stone-200 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+        {/* Legend Bar */}
+        <div className="max-w-[1440px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-center gap-4 sm:gap-7 text-[11px] font-semibold text-stone-600 border-b border-stone-100">
+          <div className="flex items-center gap-1.5">
+            <span className="w-3.5 h-3.5 rounded-[3px] border border-emerald-500 bg-white inline-block" />
+            <span>Available</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span className="w-3.5 h-3.5 rounded-[3px] bg-stone-200 border border-stone-200 inline-block" />
+            <span>Sold</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span className="w-3.5 h-3.5 rounded-[3px] border border-amber-400 bg-amber-50 inline-block" />
+            <span className="flex items-center gap-1">Bestseller <Info size={11} className="text-stone-400" /></span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span className="w-3.5 h-3.5 rounded-[3px] bg-[#16a34a] inline-block" />
+            <span className="text-stone-900 font-bold">Selected</span>
+          </div>
+        </div>
+
+        {/* Action / Pay Bar when Seats Selected OR Offer Strip */}
+        {selectedSeats.length > 0 ? (
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#fdfaf6]">
+            <div className="flex items-center gap-3 flex-wrap justify-center sm:justify-start">
+              <div className="flex items-center gap-1.5">
+                <Armchair size={16} className="text-[#f76e28]" />
+                <span className="text-xs font-black text-stone-800">
+                  Seats ({selectedSeats.length}/{maxTickets}):
+                </span>
+              </div>
+              {selectedSeats.map(s => (
+                <span key={s} className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 font-mono text-xs font-bold">
+                  {s}
+                </span>
+              ))}
+
+              <button
+                type="button"
+                onClick={() => setQuickPopcornAdded(!quickPopcornAdded)}
+                className={`ml-2 px-3 py-1 rounded-full text-[11px] font-bold border flex items-center gap-1.5 cursor-pointer ${
+                  quickPopcornAdded
+                    ? 'bg-orange-50 border-[#f76e28] text-[#f76e28]'
+                    : 'bg-white border-stone-200 text-stone-600'
+                }`}
+              >
+                <Popcorn size={13} /> +Popcorn Combo ₹249
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleProceed}
+              className="w-full sm:w-auto px-8 py-3 rounded-xl bg-[#f76e28] hover:bg-[#de5713] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-md flex items-center justify-center gap-2 cursor-pointer transition-all"
+            >
+              <span>Continue • {formatLocalPrice(calculateTotal())}</span>
+              <ChevronRight size={16} />
+            </button>
+          </div>
+        ) : (
+          <div className="max-w-[1440px] mx-auto px-4 py-2.5 flex items-center justify-center gap-2 text-xs text-stone-600 font-medium bg-[#fdfaf6]">
+            <ShieldCheck size={14} className="text-[#f76e28]" />
+            <span><strong>GoMo Exclusive:</strong> Zero Queue Pre-order Snacks &amp; Instant Digital QR Ticket</span>
+          </div>
+        )}
+      </div>
+
+      {/* ===================================================================== */}
+      {/* 5. "HOW MANY SEATS?" MODAL (Exact Match to Screenshot 1 + GoMo Theme) */}
+      {/* ===================================================================== */}
+      <AnimatePresence>
+        {showTicketModal && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden text-center"
+            >
+              <div className="px-6 pt-6 pb-4">
+                <h2 className="text-base sm:text-lg font-black text-stone-900">How many seats?</h2>
+
+                {/* Vehicle Illustration Icon */}
+                <div className="my-5 flex flex-col items-center justify-center">
+                  <div className="w-16 h-16 rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center text-[#f76e28] shadow-xs">
+                    {(() => {
+                      const VehicleIcon = vehicleInfo.Icon;
+                      return <VehicleIcon size={34} strokeWidth={1.8} />;
+                    })()}
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 mt-2">
+                    {vehicleInfo.label}
+                  </span>
+                </div>
+
+                {/* 1 to 10 Number Row */}
+                <div className="flex items-center justify-center gap-1 sm:gap-1.5 flex-wrap pb-5 border-b border-stone-200">
+                  {SEAT_COUNT_OPTIONS.map((cnt) => {
+                    const active = pendingSeatCount === cnt;
+                    return (
+                      <button
+                        key={cnt}
+                        type="button"
+                        onClick={() => setPendingSeatCount(cnt)}
+                        className={`w-8 h-8 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center justify-center ${
+                          active
+                            ? 'bg-[#f76e28] text-white shadow-sm scale-110'
+                            : 'text-stone-700 hover:bg-orange-50 hover:text-[#f76e28]'
+                        }`}
+                      >
+                        {cnt}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Tier Price & Availability Summary */}
+                <div className="grid grid-cols-2 gap-4 py-4 max-w-xs mx-auto">
+                  <div className="text-center">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 block">ELITE</span>
+                    <span className="text-sm font-black text-stone-900 block mt-0.5">{formatLocalPrice(ELITE_PRICE)}</span>
+                    <span className="text-[10px] font-black text-[#16a34a] uppercase tracking-wider block mt-0.5">AVAILABLE</span>
+                  </div>
+                  <div className="text-center">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 block">ECONOMY</span>
+                    <span className="text-sm font-black text-stone-900 block mt-0.5">{formatLocalPrice(ECONOMY_PRICE)}</span>
+                    <span className="text-[10px] font-black text-[#16a34a] uppercase tracking-wider block mt-0.5">AVAILABLE</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bestseller Opt-in Notice Bar */}
+              <div className="bg-[#fdfaf6] border-t border-b border-stone-100 px-5 py-2.5 flex items-center justify-center gap-2 text-xs text-stone-600">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <span>Book the</span>
+                  <input
+                    type="checkbox"
+                    checked={preferBestseller}
+                    onChange={(e) => setPreferBestseller(e.target.checked)}
+                    className="w-3.5 h-3.5 accent-amber-500 cursor-pointer"
+                  />
+                  <strong className="text-stone-900">Bestseller Seats</strong>
+                  <span>in this cinema at no extra cost!</span>
+                </label>
+              </div>
+
+              {/* Primary "Select Seats" CTA */}
+              <div className="p-4 bg-white">
+                <button
+                  type="button"
+                  onClick={handleConfirmSeatCountModal}
+                  className="w-full py-3 rounded-xl bg-[#f76e28] hover:bg-[#de5713] text-white font-bold text-xs sm:text-sm tracking-wide shadow-md transition-all cursor-pointer"
+                >
+                  Select Seats
+                </button>
+              </div>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
 
       {/* Addons / Concessions Modal */}
-      <AddonsModal 
+      <AddonsModal
         isOpen={isAddonsModalOpen}
         onClose={() => setIsAddonsModalOpen(false)}
         ownerId={showtime?.owner_id}

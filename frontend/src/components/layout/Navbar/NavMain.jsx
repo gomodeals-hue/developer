@@ -29,6 +29,7 @@ import {
   Sparkles,
   HelpCircle,
   Store,
+  Ticket,
 } from "lucide-react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import { createPortal } from "react-dom";
@@ -658,9 +659,9 @@ const DEPARTMENTS = [
       {
         title: "Travel & Transit Booking",
         items: [
-          { label: "🚆 Train Ticket Booking (IRCTC)", path: "/tickets/trains" },
-          { label: "✈️ Flight & Aeroplane Booking", path: "/tickets/flights" },
-          { label: "🚌 Interstate Bus Booking", path: "/tickets/buses" },
+          { label: "Train Ticket Booking (IRCTC)", path: "/tickets/trains" },
+          { label: "Flight & Aeroplane Booking", path: "/tickets/flights" },
+          { label: "Interstate Bus Booking", path: "/tickets/buses" },
         ],
       },
       {
@@ -1204,11 +1205,11 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
         );
       case "flea-market":
         return (
-          <span className="text-xs group-hover:scale-110 transition-transform">🌾</span>
+          <Store size={13} className="group-hover:scale-110 transition-transform" />
         );
       case "tickets":
         return (
-          <span className="text-xs group-hover:scale-110 transition-transform">🎟️</span>
+          <Ticket size={13} className="group-hover:scale-110 transition-transform" />
         );
       default:
         return null;

@@ -65,7 +65,7 @@ export default function WaitlistModal({ isOpen, onClose, showtimeId, date, time 
           
           {success ? (
             <div className="bg-green-50 border border-green-200 text-green-800 p-4 rounded-xl flex flex-col items-center text-center">
-              <span className="font-black text-lg mb-1">You're on the list! 🎉</span>
+              <span className="font-black text-lg mb-1">You're on the list!</span>
               <span className="text-sm font-medium">Keep an eye on your inbox. We'll email {email} if seats open up.</span>
             </div>
           ) : (

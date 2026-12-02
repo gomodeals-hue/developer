@@ -132,14 +132,14 @@ export default function EventDetails() {
         </div>
       </div>
 
-      {/* Hero Cover Artwork & Meta Section */}
-      <section className="bg-zinc-950 text-white relative overflow-hidden py-8 md:py-12 border-b border-zinc-800">
+      {/* Hero Cover Artwork & Meta Section — Copper Sulphate Blue */}
+      <section className="bg-gradient-to-br from-[#ea580c] via-[#f76e28] to-[#de5713] text-white relative overflow-hidden py-8 md:py-12 border-b border-orange-200">
         <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             
             {/* Event Cover Image Card */}
             <div className="md:col-span-5 lg:col-span-4">
-              <div className="relative aspect-[16/10] md:aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-zinc-800 bg-zinc-900">
+              <div className="relative aspect-[16/10] md:aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-white/25 bg-orange-100/70">
                 <img 
                   src={event.cover_image} 
                   alt={event.title} 
@@ -149,7 +149,7 @@ export default function EventDetails() {
                     e.target.src = '/images/cinematic_backdrop_1_1780401309164.png';
                   }}
                 />
-                <div className="absolute top-3 left-3 bg-black/75 backdrop-blur-xs text-[#f76e28] text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md border border-[#f76e28]/30">
+                <div className="absolute top-3 left-3 bg-[#f76e28] text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-sm">
                   {event.category}
                 </div>
               </div>
@@ -158,7 +158,7 @@ export default function EventDetails() {
             {/* Event Meta Details */}
             <div className="md:col-span-7 lg:col-span-8 space-y-4">
               <div>
-                <span className="text-xs font-bold text-amber-400 uppercase tracking-widest">
+                <span className="text-xs font-bold text-amber-300 uppercase tracking-widest">
                   {event.genre} • Presented by {event.organizer}
                 </span>
                 <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mt-1 leading-tight">
@@ -167,34 +167,34 @@ export default function EventDetails() {
               </div>
 
               {/* Rating & Votes */}
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-zinc-800/80 border border-zinc-700 text-xs font-bold text-amber-400">
-                  <Star size={14} className="fill-amber-400 text-amber-400" />
+              <div className="flex items-center gap-3 flex-wrap">
+                <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/15 border border-white/25 text-xs font-bold text-amber-300">
+                  <Star size={14} className="fill-amber-300 text-amber-300" />
                   <span>{event.rating}/5</span>
-                  <span className="text-zinc-400 text-[11px] font-normal">({event.votes} ratings)</span>
+                  <span className="text-orange-100 text-[11px] font-normal">({event.votes} ratings)</span>
                 </div>
-                <span className="px-2.5 py-1 rounded-md bg-zinc-800/80 text-zinc-300 text-xs font-semibold">
+                <span className="px-2.5 py-1 rounded-md bg-white/15 text-sky-50 text-xs font-semibold">
                   {event.age_limit}
                 </span>
-                <span className="px-2.5 py-1 rounded-md bg-zinc-800/80 text-zinc-300 text-xs font-semibold">
+                <span className="px-2.5 py-1 rounded-md bg-white/15 text-sky-50 text-xs font-semibold">
                   {event.duration}
                 </span>
               </div>
 
               {/* Date, Time and Venue Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-zinc-900/90 border border-zinc-800">
-                  <Calendar size={18} className="text-[#f76e28] shrink-0" />
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-white/15 border border-white/20 backdrop-blur-xs">
+                  <Calendar size={18} className="text-orange-300 shrink-0" />
                   <div>
-                    <span className="text-zinc-400 block text-[10px] uppercase font-bold">Date & Time</span>
+                    <span className="text-orange-100 block text-[10px] uppercase font-bold">Date & Time</span>
                     <span className="font-bold text-white text-sm">{event.date} • {event.time}</span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-zinc-900/90 border border-zinc-800">
-                  <MapPin size={18} className="text-[#f76e28] shrink-0" />
+                <div className="flex items-center gap-3 p-3 rounded-xl bg-white/15 border border-white/20 backdrop-blur-xs">
+                  <MapPin size={18} className="text-orange-300 shrink-0" />
                   <div>
-                    <span className="text-zinc-400 block text-[10px] uppercase font-bold">Venue & City</span>
+                    <span className="text-orange-100 block text-[10px] uppercase font-bold">Venue & City</span>
                     <span className="font-bold text-white text-sm truncate block">{event.venue}</span>
                   </div>
                 </div>

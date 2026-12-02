@@ -392,6 +392,8 @@ function App() {
                           <Route index element={<TicketsHome />} />
                           <Route path="movies" element={<MoviesListing />} />
                           <Route path="events" element={<EventsListing />} />
+                          <Route path="concerts" element={<EventsListing defaultCategory="concerts" />} />
+                          <Route path="comedy" element={<EventsListing defaultCategory="stand-up comedy" />} />
                           <Route path="buses" element={<BusSearch />} />
                           <Route path="buses/results" element={<BusResults />} />
                           <Route path="buses/details/:tripId" element={<BusDetails />} />

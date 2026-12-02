@@ -238,6 +238,8 @@ const ProductCard = ({ product }) => {
             <img
               src={image}
               alt={t(product.name || product.title)}
+              loading="lazy"
+              decoding="async"
               onError={(e) => {
                 e.target.onerror = null;
                 e.target.src = getProductImage(product);

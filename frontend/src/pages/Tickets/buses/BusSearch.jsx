@@ -95,34 +95,41 @@ export default function BusSearch() {
   return (
     <div className="bg-[#f3f1ed] min-h-screen text-zinc-900 font-sans pb-24">
       
-      {/* 1. HERO SEARCH BANNER WITH GOMO ORANGE BRAND ACCENT */}
-      <section className="bg-gradient-to-b from-[#1f2533] to-[#121620] text-white pt-8 pb-16 px-4 sm:px-6 lg:px-8 border-b border-zinc-800 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#f76e28_1px,transparent_1px)] [background-size:16px_16px]"></div>
+      {/* 1. HERO SEARCH BANNER WITH SUBTLE INTERCITY COACH STORYTELLING */}
+      <section className="bg-gradient-to-br from-[#ea580c] via-[#f76e28] to-[#de5713] text-white pt-8 pb-16 px-4 sm:px-6 lg:px-8 border-b border-orange-200 relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <img
+            src="/images/tickets/bus-hero-bg.jpg"
+            alt=""
+            className="w-full h-full object-cover object-center opacity-40 brightness-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#d84c0c]/80 via-[#f76e28]/65 to-[#de5713]/75" />
+        </div>
         
         <div className="max-w-[1440px] mx-auto relative z-10">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f76e28]/20 border border-[#f76e28]/40 text-[#f76e28] text-xs font-bold uppercase tracking-wider mb-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 border border-white/30 text-white text-xs font-bold uppercase tracking-wider mb-3">
                 <Bus size={14} />
                 <span>GoMo Bus Ticketing • Verified Operators</span>
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
                 Intercity Bus Booking Made Simple
               </h1>
-              <p className="text-sm sm:text-base text-zinc-300 mt-2 max-w-2xl">
+              <p className="text-sm sm:text-base text-orange-50 mt-2 max-w-2xl">
                 Compare and book AC Sleeper, Volvo Multi-Axle, and Luxury Seater buses with live seat layouts and transparent fare breakdowns.
               </p>
             </div>
 
             {/* Quick Stats Badges */}
             <div className="flex items-center gap-4 text-xs">
-              <div className="bg-zinc-800/80 backdrop-blur-xs border border-zinc-700/80 rounded-xl p-3 text-center min-w-[100px]">
-                <span className="block text-lg font-black text-[#f76e28]">100%</span>
-                <span className="text-[11px] text-zinc-400">Live Seat Lock</span>
+              <div className="bg-white/15 backdrop-blur-xs border border-white/25 rounded-xl p-3 text-center min-w-[105px]">
+                <span className="block text-lg font-black text-white">100%</span>
+                <span className="text-[11px] text-orange-100">Live Seat Lock</span>
               </div>
-              <div className="bg-zinc-800/80 backdrop-blur-xs border border-zinc-700/80 rounded-xl p-3 text-center min-w-[100px]">
-                <span className="block text-lg font-black text-emerald-400">₹0 Fee</span>
-                <span className="text-[11px] text-zinc-400">On Rescheduling</span>
+              <div className="bg-white/15 backdrop-blur-xs border border-white/25 rounded-xl p-3 text-center min-w-[105px]">
+                <span className="block text-lg font-black text-white">₹0 Fee</span>
+                <span className="text-[11px] text-orange-100">On Rescheduling</span>
               </div>
             </div>
           </div>
@@ -460,38 +467,38 @@ export default function BusSearch() {
 
       {/* 5. GOMO PROMISE & SECURITY BANNER */}
       <section className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 mt-14">
-        <div className="bg-[#1f2533] text-white rounded-3xl p-8 sm:p-10 border border-zinc-800 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="bg-gradient-to-r from-[#f76e28] to-[#de5713] text-white rounded-3xl p-8 sm:p-10 border border-orange-200/80 shadow-lg grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-orange-500/20 text-[#f76e28] flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-white/20 border border-white/30 text-white flex items-center justify-center flex-shrink-0">
               <ShieldCheck size={26} />
             </div>
             <div>
               <h4 className="font-bold text-base text-white">Guaranteed Seat Hold</h4>
-              <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+              <p className="text-xs text-orange-50/95 mt-1 leading-relaxed">
                 Your selected sleeper berths are held in real-time for 10 minutes while you complete checkout without fear of seat conflicts.
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-white/20 border border-white/30 text-white flex items-center justify-center flex-shrink-0">
               <CheckCircle2 size={26} />
             </div>
             <div>
               <h4 className="font-bold text-base text-white">Transparent Itemized Fare</h4>
-              <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+              <p className="text-xs text-orange-50/95 mt-1 leading-relaxed">
                 Clear breakdown of base seat fare, platform fee ₹30, and GST. No hidden fees or inflated surge prices at checkout.
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-400 flex items-center justify-center flex-shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-white/20 border border-white/30 text-white flex items-center justify-center flex-shrink-0">
               <Clock size={26} />
             </div>
             <div>
               <h4 className="font-bold text-base text-white">Instant Automated Refund</h4>
-              <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+              <p className="text-xs text-orange-50/95 mt-1 leading-relaxed">
                 Cancel up to 24 hours prior for a 90% refund. Fast tracking of refund transactions back to your UPI or payment source.
               </p>
             </div>

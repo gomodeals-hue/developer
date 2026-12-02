@@ -50,11 +50,11 @@ const DELIVERY_SLOTS = [
 ];
 
 const POPULAR_BANKS = [
-  { id: "hdfc", name: "HDFC Bank", short: "HDFC", logo: "🏛️" },
-  { id: "icici", name: "ICICI Bank", short: "ICICI", logo: "🏦" },
-  { id: "sbi", name: "State Bank of India (SBI)", short: "SBI", logo: "🏢" },
-  { id: "axis", name: "Axis Bank", short: "AXIS", logo: "🏛️" },
-  { id: "kotak", name: "Kotak Mahindra Bank", short: "KOTAK", logo: "🏦" }
+  { id: "hdfc", name: "HDFC Bank", short: "HDFC" },
+  { id: "icici", name: "ICICI Bank", short: "ICICI" },
+  { id: "sbi", name: "State Bank of India (SBI)", short: "SBI" },
+  { id: "axis", name: "Axis Bank", short: "AXIS" },
+  { id: "kotak", name: "Kotak Mahindra Bank", short: "KOTAK" }
 ];
 
 const ALL_BANKS = [
@@ -1597,7 +1597,7 @@ const CheckoutPage = () => {
                               : "border-stone-200 hover:border-orange-300 text-stone-700 bg-white"
                           }`}
                         >
-                          <span className="block text-sm mb-1">{b.logo}</span>
+                          <Landmark size={15} className="mx-auto mb-1 text-[#f76e28]" />
                           <span className="truncate block">{b.name}</span>
                         </button>
                       ))}

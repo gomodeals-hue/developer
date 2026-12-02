@@ -87,7 +87,7 @@ export default function CustomersPage() {
       });
       if (resp.data.success) {
         toast({
-          title: "Cart Reminder Sent! ✉️",
+          title: "Cart Reminder Sent!",
           description: `5-Day waiting email with coupon COMEBACK10 sent to ${customer.email}`
         });
         await handleSelectCustomer(customer);

@@ -292,7 +292,7 @@ export default function OrdersPage() {
       });
       if (res.data?.success) {
         toast({
-          title: "Cart Reminder Dispatched! 🛒",
+          title: "Cart Reminder Dispatched!",
           description: `Email sent to ${cart.customer_email} ("Your cart is waiting for you")`,
           variant: "default"
         });
@@ -322,7 +322,7 @@ export default function OrdersPage() {
       const res = await api.post('/admin/abandoned-carts/run-5day-job');
       if (res.data?.success) {
         toast({
-          title: "5-Day Reminder Scanner Complete! ⚡",
+          title: "5-Day Reminder Scanner Complete!",
           description: res.data.message || `Dispatched ${res.data.sent_count} recovery emails.`,
           variant: "default"
         });
@@ -479,7 +479,7 @@ export default function OrdersPage() {
           )}
         >
           <ShoppingCart size={15} />
-          <span>🛒 Cart Waiting Reminders (5-Day Engine)</span>
+          <span>Cart Waiting Reminders (5-Day Engine)</span>
           {abandonedCarts.length > 0 && (
             <span className={cn(
               "px-2.5 py-0.5 rounded-full text-[10px] font-black",
@@ -632,7 +632,7 @@ export default function OrdersPage() {
                       <span className="text-sm font-bold text-orange-955">₹{Number(o.total_amount).toLocaleString('en-IN')}</span>
                       {(o.payment_method || '').toUpperCase().includes('COD') ? (
                         <span className="text-[9px] font-black text-amber-800 bg-amber-100/90 border border-amber-200/80 px-2 py-0.5 rounded-md uppercase mt-1 tracking-wider inline-flex items-center justify-end gap-1 shadow-xs">
-                          📦 Cash on Delivery
+                          <Package size={10} /> Cash on Delivery
                         </span>
                       ) : (
                         <span className="text-[9px] font-black text-stone-500 uppercase mt-1 tracking-wider flex items-center justify-end gap-1">
@@ -1235,7 +1235,7 @@ export default function OrdersPage() {
                   className="px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 shadow-md shadow-orange-600/20 cursor-pointer disabled:opacity-50"
                 >
                   <BellRing size={14} className={batchRunning ? "animate-spin" : ""} />
-                  <span>{batchRunning ? "Scanning & Sending..." : "⚡ Run 5-Day Auto Scanner"}</span>
+                  <span>{batchRunning ? "Scanning & Sending..." : "Run 5-Day Auto Scanner"}</span>
                 </button>
 
                 <button
@@ -1264,8 +1264,8 @@ export default function OrdersPage() {
               <div className="flex bg-stone-100 p-1 rounded-xl gap-1.5 border border-stone-200/60">
                 {[
                   { id: "all", label: "All Inactive Carts" },
-                  { id: "5days", label: "⏳ 5+ Days Inactive" },
-                  { id: "sent", label: "✓ Reminder Sent" },
+                  { id: "5days", label: "5+ Days Inactive" },
+                  { id: "sent", label: "Reminder Sent" },
                   { id: "recent", label: "Active Today" }
                 ].map((tab) => (
                   <button
@@ -1455,7 +1455,7 @@ export default function OrdersPage() {
                               ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
                               : "bg-blue-100 text-blue-800 border border-blue-200"
                           )}>
-                            {em.recipient_type === "cart_reminder" ? "🛒 Cart Reminder" : (em.recipient_type === "customer" ? "Receipt" : "Admin Alert")}
+                            {em.recipient_type === "cart_reminder" ? "Cart Reminder" : (em.recipient_type === "customer" ? "Receipt" : "Admin Alert")}
                           </span>
                         </td>
                         <td className="py-4 px-6 font-mono font-medium text-stone-900">{em.to}</td>
@@ -1575,7 +1575,7 @@ export default function OrdersPage() {
                 </p>
                 {(selectedOrder.payment_method || '').toUpperCase().includes('COD') && (
                   <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-900 space-y-1">
-                    <strong>📦 Cash on Delivery Payment Instructions:</strong>
+                    <strong>Cash on Delivery Payment Instructions:</strong>
                     <p className="text-[11px] text-amber-800 m-0">Please keep <strong>₹{Number(selectedOrder.total_amount).toLocaleString('en-IN')}</strong> ready in physical cash or scan the BlueDart courier agent's UPI QR upon doorstep delivery.</p>
                   </div>
                 )}

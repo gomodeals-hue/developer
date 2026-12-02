@@ -191,7 +191,7 @@ export default function TicketCheckout() {
     setLoading(true);
 
     setTimeout(() => {
-      const bookingId = `GMD-BMS-${Math.floor(100000 + Math.random() * 900000)}`;
+      const bookingId = `GMD-TKT-${Math.floor(100000 + Math.random() * 900000)}`;
       const title = bookingData.movie?.title || event?.title || 'Street Fighter (2026)';
       const theatre = showtime.theatre || 'KG Cinemas: 4K DOLBY ATMOS, Coimbatore';
       const seatLabels = isEvent 
@@ -253,12 +253,18 @@ export default function TicketCheckout() {
               <ArrowLeft size={14} /> Back to Selection
             </button>
             <span className="text-zinc-300">|</span>
-            <span>Review & Checkout</span>
+            <span>Search &amp; Select</span>
+            <span className="text-zinc-300">→</span>
+            <span className="text-stone-900 font-bold">Details &amp; Payment</span>
+            <span className="text-zinc-300">→</span>
+            <span>E-Ticket</span>
           </div>
 
-          <div className="flex items-center gap-2 self-start sm:self-auto bg-amber-50 text-amber-900 border border-amber-200/80 px-3.5 py-1 rounded-full text-xs font-bold shadow-2xs">
-            <Clock size={14} className="text-amber-600 animate-pulse" />
-            <span>Seats held for {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')}</span>
+          <div className="flex items-center gap-2 self-start sm:self-auto bg-amber-50 text-amber-950 border border-amber-300/80 px-4 py-1.5 rounded-full text-xs font-bold shadow-2xs">
+            <Clock size={14} className="text-[#f76e28] animate-pulse" />
+            <span>
+              Seats reserved for you • <strong className="font-mono text-[#de5713]">{Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')} remaining</strong>
+            </span>
           </div>
         </div>
       </div>
@@ -266,15 +272,36 @@ export default function TicketCheckout() {
       <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
-          {/* Left Column: Customer Details, Offers & Mock Payment */}
+          {/* Left Column: 1. Booking Overview, 2. Contact Details, 3. Offers & Payment */}
           <div className="lg:col-span-7 space-y-6">
             
-            {/* Step 1: Customer Contact Information */}
+            {/* 1. Your Booking Overview (Clean mobile + desktop header card) */}
+            <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-zinc-200 flex items-center justify-between gap-4">
+              <div className="min-w-0">
+                <span className="text-[10px] font-black uppercase tracking-widest text-[#f76e28] block mb-1">
+                  1. Your Booking
+                </span>
+                <h2 className="text-base sm:text-lg font-black text-zinc-900 truncate">
+                  {bookingData.movie?.title || event?.title}
+                </h2>
+                <p className="text-xs text-zinc-600 truncate mt-0.5">
+                  {showtime.theatre} • {date} at {time}
+                </p>
+              </div>
+              <div className="text-right shrink-0">
+                <span className="text-[10px] font-bold uppercase text-zinc-400 block">Selected</span>
+                <span className="text-xs sm:text-sm font-black text-zinc-900">
+                  {isEvent ? `${bookingData.quantity} Passes` : selectedSeats.map(s => s.id).join(', ')}
+                </span>
+              </div>
+            </div>
+
+            {/* 2. Customer Contact Information */}
             <div className="bg-white rounded-2xl p-6 sm:p-7 shadow-xs border border-zinc-200">
               <div className="flex items-center justify-between pb-4 border-b border-zinc-100 mb-5">
                 <div>
                   <h2 className="text-base sm:text-lg font-black text-zinc-900 tracking-tight">
-                    1. Contact Details for Ticket Delivery
+                    2. Contact Details (Guest / Member)
                   </h2>
                   <p className="text-xs text-zinc-500 mt-0.5">
                     Your digital M-Ticket and SMS booking confirmation will be sent here.
@@ -352,7 +379,7 @@ export default function TicketCheckout() {
               <div className="flex items-center gap-2 pb-3 border-b border-zinc-100 mb-4">
                 <Tag size={17} className="text-[#f76e28]" />
                 <h3 className="text-sm sm:text-base font-black text-zinc-900">
-                  2. Apply Promo Code or Bank Offer
+                  3. Apply Promo Code or Bank Offer
                 </h3>
               </div>
 
@@ -425,7 +452,7 @@ export default function TicketCheckout() {
               <div className="flex items-center justify-between pb-4 border-b border-zinc-100 mb-5">
                 <div>
                   <h3 className="text-base sm:text-lg font-black text-zinc-900 tracking-tight">
-                    3. Select Payment Method
+                    4. Select Payment Method
                   </h3>
                   <p className="text-xs text-zinc-500 mt-0.5">
                     Secure checkout with instant ticket issuance and encrypted payment confirmation.

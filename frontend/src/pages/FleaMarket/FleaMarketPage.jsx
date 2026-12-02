@@ -18,19 +18,19 @@ import { ProductContext } from '../../context/ProductContext/ProductContext';
 
 // ─── Commodity Categories ────────────────────────────────────────────────────
 const CATEGORIES = [
-  { slug: 'all',          label: 'All Commodities',  emoji: '🌐' },
-  { slug: 'dal',          label: 'Dal',               emoji: '🫘' },
-  { slug: 'paruppu',      label: 'Paruppu',           emoji: '🟤' },
-  { slug: 'rice',         label: 'Rice',              emoji: '🌾' },
-  { slug: 'wheat',        label: 'Wheat',             emoji: '🌿' },
-  { slug: 'maize',        label: 'Maize / Corn',      emoji: '🌽' },
-  { slug: 'groundnut',    label: 'Groundnut',         emoji: '🥜' },
-  { slug: 'sesame',       label: 'Sesame Seeds',      emoji: '🌱' },
-  { slug: 'black-pepper', label: 'Black Pepper',      emoji: '⚫' },
-  { slug: 'turmeric',     label: 'Turmeric',          emoji: '🟡' },
-  { slug: 'coriander',    label: 'Coriander Seeds',   emoji: '🌿' },
-  { slug: 'cumin',        label: 'Cumin',             emoji: '🟫' },
-  { slug: 'sugar',        label: 'Sugar',             emoji: '🍬' },
+  { slug: 'all',          label: 'All Commodities' },
+  { slug: 'dal',          label: 'Dal' },
+  { slug: 'paruppu',      label: 'Paruppu' },
+  { slug: 'rice',         label: 'Rice' },
+  { slug: 'wheat',        label: 'Wheat' },
+  { slug: 'maize',        label: 'Maize / Corn' },
+  { slug: 'groundnut',    label: 'Groundnut' },
+  { slug: 'sesame',       label: 'Sesame Seeds' },
+  { slug: 'black-pepper', label: 'Black Pepper' },
+  { slug: 'turmeric',     label: 'Turmeric' },
+  { slug: 'coriander',    label: 'Coriander Seeds' },
+  { slug: 'cumin',        label: 'Cumin' },
+  { slug: 'sugar',        label: 'Sugar' },
 ];
 
 // ─── Membership Gate Modal ────────────────────────────────────────────────────
@@ -107,7 +107,7 @@ const ListingCard = ({ listing, isMember, onSchedule, onGate, onCheckout }) => {
           <div className="flex justify-between items-end gap-2">
             <div className="flex-1 min-w-0">
               <p className="text-[9px] font-black uppercase tracking-widest text-orange-300 mb-1 drop-shadow-md truncate">
-                {CATEGORIES.find(c => c.slug === listing.category)?.emoji} {CATEGORIES.find(c => c.slug === listing.category)?.label}
+                {CATEGORIES.find(c => c.slug === listing.category)?.label}
               </p>
               <h3 className="text-[17px] font-black text-white leading-tight drop-shadow-lg line-clamp-1 group-hover:text-amber-300 transition-colors">
                 {listing.title}
@@ -419,7 +419,6 @@ export default function FleaMarketPage() {
                     ? 'bg-amber-500 text-white shadow-md shadow-amber-500/20'
                     : 'bg-gray-100 text-gray-600 hover:bg-amber-50 hover:text-amber-800 border border-transparent hover:border-amber-200'
                 }`}>
-                <span>{cat.emoji}</span>
                 <span>{cat.label}</span>
               </button>
             ))}
@@ -688,7 +687,7 @@ export default function FleaMarketPage() {
           </div>
         ) : (
           <div className="text-center py-24">
-            <div className="text-5xl mb-4">🌾</div>
+            <Package size={44} className="mx-auto mb-3 text-gray-300" />
             <p className="text-[14px] font-black text-gray-400 uppercase tracking-widest">No listings found</p>
             <p className="text-[12px] text-gray-300 mt-1">Try a different category or search term</p>
           </div>
