@@ -150,7 +150,7 @@ export default function TicketsLayout() {
             ? `fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
                 isScrolled
                   ? 'bg-white/95 backdrop-blur-md border-b border-[#EEEEEE] shadow-xs'
-                  : 'bg-white/40 backdrop-blur-xl border-b border-white/25'
+                  : 'bg-white/30 backdrop-blur-xl border-b border-white/25'
               }`
             : 'sticky top-0 z-50 bg-white border-b border-[#EEEEEE]'
         }`}
@@ -385,7 +385,7 @@ export default function TicketsLayout() {
         </div>
 
         {/* ROW 2: Secondary Category Navigation + Back to GoMo Deals */}
-        <div className="bg-white">
+        <div className={hasHeroTrailerNavbar ? 'bg-transparent' : 'bg-white'}>
           <div className="max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 h-11 sm:h-12 flex items-center justify-between gap-4">
             {/* Horizontally Scrollable Category Links */}
             <nav
