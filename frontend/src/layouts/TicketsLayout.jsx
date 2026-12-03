@@ -53,6 +53,18 @@ export default function TicketsLayout() {
   const isExperiencesRoute = isConcertsRoute || isComedyRoute;
   const isMoviesRoute = location.pathname.startsWith('/tickets/movies') || location.pathname.startsWith('/tickets/movie/') || location.pathname.startsWith('/tickets/booking/');
   const isEventsRoute = location.pathname.startsWith('/tickets/events') || location.pathname.startsWith('/tickets/event/');
+  const hasHeroTrailerNavbar =
+    isHomeRoute ||
+    location.pathname.startsWith('/tickets/movies') ||
+    location.pathname.startsWith('/tickets/movie/');
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 120);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [location.pathname]);
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -132,9 +144,19 @@ export default function TicketsLayout() {
   return (
     <div className="min-h-screen bg-[#fdfaf6] text-[#252525] font-sans selection:bg-[#f76e28] selection:text-white flex flex-col">
       {/* Two-Level Ticketing Header */}
-      <header className="sticky top-0 z-50 bg-white border-b border-[#EEEEEE]">
+      <header
+        className={`${
+          hasHeroTrailerNavbar
+            ? `fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+                isScrolled
+                  ? 'bg-white/95 backdrop-blur-md border-b border-[#EEEEEE] shadow-xs'
+                  : 'bg-white/40 backdrop-blur-xl border-b border-white/25'
+              }`
+            : 'sticky top-0 z-50 bg-white border-b border-[#EEEEEE]'
+        }`}
+      >
         {/* ROW 1: Brand + Label | Expandable Search | Location | My Bookings | Sign In */}
-        <div className="border-b border-[#EEEEEE]">
+        <div className={`border-b ${hasHeroTrailerNavbar && !isScrolled ? 'border-white/25' : 'border-[#EEEEEE]'}`}>
           <div className="max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 h-[66px] md:h-[76px] flex items-center justify-between gap-3 sm:gap-5">
 
             {/* 1. GoMo Deals Logo (links to '/') + Tickets & Experiences Section Label */}

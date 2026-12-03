@@ -94,7 +94,7 @@ export default function DistrictStyleMovieHero({ selectedCity = 'Coimbatore', mo
             </div>
 
             {/* Spotlight Content Grid */}
-            <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 min-h-[480px] sm:min-h-[560px] lg:min-h-[600px] flex items-center overflow-hidden">
+            <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-36 sm:pt-36 pb-10 sm:pb-12 min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] flex items-center overflow-hidden">
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
                   key={activeMovie.id}

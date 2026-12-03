@@ -209,7 +209,7 @@ export default function MovieDetails() {
         </div>
 
         {/* Content Container */}
-        <div className="relative z-10 w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-14 flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-12">
+        <div className="relative z-10 w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 pt-36 sm:pt-36 pb-8 sm:pb-12 flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-12">
           
           {/* Vertical Movie Poster with Trailer & In Cinemas badges */}
           <div className="flex-shrink-0 flex flex-col items-center">
@@ -258,61 +258,39 @@ export default function MovieDetails() {
               </button>
             </div>
 
-            {/* Interest Card matching screenshot 2 */}
-            <div className="bg-[#242833]/90 border border-zinc-700/80 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg backdrop-blur-xs">
-              <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-                  <ThumbsUp size={16} />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
-                    <span>{movie.interested_count || '50.7K+'} are interested</span>
-                  </h4>
-                  <p className="text-xs text-zinc-400 mt-0.5">
-                    Rating will appear once more reviews come in.
-                  </p>
-                </div>
-              </div>
-
-              <button 
-                onClick={() => showToast("Review submission open after premiere screenings!", "info")}
-                className="px-4 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white transition-all cursor-pointer whitespace-nowrap self-end sm:self-auto"
-              >
-                Rate now
-              </button>
+            {/* Minimal Inline Ratings & Interest Pills (preserves trailer visibility) */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/35 backdrop-blur-sm border border-white/15 text-xs font-bold text-amber-400">
+                <Star size={13} className="fill-amber-400 text-amber-400" />
+                <span>{movie.rating || '8.9'}/10</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/35 backdrop-blur-sm border border-white/15 text-xs font-semibold text-white">
+                <ThumbsUp size={12} className="text-emerald-400" />
+                <span>{movie.interested_count || '50.7K+'} interested</span>
+                <button
+                  type="button"
+                  onClick={() => showToast("Review submission open after premiere screenings!", "info")}
+                  className="ml-1 pl-2 border-l border-white/20 text-[#ff8f52] hover:text-white font-bold transition-colors cursor-pointer"
+                >
+                  Rate
+                </button>
+              </span>
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-black/35 backdrop-blur-sm border border-white/15 text-xs font-bold text-[#ff8f52]">
+                IMAX &amp; Atmos
+              </span>
             </div>
 
             {/* Metadata Line */}
-            <div className="text-xs sm:text-sm font-medium text-zinc-300 flex flex-wrap items-center gap-2">
+            <div className="text-xs sm:text-sm font-medium text-zinc-200 flex flex-wrap items-center gap-2 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
               <span>{movie.duration || '1h 59m'}</span>
-              <span className="text-zinc-500">•</span>
+              <span className="text-zinc-400">•</span>
               <span>{Array.isArray(movie.genre) ? movie.genre.join(', ') : movie.genre}</span>
-              <span className="text-zinc-500">•</span>
-              <span className="px-1.5 py-0.5 bg-zinc-800 rounded text-[11px] font-bold border border-zinc-700 text-zinc-200">
+              <span className="text-zinc-400">•</span>
+              <span className="px-1.5 py-0.5 bg-black/40 rounded text-[11px] font-bold border border-white/15 text-zinc-100">
                 {movie.certificate || 'UA16+'}
               </span>
-              <span className="text-zinc-500">•</span>
+              <span className="text-zinc-400">•</span>
               <span>{movie.release_date || '16 Oct, 2026'}</span>
-            </div>
-
-            {/* Cinema Specs Ribbon (Matching Vehicle & Cinema Luxury Specs) */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center my-3 shadow-md">
-              <div>
-                <span className="text-lg sm:text-xl font-black text-amber-400 block">{movie.rating || '8.9'} ★</span>
-                <span className="text-[9px] text-zinc-300 uppercase font-bold tracking-wider">Audience Rating</span>
-              </div>
-              <div>
-                <span className="text-lg sm:text-xl font-black text-white block">{movie.certificate || 'UA16+'}</span>
-                <span className="text-[9px] text-zinc-300 uppercase font-bold tracking-wider">Classification</span>
-              </div>
-              <div>
-                <span className="text-lg sm:text-xl font-black text-white block">{movie.duration || '1h 59m'}</span>
-                <span className="text-[9px] text-zinc-300 uppercase font-bold tracking-wider">Theatrical Runtime</span>
-              </div>
-              <div>
-                <span className="text-lg sm:text-xl font-black text-[#f76e28] block">IMAX & Atmos</span>
-                <span className="text-[9px] text-zinc-300 uppercase font-bold tracking-wider">Available Audio</span>
-              </div>
             </div>
 
             {/* Formats Pills */}

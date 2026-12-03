@@ -128,7 +128,14 @@ export default function TicketsHome() {
       {/* =================================================================== */}
       {/* 1. BOOKMYSHOW-STYLE PEEK-SIDE HERO BANNER CAROUSEL                  */}
       {/* =================================================================== */}
-      <section className="relative w-full bg-[#f5f2ed] py-3 sm:py-4 border-b border-[#EEEEEE]">
+      <section className="relative w-full bg-stone-950 pt-36 sm:pt-32 pb-4 border-b border-[#EEEEEE] overflow-hidden">
+        {heroBanners[bannerIdx]?.image && (
+          <img
+            src={heroBanners[bannerIdx].image}
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover opacity-45 blur-xl scale-110 pointer-events-none"
+          />
+        )}
         <div className="relative max-w-[1920px] mx-auto">
           <div
             ref={bannerRef}
