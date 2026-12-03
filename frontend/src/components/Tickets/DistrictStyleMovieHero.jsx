@@ -55,30 +55,32 @@ export default function DistrictStyleMovieHero({ selectedCity = 'Coimbatore', mo
   return (
     <>
       <section
-        className="bg-gradient-to-b from-[#fff3e6] via-[#fdfaf6] to-[#fdfaf6] pt-5 pb-7 border-b border-orange-100/80"
+        className="w-full bg-black border-b border-stone-200"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-[28px] overflow-hidden border border-orange-200/90 bg-white shadow-[0_24px_60px_-18px_rgba(247,110,40,0.2)]">
-            {/* Ambient Trailer Video + Blurred Backdrop Layer */}
+        <div className="w-full">
+          <div className="relative w-full overflow-hidden bg-black">
+            {/* Full-Bleed Trailer Video (100% visible, no tint; backdrop fallback only if no trailer) */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={activeMovie.id + '-bg'}
-                  src={activeMovie.backdrop || activeMovie.poster}
-                  alt=""
-                  initial={{ opacity: 0, scale: 1.08 }}
-                  animate={{ opacity: 0.34, scale: 1.12 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.65, ease: 'easeOut' }}
-                  className="w-full h-full object-cover blur-2xl saturate-150"
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = '/images/cinematic_backdrop_1_1780401309164.png';
-                  }}
-                />
-              </AnimatePresence>
+              {!activeMovie.trailer_url && (
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={activeMovie.id + '-bg'}
+                    src={activeMovie.backdrop || activeMovie.poster}
+                    alt=""
+                    initial={{ opacity: 0, scale: 1.05 }}
+                    animate={{ opacity: 1, scale: 1.08 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.65, ease: 'easeOut' }}
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = '/images/cinematic_backdrop_1_1780401309164.png';
+                    }}
+                  />
+                </AnimatePresence>
+              )}
               {activeMovie.trailer_url && (
                 <iframe
                   key={activeMovie.id + '-trailer-bg'}
@@ -86,16 +88,13 @@ export default function DistrictStyleMovieHero({ selectedCity = 'Coimbatore', mo
                   title={`${activeMovie.title} Trailer`}
                   allow="autoplay; encrypted-media"
                   style={{ width: 'max(100%, 900px)', aspectRatio: '16 / 9', minHeight: '100%' }}
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-110 opacity-60 pointer-events-none"
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-110 opacity-100 pointer-events-none"
                 />
               )}
-              <div className="absolute inset-0 bg-gradient-to-br from-[#fffaf5]/88 via-[#fff4e9]/75 to-[#ffe5cf]/82" />
-              <div className="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-[#f76e28]/12 blur-3xl" />
-              <div className="absolute -left-20 -bottom-24 w-72 h-72 rounded-full bg-amber-300/20 blur-3xl" />
             </div>
 
             {/* Spotlight Content Grid */}
-            <div className="relative z-10 px-6 sm:px-10 lg:px-14 py-10 sm:py-12 min-h-[460px] sm:min-h-[540px] lg:min-h-[580px] flex items-center overflow-hidden">
+            <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 min-h-[480px] sm:min-h-[560px] lg:min-h-[600px] flex items-center overflow-hidden">
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
                   key={activeMovie.id}
@@ -123,18 +122,18 @@ export default function DistrictStyleMovieHero({ selectedCity = 'Coimbatore', mo
                       </span>
                     </div>
 
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-stone-950 leading-[1.08]">
+                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.08] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
                       {activeMovie.title}
                     </h1>
 
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-bold text-stone-700">
-                      <span className="text-[#de5713]">{activeMovie.language}</span>
-                      <span className="text-stone-300">•</span>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-bold text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">
+                      <span className="text-[#ff8f52]">{activeMovie.language}</span>
+                      <span className="text-white/60">•</span>
                       <span className="inline-flex items-center gap-1">
                         <Clock size={13} className="text-[#f76e28]" />
                         {activeMovie.duration}
                       </span>
-                      <span className="text-stone-300">•</span>
+                      <span className="text-white/60">•</span>
                       <span>
                         {Array.isArray(activeMovie.genre)
                           ? activeMovie.genre.slice(0, 3).join(', ')
@@ -142,7 +141,7 @@ export default function DistrictStyleMovieHero({ selectedCity = 'Coimbatore', mo
                       </span>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-xl line-clamp-2">
+                    <p className="text-xs sm:text-sm text-white/95 leading-relaxed max-w-xl line-clamp-2 drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
                       {activeMovie.description || activeMovie.synopsis}
                     </p>
 

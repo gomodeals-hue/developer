@@ -182,29 +182,30 @@ export default function MovieDetails() {
       {/* ======================================================== */}
       {/* 1. BRIGHT COPPER SULPHATE BLUE HERO BANNER               */}
       {/* ======================================================== */}
-      <div className="relative bg-gradient-to-r from-[#ea580c] via-[#f76e28] to-[#de5713] text-white overflow-hidden">
-        {/* Full-bleed Movie Trailer Background (with Backdrop Artwork fallback) */}
+      <div className="relative bg-black text-white overflow-hidden">
+        {/* Full-bleed Movie Trailer Background (with Backdrop Artwork fallback only if no trailer) */}
         <div className="absolute inset-0 w-full h-full overflow-hidden">
-          <img 
-            src={movie.backdrop || '/images/cinematic_backdrop_1_1780401309164.png'} 
-            alt={movie.title}
-            className="w-full h-full object-cover object-top opacity-75 filter brightness-105 scale-105"
-            onError={(e) => {
-              e.target.onerror = null;
-              e.target.src = '/images/cinematic_backdrop_1_1780401309164.png';
-            }}
-          />
+          {!movie.trailer_url && (
+            <img 
+              src={movie.backdrop || '/images/cinematic_backdrop_1_1780401309164.png'} 
+              alt={movie.title}
+              className="w-full h-full object-cover object-top"
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = '/images/cinematic_backdrop_1_1780401309164.png';
+              }}
+            />
+          )}
           {movie.trailer_url && (
             <iframe
               src={`https://www.youtube.com/embed/${movie.trailer_url}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&showinfo=0&iv_load_policy=3&disablekb=1&fs=0`}
               title={`${movie.title} Background Trailer`}
               allow="autoplay; encrypted-media"
               style={{ width: 'max(100%, 900px)', aspectRatio: '16 / 9', minHeight: '100%' }}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-110 pointer-events-none opacity-90"
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-110 pointer-events-none opacity-100"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#652304]/85 via-[#8c3207]/50 to-transparent"></div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#652304]/60 via-transparent to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/15 to-transparent pointer-events-none"></div>
         </div>
 
         {/* Content Container */}
