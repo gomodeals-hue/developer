@@ -224,15 +224,15 @@ const ProductCard = ({ product }) => {
     <>
       <motion.div 
         onClick={handleCardClick}
-        whileHover={{ y: -3, transition: { duration: 0.2 } }}
+        whileHover={{ y: -2, transition: { duration: 0.18 } }}
         whileTap={{ scale: 0.985 }}
-        className="group flex flex-col bg-white border border-stone-200/90 hover:border-orange-200 rounded-2xl p-2.5 sm:p-3.5 shadow-xs hover:shadow-md transition-all duration-200 ease-out cursor-pointer h-full relative overflow-hidden"
+        className="group flex flex-col bg-white border border-[#EEEEEE] hover:border-[#f76e28]/50 rounded-2xl p-2.5 sm:p-3.5 transition-all duration-200 ease-out cursor-pointer h-full relative overflow-hidden"
       >
         
-        {/* Image Container with Top Badges & Actions - Consistent Uniform Aspect Ratio */}
+        {/* Image Container with Top Badges & Actions - Consistent 1:1 Aspect Ratio */}
         <div 
           ref={imgContainerRef}
-          className="relative aspect-square w-full overflow-hidden bg-[#faf6f0] rounded-xl mb-2.5 sm:mb-3 flex items-center justify-center flex-shrink-0 group-hover:bg-orange-50/40 transition-colors"
+          className="relative aspect-square w-full overflow-hidden bg-[#FAFAFA] rounded-xl mb-2.5 sm:mb-3 flex items-center justify-center flex-shrink-0"
         >
           <div className="w-full h-full block overflow-hidden">
             <img
@@ -305,19 +305,20 @@ const ProductCard = ({ product }) => {
             </span>
 
             {/* Clean Bold Title clamped to 2 lines */}
-            <h3 className="font-bold text-xs sm:text-[14.5px] text-stone-950 leading-snug line-clamp-2 min-h-[34px] sm:min-h-[42px] group-hover:text-[#f76e28] transition-colors">
+            <h3 className="font-semibold text-xs sm:text-sm text-[#252525] leading-snug line-clamp-2 min-h-[34px] sm:min-h-[40px] group-hover:text-[#f76e28] transition-colors">
               <span>{t(product.name || product.title)}</span>
             </h3>
 
-            {/* Rating & Delivery Row */}
-            <div className="flex items-center gap-1.5 sm:gap-2 mt-1 sm:mt-1.5 text-[10px] sm:text-[11px]">
-              <div className="flex items-center gap-0.5 sm:gap-1 text-amber-500 font-bold">
-                <Star size={10} className="fill-amber-400 text-amber-400 sm:w-[11px] sm:h-[11px]" />
-                <span className="text-stone-700">{Number(product.rating || 4.5).toFixed(1)}</span>
+            {/* Genuine Rating & Review Count (only shown when product has rating) */}
+            {product.rating && (
+              <div className="flex items-center gap-1 mt-1 text-[10.5px] sm:text-[11px] text-[#858585]">
+                <Star size={11} className="fill-amber-400 text-amber-400 shrink-0" />
+                <span className="font-semibold text-[#252525]">{Number(product.rating).toFixed(1)}</span>
+                {product.reviews_count && (
+                  <span>({product.reviews_count})</span>
+                )}
               </div>
-              <span className="h-2.5 w-px bg-stone-200" />
-              <span className="text-[9.5px] sm:text-[10.5px] text-stone-500 font-medium truncate">Fast delivery</span>
-            </div>
+            )}
           </div>
 
           {/* Bottom Row: Price & Tactile In-Place Expanding Cart Button */}

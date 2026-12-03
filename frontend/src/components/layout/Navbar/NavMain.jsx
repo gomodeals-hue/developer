@@ -1218,45 +1218,41 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
 
   return (
     <div
-      className={`w-full flex flex-col transition-colors duration-200 ${isTransparent ? "bg-transparent text-white" : "bg-white text-stone-900"}`}
+      className={`w-full flex flex-col transition-colors duration-200 ${isTransparent ? "bg-transparent text-white" : "bg-white text-[#252525]"}`}
     >
       {/* ======================================================== */}
-      {/* LINE 1: MAIN E-COMMERCE HEADER (Generous Size)          */}
+      {/* ROW 1: MAIN NAVIGATION (76-80px desktop, compact mobile) */}
       {/* ======================================================== */}
       <div
-        className={`w-full transition-colors duration-200 ${isTransparent ? "border-b border-white/10 bg-transparent" : "border-b border-stone-100 bg-white"}`}
+        className={`w-full transition-colors duration-200 ${isTransparent ? "border-b border-white/10 bg-transparent" : "border-b border-[#EEEEEE] bg-white"}`}
       >
-        <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-2 sm:py-3 flex items-center justify-between gap-2.5 md:gap-6">
-          {/* 1. Left Group: Mobile Toggle, Brand Logo & Delivery Destination */}
-          <div className="flex items-center gap-2 sm:gap-5 lg:gap-6 flex-shrink-0">
-            {/* Mobile Hamburger */}
+        <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 h-[70px] md:h-[84px] flex items-center justify-between gap-2.5 sm:gap-4 lg:gap-6">
+          {/* 1. Left Section: Mobile Menu Toggle, Brand Logo & Delivery Location */}
+          <div className="flex items-center gap-2.5 sm:gap-4 lg:gap-6 flex-shrink-0">
+            {/* Mobile / Tablet Drawer Toggle */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className={`lg:hidden p-2 rounded-xl transition-all duration-150 active:scale-95 cursor-pointer ${
-                isTransparent
-                  ? "text-white hover:bg-white/20"
-                  : "text-stone-700 hover:text-stone-900 hover:bg-stone-100"
-              }`}
+              className="lg:hidden p-2 -ml-1.5 rounded-lg text-[#252525] hover:bg-[#FAFAFA] hover:text-[#f76e28] transition-colors cursor-pointer"
               aria-label="Open navigation menu"
             >
-              <Menu size={21} />
+              <Menu size={22} strokeWidth={1.75} />
             </button>
 
-            {/* Brand Logo */}
+            {/* GoMo Deals Logo (Clean, no background card) */}
             <Link
               to="/"
-              className="flex items-center flex-shrink-0 focus:outline-none group"
+              className="flex items-center flex-shrink-0 focus:outline-none py-1"
             >
               <img
                 src={gmdLogo}
                 alt="GoMo Deals"
-                className="h-9 sm:h-11 md:h-12 lg:h-13 w-auto object-contain transition-transform duration-150 group-hover:scale-105 filter drop-shadow-sm"
+                className="h-10 sm:h-12 lg:h-13 w-auto object-contain"
               />
             </Link>
 
-            {/* Delivery Location / Region Widget */}
-            <div ref={countryRef} className="relative hidden xl:block">
+            {/* Delivery Location (Compact, clickable on all viewports) */}
+            <div ref={countryRef} className="relative flex items-center">
               <button
                 type="button"
                 onClick={() => {
@@ -1264,29 +1260,24 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
                   setShowAccountMenu(false);
                   setNotificationsOpen(false);
                 }}
-                className={`flex items-center gap-2 p-1.5 rounded-xl border transition-all duration-150 text-left cursor-pointer group active:scale-98 ${
-                  isTransparent
-                    ? "border-transparent hover:border-white/20 hover:bg-white/10"
-                    : "border-transparent hover:border-stone-200/60 hover:bg-stone-50"
-                }`}
+                className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[#FAFAFA] transition-colors text-left cursor-pointer group"
+                aria-label="Select delivery location"
               >
                 <MapPin
-                  size={18}
-                  className="text-orange-500 flex-shrink-0 group-hover:scale-110 transition-transform duration-150"
+                  size={17}
+                  strokeWidth={1.75}
+                  className="text-[#f76e28] flex-shrink-0"
                 />
                 <div className="flex flex-col leading-tight">
-                  <span
-                    className={`text-[9px] uppercase tracking-wider font-extrabold ${isTransparent ? "text-white/70" : "text-stone-400"}`}
-                  >
+                  <span className="hidden sm:block text-[10.5px] tracking-wide font-normal text-[#858585]">
                     {t("deliver_to", "Deliver to")}
                   </span>
-                  <span
-                    className={`text-xs font-bold flex items-center gap-1 ${isTransparent ? "text-white" : "text-stone-800"}`}
-                  >
+                  <span className="text-[13px] font-semibold text-[#252525] flex items-center gap-0.5 whitespace-nowrap">
                     <span>{selectedCountry?.name || "India"}</span>
                     <ChevronDown
-                      size={11}
-                      className={`transition-transform duration-150 ${showCountryMenu ? "rotate-180" : ""} ${isTransparent ? "text-white/60" : "text-stone-400"}`}
+                      size={12}
+                      strokeWidth={1.75}
+                      className={`text-[#858585] transition-transform duration-150 ${showCountryMenu ? "rotate-180 text-[#f76e28]" : ""}`}
                     />
                   </span>
                 </div>
@@ -1333,22 +1324,14 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
             </div>
           </div>
 
-          {/* 2. Center: Large, Prominent Search Bar (Desktop) */}
+          {/* 2. Center: Prominent Horizontally Expanding Search Bar (Desktop & Tablet) */}
           <div
             ref={searchRef}
-            className={`hidden md:flex flex-1 relative mx-2 transition-all duration-300 ease-in-out ${
-              isSearchFocused
-                ? "max-w-2xl lg:max-w-3xl xl:max-w-4xl"
-                : "max-w-xl lg:max-w-2xl xl:max-w-3xl"
-            }`}
+            className="hidden md:flex flex-1 relative mx-2 lg:mx-4 max-w-3xl"
           >
             <form
               onSubmit={handleSearchSubmit}
-              className={`w-full flex items-center rounded-full h-11 transition-all duration-150 ${
-                isTransparent
-                  ? "bg-white/20 backdrop-blur-md border-2 border-white/40 hover:border-white/70 focus-within:bg-white focus-within:border-orange-500 focus-within:ring-4 focus-within:ring-orange-500/15"
-                  : "bg-stone-50/90 border-2 border-stone-200/90 hover:border-orange-300 focus-within:border-orange-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-orange-500/10 shadow-xs"
-              }`}
+              className="w-full flex items-center rounded-full h-12 bg-[#FAFAFA] border border-[#EEEEEE] hover:border-stone-300 focus-within:border-[#f76e28] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#f76e28]/15 transition-all duration-150 pl-5 pr-1"
             >
               {/* Search Input Field */}
               <input
@@ -1369,11 +1352,7 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
                   }
                 }}
                 placeholder={t("search_placeholder_full", "Search products, brands, deals & essentials...")}
-                className={`bg-transparent text-sm pl-5 pr-3.5 w-full focus:outline-none font-normal ${
-                  isTransparent
-                    ? "text-white placeholder:text-white/75 focus:text-stone-900"
-                    : "text-stone-900 placeholder:text-stone-400"
-                }`}
+                className="bg-transparent text-[14.5px] pr-3 w-full focus:outline-none font-normal text-[#252525] placeholder:text-[#858585]"
               />
 
               {/* Clear Input Button */}
@@ -1384,39 +1363,22 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
                     setSearchQuery("");
                     setSearchOpen(false);
                   }}
-                  className={`p-1.5 rounded-full cursor-pointer mr-1 transition-all duration-100 hover:scale-110 active:scale-90 ${isTransparent ? "text-white/80 hover:text-white" : "text-stone-400 hover:text-stone-700"}`}
+                  className="p-1.5 rounded-full cursor-pointer mr-1 text-[#858585] hover:text-[#252525] transition-colors"
+                  aria-label="Clear search"
                 >
-                  <X size={15} />
+                  <X size={16} />
                 </button>
               )}
 
-              {/* SlingButton Search Action (React Bits in Brand Theme) */}
-              <div className="mr-1.5 shrink-0 flex items-center justify-center">
-                <SlingButton
-                  onSend={() => handleSearchSubmit()}
-                  padColor="#f76e28"
-                  iconColor="#ffffff"
-                  accentColor="#f76e28"
-                  wellColor={isTransparent ? "rgba(255, 255, 255, 0.25)" : "#ffedd5"}
-                  bandColor="#fb923c"
-                  size={36}
-                  strokeWidth={2.5}
-                  armAt={32}
-                  maxPull={90}
-                  launchSpeed={2600}
-                  recoil={0.2}
-                  flight={90}
-                  particles={14}
-                  spread={60}
-                  axis="any"
-                  tapSends={true}
-                  ariaLabel={t("search", "Search")}
-                  title={t("search", "Search")}
-                >
-                  <Search size={16} strokeWidth={2.5} />
-                </SlingButton>
-              </div>
-              <button type="submit" className="hidden" aria-hidden="true" tabIndex={-1} />
+              {/* Integrated Compact Orange Search Button */}
+              <button
+                type="submit"
+                aria-label={t("search", "Search")}
+                title={t("search", "Search")}
+                className="w-10 h-10 rounded-full bg-[#f76e28] hover:bg-[#de5713] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+              >
+                <Search size={18} strokeWidth={2} />
+              </button>
             </form>
 
             {/* Instant Fast Search Suggestions Popover */}
@@ -1601,35 +1563,19 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
             </AnimatePresence>
           </div>
 
-          {/* 3. Right: Essential E-Commerce Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3 flex-shrink-0">
-            {/* Become a Seller Action - Fades out when search expands, fades in when search shrinks */}
-            <AnimatePresence>
-              {!isSearchFocused && (
-                <motion.div
-                  initial={{ opacity: 0, width: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, width: 'auto', scale: 1 }}
-                  exit={{ opacity: 0, width: 0, scale: 0.95 }}
-                  transition={{ duration: 0.25, ease: "easeInOut" }}
-                  className="hidden xl:flex overflow-hidden"
-                >
-                  <Link
-                    to="/seller"
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold transition-all duration-150 cursor-pointer shadow-2xs whitespace-nowrap ${
-                      isTransparent
-                        ? "border-white/30 bg-white/10 text-white hover:bg-[#f76e28] hover:border-[#f76e28]"
-                        : "border-orange-200 bg-orange-50/80 text-[#f76e28] hover:bg-[#f76e28] hover:text-white hover:border-[#f76e28]"
-                    }`}
-                    title="Become a Seller on GoMo Deals"
-                  >
-                    <Store size={14} />
-                    <span>Become a Seller</span>
-                  </Link>
-                </motion.div>
-              )}
-            </AnimatePresence>
+          {/* 3. Right Section: Shopping & Account Actions */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3.5 flex-shrink-0">
+            {/* 1. Become a Seller (Subtle outlined button) */}
+            <Link
+              to="/seller"
+              className="hidden xl:inline-flex items-center gap-2 px-3.5 h-10 rounded-full border border-[#f76e28]/35 text-[#f76e28] hover:bg-[#fff8f3] text-[13px] font-medium transition-colors whitespace-nowrap"
+              title="Become a Seller on GoMo Deals"
+            >
+              <Store size={15} strokeWidth={1.75} />
+              <span>Become a Seller</span>
+            </Link>
 
-            {/* Notifications Bell */}
+            {/* 2. Notifications (Simple bell outline, no heavy circle) */}
             <div className="relative" ref={notificationsRef}>
               <button
                 type="button"
@@ -1638,17 +1584,13 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
                   setShowAccountMenu(false);
                   setShowCountryMenu(false);
                 }}
-                className={`p-2 rounded-xl transition-all duration-200 cursor-pointer relative group hover:scale-105 active:scale-95 hover-bell-shake ${
-                  isTransparent
-                    ? "text-white hover:bg-white/15"
-                    : "text-stone-700 hover:text-orange-600 hover:bg-orange-50/70"
-                }`}
+                className="p-2.5 rounded-lg text-[#252525] hover:bg-[#FAFAFA] hover:text-[#f76e28] transition-colors cursor-pointer relative"
                 aria-label="View notifications"
                 id="navbar-notification-bell"
               >
-                <Bell size={20} className="transition-all duration-300 origin-top group-hover:text-orange-600" />
+                <Bell size={21} strokeWidth={1.75} />
                 {unreadCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-stone-900 text-white text-[9.5px] font-bold flex items-center justify-center">
+                  <span className="absolute top-1 right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-[#f76e28] text-white text-[9px] font-bold flex items-center justify-center">
                     {unreadCount > 9 ? "9+" : unreadCount}
                   </span>
                 )}
@@ -1790,7 +1732,7 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
               </AnimatePresence>
             </div>
 
-            {/* Wishlist Button - Direct to Full Page */}
+            {/* 3. Wishlist (Consistent outline icon, hidden on mobile where bottom nav handles it) */}
             <button
               type="button"
               onClick={() => {
@@ -1798,82 +1740,58 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
                 setTimeout(() => setWishlistHeartClicked(false), 900);
                 navigate("/wishlist");
               }}
-              className={`p-2 rounded-xl transition-all duration-200 cursor-pointer relative group hover:scale-110 active:scale-90 hover-heart-beat ${
-                isTransparent
-                  ? "text-white hover:bg-white/15"
-                  : "text-stone-700 hover:text-rose-500 hover:bg-rose-50/80"
-              }`}
+              className="hidden md:inline-flex p-2.5 rounded-lg text-[#252525] hover:bg-[#FAFAFA] hover:text-[#f76e28] transition-colors cursor-pointer relative"
               aria-label="View wishlist"
             >
-              <Heart 
-                size={20} 
-                className={`transition-all duration-200 origin-center ${
+              <Heart
+                size={21}
+                strokeWidth={1.75}
+                className={`transition-colors duration-150 ${
                   wishlistHeartClicked || (wishlist && wishlist.length > 0)
-                    ? "fill-rose-500 text-rose-500 scale-105 animate-heart-pop"
-                    : "group-hover:fill-rose-500/25 group-hover:text-rose-500 group-hover:scale-110"
+                    ? "fill-[#f76e28] text-[#f76e28]"
+                    : ""
                 }`}
               />
               {wishlist && wishlist.length > 0 && (
-                <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px] font-black flex items-center justify-center animate-pulse">
+                <span className="absolute top-1 right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-[#f76e28] text-white text-[9px] font-bold flex items-center justify-center">
                   {wishlist.length}
                 </span>
               )}
             </button>
 
-            {/* Cart Button (Prominent & Animated on Add to Cart) */}
+            {/* 4. Shopping Cart (Primary Shopping Action) */}
             <motion.button
               type="button"
-              whileHover={{ scale: 1.05, y: -1 }}
-              whileTap={{ scale: 0.95 }}
+              whileTap={{ scale: 0.97 }}
               animate={
                 cartBouncing
-                  ? {
-                      scale: [1, 1.2, 0.95, 1.1, 1],
-                      boxShadow: [
-                        "0 0 0 rgba(247, 110, 40, 0)",
-                        "0 0 20px rgba(247, 110, 40, 0.6)",
-                        "0 0 0 rgba(247, 110, 40, 0)",
-                      ],
-                    }
+                  ? { scale: [1, 1.08, 0.97, 1.04, 1] }
                   : { scale: 1 }
               }
               transition={{ duration: 0.2 }}
               onClick={() => setCartDrawerOpen(true)}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-full border transition-all duration-200 cursor-pointer relative group shadow-2xs hover:shadow-[0_6px_20px_rgba(247,110,40,0.32)] ${
-                isTransparent
-                  ? "bg-white/20 hover:bg-orange-600 border-white/30 text-white"
-                  : "bg-orange-50 hover:bg-orange-600 border-orange-200/80 text-stone-800 hover:text-white"
-              }`}
+              className="flex items-center gap-2 px-3.5 sm:px-4 h-10.5 rounded-full bg-[#fff8f3] hover:bg-[#f76e28] border border-[#f76e28]/35 text-[#252525] hover:text-white transition-colors duration-150 cursor-pointer relative group"
               aria-label="View shopping cart"
             >
-              <div className="relative">
+              <div className="relative flex items-center">
                 <ShoppingBag
-                  size={20}
-                  className={`${isTransparent ? "text-white" : "text-orange-600 group-hover:text-white"} transition-transform duration-300 ease-out group-hover:-rotate-12 group-hover:scale-110`}
+                  size={19}
+                  strokeWidth={1.75}
+                  className="text-[#f76e28] group-hover:text-white transition-colors"
                 />
                 {cartCount > 0 && (
-                  <motion.span
-                    animate={
-                      cartBouncing
-                        ? { scale: [1, 1.45, 0.9, 1.2, 1] }
-                        : { scale: 1 }
-                    }
-                    transition={{ duration: 0.5 }}
-                    className="absolute -top-1.5 -right-1.5 bg-orange-600 group-hover:bg-white text-white group-hover:text-orange-600 text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center border border-white group-hover:scale-110 transition-transform duration-200 shadow-2xs"
-                  >
+                  <span className="absolute -top-1.5 -right-2 bg-[#f76e28] group-hover:bg-white text-white group-hover:text-[#f76e28] text-[9px] font-bold min-w-[16px] h-[16px] px-1 rounded-full flex items-center justify-center border border-white transition-colors">
                     {cartCount}
-                  </motion.span>
+                  </span>
                 )}
               </div>
-              <span
-                className={`hidden sm:inline text-xs font-bold uppercase tracking-wider transition-colors ${isTransparent ? "text-white" : "text-orange-950 group-hover:text-white"}`}
-              >
-                {t("shopping_cart", "Cart")}
+              <span className="hidden sm:inline text-[13px] font-semibold whitespace-nowrap">
+                {t("shopping_cart", "Shopping Cart")}
               </span>
             </motion.button>
 
-            {/* User Account Menu */}
-            <div ref={accountRef} className="relative">
+            {/* 5. User Account (Desktop & Tablet) */}
+            <div ref={accountRef} className="relative hidden md:block">
               <button
                 type="button"
                 onClick={() => {
@@ -1881,31 +1799,15 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
                   setShowCountryMenu(false);
                   setNotificationsOpen(false);
                 }}
-                className={`flex items-center gap-1.5 p-1.5 rounded-xl border border-transparent transition-colors cursor-pointer group text-left ${
-                  isTransparent
-                    ? "hover:bg-white/15"
-                    : "hover:bg-stone-50 hover:border-stone-200/60"
-                }`}
+                className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-[#FAFAFA] transition-colors cursor-pointer group text-left"
                 aria-label="Account options"
               >
-                <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
-                    isTransparent
-                      ? "bg-white/20 text-white group-hover:bg-white/30"
-                      : "bg-stone-100 text-stone-700 group-hover:text-orange-600"
-                  }`}
-                >
-                  <User size={18} />
-                </div>
-                <div className="hidden xl:flex flex-col leading-tight">
-                  <span
-                    className={`text-[9px] uppercase tracking-wider font-extrabold ${isTransparent ? "text-white/70" : "text-stone-400"}`}
-                  >
+                <User size={20} strokeWidth={1.75} className="text-[#252525] group-hover:text-[#f76e28] transition-colors shrink-0" />
+                <div className="hidden lg:flex flex-col leading-tight">
+                  <span className="text-[10.5px] font-normal text-[#858585]">
                     {user ? "Account" : "Welcome"}
                   </span>
-                  <span
-                    className={`text-xs font-bold flex items-center gap-0.5 ${isTransparent ? "text-white" : "text-stone-800"}`}
-                  >
+                  <span className="text-[13px] font-semibold text-[#252525] flex items-center gap-0.5 whitespace-nowrap">
                     <span>
                       {user
                         ? user.name
@@ -1914,10 +1816,9 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
                         : "Sign In"}
                     </span>
                     <ChevronDown
-                      size={11}
-                      className={
-                        isTransparent ? "text-white/60" : "text-stone-400"
-                      }
+                      size={12}
+                      strokeWidth={1.75}
+                      className="text-[#858585]"
                     />
                   </span>
                 </div>
@@ -2123,46 +2024,73 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
               </AnimatePresence>
             </div>
 
-            {/* Language Selector at the Right Corner of Navbar */}
-            <LanguageSelector isTransparent={isTransparent} />
+            {/* 6. Language Selector (Desktop & Tablet) */}
+            <div className="hidden md:inline-block">
+              <LanguageSelector isTransparent={isTransparent} />
+            </div>
           </div>
         </div>
       </div>
 
       {/* ======================================================== */}
-      {/* LINE 2: SECOND LINE - DEPARTMENTS & VALUE-ADD PERKS      */}
+      {/* MOBILE SEARCH ROW (Row 2 on Mobile < md)                 */}
+      {/* ======================================================== */}
+      <div className="md:hidden border-b border-[#EEEEEE] px-3.5 py-2.5 bg-white text-[#252525]">
+        <form
+          onSubmit={handleSearchSubmit}
+          className="flex items-center bg-[#FAFAFA] border border-[#EEEEEE] focus-within:border-[#f76e28] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#f76e28]/15 rounded-full pl-4 pr-1 h-11 gap-2 transition-all duration-150"
+        >
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={t("search_placeholder_full", "Search products, brands, deals & essentials...")}
+            className="bg-transparent text-[13px] text-[#252525] placeholder-[#858585] w-full focus:outline-none"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="p-1 text-[#858585] hover:text-[#252525]"
+              aria-label="Clear search"
+            >
+              <X size={14} />
+            </button>
+          )}
+          <button
+            type="submit"
+            aria-label={t("search", "Search")}
+            className="w-9 h-9 rounded-full bg-[#f76e28] hover:bg-[#de5713] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+          >
+            <Search size={15} strokeWidth={2} />
+          </button>
+        </form>
+      </div>
+
+      {/* ======================================================== */}
+      {/* ROW 2 (Desktop) / ROW 3 (Mobile): CATEGORY NAVIGATION    */}
       {/* ======================================================== */}
       <div
-        className={`w-full text-xs font-semibold select-none relative z-40 transition-colors duration-300 ${
-          isTransparent
-            ? "bg-black/35 backdrop-blur-md border-b border-white/15 text-white"
-            : "bg-white border-b border-stone-200/80 text-stone-800"
-        }`}
+        className="w-full text-sm font-medium select-none relative z-40 bg-white border-b border-[#EEEEEE] text-[#252525]"
       >
         <div
           ref={navLine2Ref}
-          className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 min-h-[46px] flex items-center justify-between gap-2 sm:gap-3 relative"
+          className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 h-[48px] sm:h-[52px] flex items-center justify-between gap-2.5 sm:gap-3.5 relative"
         >
-          {/* All Categories Button */}
+          {/* All Categories Primary Entry */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-black uppercase tracking-wider text-[10.5px] xl:text-[11px] cursor-pointer flex-shrink-0 mr-1 group transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs active:translate-y-0 active:scale-95 ${
-              isTransparent
-                ? "text-white hover:bg-white/20"
-                : "text-stone-800 hover:bg-orange-50/80 hover:text-orange-600 border border-transparent hover:border-orange-200/60"
-            }`}
+            className="flex items-center gap-2 pr-2.5 py-1.5 font-semibold text-sm text-[#252525] hover:text-[#f76e28] cursor-pointer flex-shrink-0 transition-colors"
           >
-            <Menu size={13} className="text-orange-500 transition-transform duration-300 ease-out group-hover:rotate-90 group-hover:scale-110" />
-            <span className="transition-colors duration-150">{t("all_departments_btn", "All")}</span>
+            <Menu size={16} strokeWidth={1.75} className="text-[#f76e28]" />
+            <span>{t("all_departments_btn", "All")}</span>
           </button>
 
-          <div
-            className={`w-px h-4 mx-0.5 sm:mx-1 flex-shrink-0 ${isTransparent ? "bg-white/20" : "bg-stone-200"}`}
-          />
+          <div className="w-px h-4 bg-[#EEEEEE] flex-shrink-0" />
 
           {/* Scrollable Categories Wrapper */}
-          <div className="relative flex items-center min-w-0 flex-1 overflow-hidden py-1">
+          <div className="relative flex items-center min-w-0 flex-1 overflow-hidden h-full">
             {/* Left Scroll Button & Fade Overlay */}
             <AnimatePresence>
               {canScrollLeft && (
@@ -2171,23 +2099,15 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.8 }}
                   transition={{ duration: 0.15 }}
-                  className={`absolute left-0 z-20 flex items-center h-full pr-3 bg-gradient-to-r pointer-events-none ${
-                    isTransparent
-                      ? "from-black/70 via-black/40 to-transparent"
-                      : "from-white via-white/90 to-transparent"
-                  }`}
+                  className="absolute left-0 z-20 flex items-center h-full pr-3 bg-gradient-to-r from-white via-white/95 to-transparent pointer-events-none"
                 >
                   <button
                     type="button"
                     onClick={() => scrollCategories("left")}
-                    className={`pointer-events-auto h-6 w-6 sm:h-7 sm:w-7 rounded-full shadow-md border flex items-center justify-center transition-all duration-150 cursor-pointer active:scale-90 ${
-                      isTransparent
-                        ? "bg-stone-900/90 text-white hover:bg-stone-800 border-white/20"
-                        : "bg-white text-stone-700 hover:text-orange-600 hover:bg-orange-50 border-stone-200/90"
-                    }`}
+                    className="pointer-events-auto h-6 w-6 rounded-full border border-[#EEEEEE] bg-white text-[#252525] hover:text-[#f76e28] flex items-center justify-center transition-colors cursor-pointer"
                     aria-label="Scroll left"
                   >
-                    <ChevronLeft size={14} className="stroke-[2.5]" />
+                    <ChevronLeft size={14} />
                   </button>
                 </motion.div>
               )}
@@ -2197,60 +2117,39 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
             <div
               ref={categoryScrollRef}
               onScroll={handleCategoriesScroll}
-              className="flex items-center gap-1 xl:gap-2 overflow-x-auto no-scrollbar scroll-smooth py-1 px-1 relative min-w-0 flex-1 select-none"
+              className="flex items-center gap-5 lg:gap-6 xl:gap-7 overflow-x-auto no-scrollbar scroll-smooth h-full px-1 relative min-w-0 flex-1 select-none"
             >
               {DEPARTMENTS.map((dept) => {
                 const isCurrentActive = activeDept === dept.key;
+                const hasSubcategories = Array.isArray(dept.columns) && dept.columns.length > 0;
+                const isPill = dept.isHighlight || dept.isHighlighted;
                 return (
                   <div
                     key={dept.key}
-                    className="group relative flex-shrink-0"
+                    className="group relative flex-shrink-0 h-full flex items-center"
                     onMouseEnter={(e) => handleDeptMouseEnter(dept.key, e)}
                     onMouseLeave={handleDeptMouseLeave}
                   >
                     <Link
                       to={dept.path}
-                      className={`group relative px-3 py-1.5 rounded-full text-[10.5px] xl:text-[11px] uppercase tracking-wider transition-all duration-200 flex items-center gap-1 sm:gap-1.5 cursor-pointer font-bold whitespace-nowrap flex-shrink-0 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 ${
-                        dept.isHighlight || dept.isHighlighted
-                          ? isTransparent
-                            ? "text-white hover:bg-white/20 border border-white/25"
-                            : "text-[#f76e28] hover:text-[#de5713] bg-orange-50 hover:bg-orange-100/80 border border-orange-200/80 shadow-2xs font-black"
+                      className={`relative flex items-center gap-1 whitespace-nowrap flex-shrink-0 transition-colors duration-150 ${
+                        isPill
+                          ? "px-3.5 py-1.5 rounded-full border border-[#f76e28]/35 bg-[#fff8f3] text-[#f76e28] hover:bg-[#f76e28] hover:text-white text-[13px] font-medium"
                           : isCurrentActive
-                            ? isTransparent
-                              ? "text-white bg-white/25 shadow-xs border border-white/30"
-                              : "text-[#f76e28] bg-orange-50 border border-orange-200/90 shadow-2xs font-black"
-                            : isTransparent
-                              ? "text-white/90 hover:text-white hover:bg-white/15 border border-transparent"
-                              : "text-stone-700 hover:text-[#f76e28] hover:bg-orange-50/80 hover:border-orange-200/60 border border-transparent hover:shadow-2xs"
+                            ? "h-full text-[#f76e28] font-semibold border-b-2 border-[#f76e28]"
+                            : "h-full text-[#252525] hover:text-[#f76e28] font-medium border-b-2 border-transparent"
                       }`}
                     >
                       <span>{t(dept.label) || dept.label}</span>
-
-                      {/* Next to the text: drop down arrow turns into that category animation when hovered */}
-                      <span className="relative w-3.5 h-3.5 flex items-center justify-center flex-shrink-0">
-                        {/* Default drop down arrow */}
+                      {hasSubcategories && !isPill && (
                         <ChevronDown
-                          size={10}
-                          className={`transition-all duration-200 ease-out pointer-events-none ${
-                            isCurrentActive
-                              ? "opacity-0 scale-0 rotate-45"
-                              : isTransparent
-                                ? "text-white/70 group-hover:opacity-0 group-hover:scale-0 group-hover:rotate-45"
-                                : "text-stone-400 group-hover:opacity-0 group-hover:scale-0 group-hover:rotate-45"
+                          size={12}
+                          strokeWidth={1.75}
+                          className={`transition-transform duration-150 ${
+                            isCurrentActive ? "rotate-180 text-[#f76e28]" : "text-[#858585] group-hover:text-[#f76e28]"
                           }`}
                         />
-
-                        {/* Category animation: replaces the arrow seamlessly on hover or active */}
-                        <span
-                          className={`absolute inset-0 flex items-center justify-center transition-all duration-200 ease-out pointer-events-none ${
-                            isCurrentActive
-                              ? "opacity-100 scale-100 translate-y-0"
-                              : "opacity-0 scale-50 -translate-y-0.5 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0"
-                          }`}
-                        >
-                          {renderDeptHoverIcon(dept.key)}
-                        </span>
-                      </span>
+                      )}
                     </Link>
                   </div>
                 );
@@ -2356,59 +2255,6 @@ const NavMain = ({ isTransparent = false, isHome = false }) => {
             )}
           </AnimatePresence>
         </div>
-      </div>
-
-      {/* Mobile Persistent Search Bar (Always accessible like reference mobile e-commerce UI) */}
-      <div className="md:hidden border-b border-stone-100 px-3.5 py-2 bg-white text-stone-900">
-        <form
-          onSubmit={handleSearchSubmit}
-          className="flex items-center bg-stone-100/90 border border-stone-200/80 focus-within:border-[#f76e28] focus-within:bg-white rounded-full pl-3.5 pr-1.5 py-1 gap-2 transition-all duration-150"
-        >
-          <Search size={15} className="text-[#f76e28] flex-shrink-0" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t("search_placeholder_full", "Search products, brands, deals...")}
-            className="bg-transparent text-xs text-stone-900 placeholder-stone-400 w-full focus:outline-none py-1"
-          />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              className="p-1 text-stone-400 hover:text-stone-600 active:scale-90"
-              aria-label="Clear search"
-            >
-              <X size={13} />
-            </button>
-          )}
-          <div className="shrink-0 flex items-center justify-center">
-            <SlingButton
-              onSend={() => handleSearchSubmit()}
-              padColor="#f76e28"
-              iconColor="#ffffff"
-              accentColor="#f76e28"
-              wellColor="#ffedd5"
-              bandColor="#fb923c"
-              size={30}
-              strokeWidth={2}
-              armAt={24}
-              maxPull={70}
-              launchSpeed={2400}
-              recoil={0.2}
-              flight={70}
-              particles={12}
-              spread={50}
-              axis="any"
-              tapSends={true}
-              ariaLabel={t("search", "Search")}
-              title={t("search", "Search")}
-            >
-              <Search size={13} strokeWidth={2.5} />
-            </SlingButton>
-          </div>
-          <button type="submit" className="hidden" aria-hidden="true" tabIndex={-1} />
-        </form>
       </div>
 
       {/* Universal All Departments & Catalog Navigation Drawer (Mobile + Desktop) */}

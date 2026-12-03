@@ -1236,3 +1236,252 @@ export const MOCK_FLIGHTS = [
     tags: ['BUDGET']
   }
 ];
+
+// =========================================================================
+// LIVE TMDB MOVIE API INTEGRATION
+// =========================================================================
+const TMDB_API_KEY = 'f115c9fe33d19f323a2fc36ff1d6e676';
+const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
+const TMDB_IMAGE_W500 = 'https://image.tmdb.org/t/p/w500';
+const TMDB_IMAGE_W1280 = 'https://image.tmdb.org/t/p/w1280';
+
+const TMDB_GENRE_MAP = {
+  28: 'Action',
+  12: 'Adventure',
+  16: 'Animation',
+  35: 'Comedy',
+  80: 'Crime',
+  99: 'Documentary',
+  18: 'Drama',
+  10751: 'Family',
+  14: 'Fantasy',
+  36: 'History',
+  27: 'Horror',
+  10402: 'Music',
+  9648: 'Mystery',
+  10749: 'Romance',
+  878: 'Sci-Fi',
+  10770: 'TV Movie',
+  53: 'Thriller',
+  10752: 'War',
+  37: 'Western'
+};
+
+const TMDB_LANG_MAP = {
+  en: 'English',
+  ta: 'Tamil',
+  hi: 'Hindi',
+  te: 'Telugu',
+  ml: 'Malayalam',
+  kn: 'Kannada',
+  ja: 'Japanese',
+  ko: 'Korean',
+  fr: 'French',
+  es: 'Spanish'
+};
+
+const tmdbMovieCache = new Map();
+
+function formatTmdbVotes(count) {
+  const n = Number(count || 0);
+  if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`;
+  if (n >= 1000) return `${(n / 1000).toFixed(1)}K`;
+  return String(n || 120);
+}
+
+function formatTmdbRuntime(minutes) {
+  const m = Number(minutes || 0);
+  if (!m) return '2h 15m';
+  const hrs = Math.floor(m / 60);
+  const mins = m % 60;
+  return hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+}
+
+function pickBestYoutubeTrailer(videos) {
+  if (!Array.isArray(videos)) return null;
+  return (
+    videos.find((v) => v.site === 'YouTube' && v.type === 'Trailer' && v.official) ||
+    videos.find((v) => v.site === 'YouTube' && v.type === 'Trailer') ||
+    videos.find((v) => v.site === 'YouTube' && v.type === 'Teaser' && v.official) ||
+    videos.find((v) => v.site === 'YouTube' && v.type === 'Teaser') ||
+    videos.find((v) => v.site === 'YouTube') ||
+    null
+  );
+}
+
+export function mapTmdbMovie(m) {
+  if (!m) return null;
+  const primaryLang = TMDB_LANG_MAP[m.original_language] || (m.original_language ? m.original_language.toUpperCase() : 'English');
+  const languages = Array.from(new Set([primaryLang, 'English', 'Hindi'])).slice(0, 4);
+  const genres = Array.isArray(m.genres) && m.genres.length > 0
+    ? m.genres.map((g) => g.name)
+    : Array.isArray(m.genre_ids) && m.genre_ids.length > 0
+      ? m.genre_ids.map((id) => TMDB_GENRE_MAP[id]).filter(Boolean)
+      : ['Action', 'Drama'];
+
+  const poster = m.poster_path
+    ? `${TMDB_IMAGE_W500}${m.poster_path}`
+    : '/images/action_poster_1780401266913.png';
+  const backdrop = m.backdrop_path
+    ? `${TMDB_IMAGE_W1280}${m.backdrop_path}`
+    : poster;
+
+  const trailer = pickBestYoutubeTrailer(m.videos?.results);
+
+  const cast = Array.isArray(m.credits?.cast)
+    ? m.credits.cast.slice(0, 8).map((c) => ({
+        name: c.name,
+        role: c.character || 'Cast',
+        image: c.profile_path
+          ? `${TMDB_IMAGE_W500}${c.profile_path}`
+          : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'
+      }))
+    : [];
+
+  const crew = Array.isArray(m.credits?.crew)
+    ? m.credits.crew
+        .filter((c) => ['Director', 'Producer', 'Original Music Composer', 'Screenplay'].includes(c.job))
+        .slice(0, 6)
+        .map((c) => ({
+          name: c.name,
+          role: c.job,
+          image: c.profile_path
+            ? `${TMDB_IMAGE_W500}${c.profile_path}`
+            : 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=200'
+        }))
+    : [];
+
+  const mapped = {
+    id: `tmdb_${m.id}`,
+    tmdb_id: m.id,
+    title: m.title || m.original_title || 'Untitled',
+    genre: genres,
+    rating: Number((m.vote_average || 7.5).toFixed(1)),
+    votes: formatTmdbVotes(m.vote_count),
+    bookedCount: `${formatTmdbVotes((m.vote_count || 50) * 12)}+ booked`,
+    duration: formatTmdbRuntime(m.runtime),
+    certificate: m.adult ? 'A' : 'UA16+',
+    release_date: m.release_date || '2026-12-01',
+    interested_count: formatTmdbVotes((m.popularity || 100) * 120),
+    description: m.overview || 'Experience this theatrical release on the big screen.',
+    synopsis: m.overview || 'Experience this theatrical release on the big screen.',
+    poster,
+    backdrop,
+    trailer_url: trailer?.key || '',
+    languages,
+    formats: ['2D', 'IMAX 2D', 'DOLBY ATMOS'],
+    is_promoted: (m.popularity || 0) > 120,
+    is_popular: (m.vote_average || 0) >= 6.8 || (m.popularity || 0) > 40,
+    language: primaryLang,
+    is_active: true,
+    cast,
+    crew
+  };
+
+  tmdbMovieCache.set(mapped.id, mapped);
+  return mapped;
+}
+
+export async function fetchNowPlayingMovies() {
+  try {
+    const res = await fetch(
+      `${TMDB_BASE_URL}/movie/now_playing?api_key=${TMDB_API_KEY}&language=en-US&page=1`
+    );
+    if (!res.ok) throw new Error(`TMDB error ${res.status}`);
+    const data = await res.json();
+    const results = Array.isArray(data?.results) ? data.results : [];
+    return results.filter((m) => m.poster_path).map(mapTmdbMovie);
+  } catch (err) {
+    console.warn('TMDB now_playing fetch failed:', err);
+    return [];
+  }
+}
+
+export async function fetchUpcomingMovies() {
+  try {
+    const res = await fetch(
+      `${TMDB_BASE_URL}/movie/upcoming?api_key=${TMDB_API_KEY}&language=en-US&page=1`
+    );
+    if (!res.ok) throw new Error(`TMDB error ${res.status}`);
+    const data = await res.json();
+    const results = Array.isArray(data?.results) ? data.results : [];
+    return results.filter((m) => m.poster_path).map(mapTmdbMovie);
+  } catch (err) {
+    console.warn('TMDB upcoming fetch failed:', err);
+    return [];
+  }
+}
+
+export async function searchTmdbMovies(query) {
+  if (!query || !query.trim()) return [];
+  try {
+    const res = await fetch(
+      `${TMDB_BASE_URL}/search/movie?api_key=${TMDB_API_KEY}&language=en-US&query=${encodeURIComponent(query.trim())}&page=1`
+    );
+    if (!res.ok) throw new Error(`TMDB search error ${res.status}`);
+    const data = await res.json();
+    const results = Array.isArray(data?.results) ? data.results : [];
+    return results.filter((m) => m.poster_path).map(mapTmdbMovie);
+  } catch (err) {
+    console.warn('TMDB search failed:', err);
+    return [];
+  }
+}
+
+export async function fetchTmdbMovieDetails(movieId) {
+  if (!movieId) return null;
+  const rawId = String(movieId).startsWith('tmdb_')
+    ? String(movieId).replace('tmdb_', '')
+    : String(movieId);
+
+  if (!/^\d+$/.test(rawId)) return null;
+
+  try {
+    const res = await fetch(
+      `${TMDB_BASE_URL}/movie/${rawId}?api_key=${TMDB_API_KEY}&language=en-US&append_to_response=credits,videos`
+    );
+    if (!res.ok) throw new Error(`TMDB detail error ${res.status}`);
+    const data = await res.json();
+    return mapTmdbMovie(data);
+  } catch (err) {
+    console.warn('TMDB detail fetch failed:', err);
+    return tmdbMovieCache.get(`tmdb_${rawId}`) || null;
+  }
+}
+
+export function getCachedTmdbMovie(movieId) {
+  if (!movieId) return null;
+  return tmdbMovieCache.get(String(movieId)) || null;
+}
+
+export async function fetchMovieTrailerKey(tmdbId) {
+  if (!tmdbId) return '';
+  const rawId = String(tmdbId).replace('tmdb_', '');
+  if (!/^\d+$/.test(rawId)) return '';
+  try {
+    const res = await fetch(
+      `${TMDB_BASE_URL}/movie/${rawId}/videos?api_key=${TMDB_API_KEY}&language=en-US`
+    );
+    if (!res.ok) return '';
+    const data = await res.json();
+    const match = pickBestYoutubeTrailer(data?.results);
+    return match?.key || '';
+  } catch {
+    return '';
+  }
+}
+
+export async function fetchMoviesWithTrailers(limit = 5) {
+  const movies = await fetchNowPlayingMovies();
+  if (movies.length === 0) return [];
+  const top = movies.slice(0, limit);
+  const enriched = await Promise.all(
+    top.map(async (m) => {
+      const key = m.trailer_url || (await fetchMovieTrailerKey(m.tmdb_id));
+      const updated = { ...m, trailer_url: key };
+      tmdbMovieCache.set(updated.id, updated);
+      return updated;
+    })
+  );
+  return [...enriched, ...movies.slice(limit)];
+}

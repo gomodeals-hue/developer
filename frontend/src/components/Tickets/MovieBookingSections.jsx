@@ -20,7 +20,10 @@ import {
   MOCK_CITIES,
   getSavedBookings,
   toggleTicketWishlist,
-  isTicketWishlisted
+  isTicketWishlisted,
+  fetchMoviesWithTrailers,
+  fetchUpcomingMovies,
+  searchTmdbMovies
 } from '../../data/mockTicketData';
 
 const CATEGORIES_NAV = [
@@ -85,28 +88,34 @@ export default function MovieBookingSections({ showCategoryHub = true }) {
     });
   };
 
+  const [comingSoonMovies, setComingSoonMovies] = useState(MOCK_COMING_SOON_MOVIES);
+
   useEffect(() => {
     setQuickCity(selectedCity);
   }, [selectedCity]);
 
   useEffect(() => {
-    const query = new URLSearchParams();
-    if (searchQuery) query.append('search', searchQuery);
+    let active = true;
+    const loader = searchQuery.trim()
+      ? searchTmdbMovies(searchQuery)
+      : fetchMoviesWithTrailers(5);
 
-    fetch(`${API}/api/movies?${query.toString()}`)
-      .then(res => res.json())
-      .then(data => {
-        if (Array.isArray(data) && data.length > 0) {
-          const merged = [...data];
-          MOCK_MOVIES.forEach(mm => {
-            if (!merged.some(m => m.id === mm.id)) merged.push(mm);
-          });
-          setMovies(merged);
-        } else {
-          setMovies(MOCK_MOVIES);
-        }
-      })
-      .catch(() => setMovies(MOCK_MOVIES));
+    loader.then((liveMovies) => {
+      if (!active) return;
+      if (liveMovies.length > 0) {
+        setMovies(liveMovies);
+      } else {
+        setMovies(MOCK_MOVIES);
+      }
+    });
+
+    fetchUpcomingMovies().then((upcoming) => {
+      if (active && upcoming.length > 0) {
+        setComingSoonMovies(upcoming.slice(0, 8));
+      }
+    });
+
+    return () => { active = false; };
   }, [searchQuery]);
 
   const handleWishlistToggle = (e, item) => {
@@ -539,7 +548,7 @@ export default function MovieBookingSections({ showCategoryHub = true }) {
           ref={comingSoonCarouselRef}
           className="flex gap-4 sm:gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 no-scrollbar"
         >
-          {MOCK_COMING_SOON_MOVIES.map((cs) => {
+          {comingSoonMovies.map((cs) => {
             const isNotified = notifiedMovies.includes(cs.id);
             return (
               <div key={cs.id} className="w-[260px] sm:w-[295px] lg:w-[320px] shrink-0 snap-start bg-white rounded-2xl overflow-hidden border border-stone-200 shadow-xs hover:shadow-lg transition-all flex flex-col">

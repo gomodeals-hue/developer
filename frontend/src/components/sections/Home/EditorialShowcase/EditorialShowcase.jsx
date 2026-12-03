@@ -1,104 +1,125 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useShop } from '../../../../context/ShopContext';
 
+const INSPIRATIONS = [
+  {
+    title: 'Everyday Style',
+    subtitle: 'Effortless daily wear and seasonal layers',
+    image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&auto=format&fit=crop&q=80',
+    link: '/collection/clothing?section=women'
+  },
+  {
+    title: 'Upgrade Your Workspace',
+    subtitle: 'Audio gear, wearables and smart desk setups',
+    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&auto=format&fit=crop&q=80',
+    link: '/collection/electronics'
+  },
+  {
+    title: 'Make Your Home Better',
+    subtitle: 'Clean organisers and warm living accents',
+    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&auto=format&fit=crop&q=80',
+    link: '/collection/home-living'
+  },
+  {
+    title: 'Thoughtful Gifts',
+    subtitle: 'Curated gift boxes for every occasion',
+    image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&auto=format&fit=crop&q=80',
+    link: '/collection/gifts'
+  },
+  {
+    title: 'Festive Essentials',
+    subtitle: 'Pure brassware and traditional pooja sets',
+    image: 'https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=800&auto=format&fit=crop&q=80',
+    link: '/collection/pooja-items'
+  }
+];
+
 export default function EditorialShowcase() {
   const { t } = useShop();
+
   return (
-    <section className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-10 sm:py-16 lg:py-20">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-
-        {/* LEFT COLUMN: Clean Editorial Intro + Outlined Pill CTA (Reference Style) */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="lg:col-span-4 flex flex-col items-start text-left"
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium text-stone-950 tracking-tight leading-[1.08]">
-            <span className="block">{t("curated_line1", "Curated")}</span>
-            <span className="block">{t("curated_line2", "Inspirations")}</span>
+    <section className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-8 sm:py-12">
+      <div className="flex items-end justify-between gap-4 mb-5 sm:mb-6">
+        <div>
+          <h2 className="text-lg sm:text-2xl font-bold text-[#252525] tracking-tight">
+            {t("curated_shopping_inspiration", "Curated shopping inspiration")}
           </h2>
-
-          <p className="mt-3 sm:mt-4 text-xs sm:text-sm text-stone-500 font-normal leading-relaxed max-w-xs">
-            {t(
-              "curated_desc",
-              "Our favorite combinations across artisan fashion, sacred pooja essentials, and smart tech for your everyday lifestyle."
-            )}
+          <p className="text-xs sm:text-sm text-[#858585] mt-0.5">
+            {t("curated_desc", "Lifestyle-led collections and gift ideas to explore.")}
           </p>
-
-          <Link
-            to="/categories"
-            className="mt-5 sm:mt-7 inline-flex items-center justify-center h-10 sm:h-11 px-6 rounded-full border border-stone-900 text-stone-900 hover:bg-[#f76e28] hover:border-[#f76e28] hover:text-white text-[11px] font-bold uppercase tracking-[0.14em] transition-all duration-200"
-          >
-            {t("browse_inspirations", "BROWSE COLLECTIONS")}
-          </Link>
-        </motion.div>
-
-        {/* RIGHT COLUMN: 2 Side-by-Side Rounded Editorial Cards */}
-        <div className="lg:col-span-8 grid grid-cols-2 gap-3 sm:gap-5">
-          {/* Card 1: Contemporary Urban Chic */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.06 }}
-            className="relative rounded-2xl sm:rounded-3xl overflow-hidden h-[195px] sm:h-[300px] lg:h-[360px] group bg-[#f5f1eb] border border-stone-200/80 shadow-xs"
-          >
-            <Link to="/collection/clothing?section=men" className="block w-full h-full">
-              <img
-                src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&auto=format&fit=crop&q=80"
-                alt="Contemporary Urban Chic"
-                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/20 to-transparent" />
-              <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-6 sm:left-6 sm:right-6 z-10 flex items-end justify-between gap-2 text-white">
-                <h3 className="text-sm sm:text-xl lg:text-2xl font-medium leading-tight tracking-tight">
-                  <span className="block">Say it with</span>
-                  <span className="block">Urban Chic</span>
-                </h3>
-                <ArrowUpRight
-                  size={18}
-                  className="shrink-0 text-white group-hover:text-[#f9975b] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
-                />
-              </div>
-            </Link>
-          </motion.div>
-
-          {/* Card 2: Smart Tech & Audio */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.12 }}
-            className="relative rounded-2xl sm:rounded-3xl overflow-hidden h-[195px] sm:h-[300px] lg:h-[360px] group bg-stone-900 border border-stone-200/80 shadow-xs"
-          >
-            <Link to="/collection/electronics" className="block w-full h-full">
-              <img
-                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&auto=format&fit=crop&q=80"
-                alt="Flagship Audio & Tech"
-                className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/20 to-transparent" />
-              <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-6 sm:left-6 sm:right-6 z-10 flex items-end justify-between gap-2 text-white">
-                <h3 className="text-sm sm:text-xl lg:text-2xl font-medium leading-tight tracking-tight">
-                  <span className="block">Flagship Tech</span>
-                  <span className="block">never gets old</span>
-                </h3>
-                <ArrowUpRight
-                  size={18}
-                  className="shrink-0 text-white group-hover:text-[#f9975b] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
-                />
-              </div>
-            </Link>
-          </motion.div>
         </div>
+        <Link
+          to="/categories"
+          className="text-xs font-semibold text-[#f76e28] hover:text-[#de5713] shrink-0"
+        >
+          {t("explore_all", "Explore all →")}
+        </Link>
+      </div>
 
+      {/* Top 2 Wide Editorial Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 mb-3.5 sm:mb-4">
+        {INSPIRATIONS.slice(0, 2).map((item) => (
+          <Link
+            key={item.title}
+            to={item.link}
+            className="group relative rounded-2xl overflow-hidden h-[200px] sm:h-[260px] bg-stone-900 border border-[#EEEEEE]"
+          >
+            <img
+              src={item.image}
+              alt={item.title}
+              className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 z-10 flex items-end justify-between gap-3 text-white">
+              <div>
+                <h3 className="text-base sm:text-xl font-bold tracking-tight">
+                  {t(item.title)}
+                </h3>
+                <p className="text-xs text-stone-200 mt-0.5 line-clamp-1">
+                  {item.subtitle}
+                </p>
+              </div>
+              <div className="w-9 h-9 rounded-full bg-white/20 group-hover:bg-[#f76e28] backdrop-blur-sm flex items-center justify-center shrink-0 transition-colors">
+                <ArrowUpRight size={16} />
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      {/* Bottom 3 Collection Cards (Horizontal Scroll on Mobile, 3-Col Grid on Desktop) */}
+      <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-3.5 px-3.5 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:gap-4 no-scrollbar">
+        {INSPIRATIONS.slice(2).map((item) => (
+          <Link
+            key={item.title}
+            to={item.link}
+            className="w-[240px] sm:w-[280px] md:w-auto shrink-0 snap-start group relative rounded-2xl overflow-hidden h-[170px] sm:h-[200px] bg-stone-900 border border-[#EEEEEE]"
+          >
+            <img
+              src={item.image}
+              alt={item.title}
+              className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+            <div className="absolute bottom-4 left-4 right-4 z-10 flex items-end justify-between gap-2 text-white">
+              <div>
+                <h3 className="text-sm sm:text-base font-bold tracking-tight">
+                  {t(item.title)}
+                </h3>
+                <p className="text-[11px] text-stone-200 mt-0.5 line-clamp-1">
+                  {item.subtitle}
+                </p>
+              </div>
+              <div className="w-8 h-8 rounded-full bg-white/20 group-hover:bg-[#f76e28] backdrop-blur-sm flex items-center justify-center shrink-0 transition-colors">
+                <ArrowUpRight size={14} />
+              </div>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
   );

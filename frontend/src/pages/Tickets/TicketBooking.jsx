@@ -10,7 +10,7 @@ import { useCurrency } from '../../context/CurrencyContext';
 import { useToast } from '../../context/ToastContext';
 import AddonsModal from '../../components/Tickets/AddonsModal';
 import { API } from '../../config/ticketApi';
-import { getMovieById } from '../../data/mockTicketData';
+import { getMovieById, fetchTmdbMovieDetails, getCachedTmdbMovie } from '../../data/mockTicketData';
 
 const SEAT_COUNT_OPTIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
@@ -82,7 +82,7 @@ export default function TicketBooking() {
   const [activeTime, setActiveTime] = useState(initialTime);
   const [seats, setSeats] = useState([]);
   const [showtime, setShowtime] = useState(null);
-  const [movie, setMovie] = useState(() => getMovieById(movieIdParam));
+  const [movie, setMovie] = useState(() => getCachedTmdbMovie(movieIdParam) || getMovieById(movieIdParam));
   const [selectedSeats, setSelectedSeats] = useState([]);
   const [maxTickets, setMaxTickets] = useState(2);
   const [pendingSeatCount, setPendingSeatCount] = useState(2);
@@ -93,17 +93,27 @@ export default function TicketBooking() {
   const [quickPopcornAdded, setQuickPopcornAdded] = useState(false);
 
   useEffect(() => {
+    let active = true;
+    if (String(movieIdParam).startsWith('tmdb_') || /^\d+$/.test(String(movieIdParam))) {
+      fetchTmdbMovieDetails(movieIdParam).then((tmdbMovie) => {
+        if (active && tmdbMovie) setMovie(tmdbMovie);
+      });
+    }
+    return () => { active = false; };
+  }, [movieIdParam]);
+
+  useEffect(() => {
     fetch(`${API}/api/showtimes/${showtimeId}/seats?date=${date}&time=${encodeURIComponent(activeTime)}`)
       .then(res => res.json())
       .then(data => {
         if (data && data.seats && data.seats.length > 0) {
           setSeats(data.seats);
           if (data.showtime) setShowtime(data.showtime);
-          if (data.movie) setMovie(data.movie);
+          if (data.movie && !String(movieIdParam).startsWith('tmdb_')) setMovie(data.movie);
         }
       })
       .catch(() => {});
-  }, [showtimeId, date, activeTime]);
+  }, [showtimeId, date, activeTime, movieIdParam]);
 
   const handleConfirmSeatCountModal = () => {
     setMaxTickets(pendingSeatCount);

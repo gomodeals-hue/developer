@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 import { API } from '../../config/ticketApi';
+import { fetchTmdbMovieDetails } from '../../data/mockTicketData';
 
 export default function MovieDetails() {
   const { id } = useParams();
@@ -58,33 +59,52 @@ export default function MovieDetails() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    let active = true;
 
-    fetch(`${API}/api/movies/${id}`)
-      .then(res => res.json())
-      .then(data => {
-        setMovie(data);
-        if (data.showtimes) {
-          setShowtimes(data.showtimes);
+    const loadMovie = async () => {
+      if (String(id).startsWith('tmdb_') || /^\d+$/.test(String(id))) {
+        const tmdbMovie = await fetchTmdbMovieDetails(id);
+        if (active && tmdbMovie) {
+          setMovie(tmdbMovie);
+          setSelectedFormat({
+            lang: tmdbMovie.language || 'English',
+            format: (tmdbMovie.formats && tmdbMovie.formats[0]) || '2D'
+          });
+          return;
         }
-      })
-      .catch(() => {
-        // Fallback for Street Fighter
-        setMovie({
-          id: 'mov_street_fighter',
-          title: 'Street Fighter',
-          genre: ['Action', 'Adventure', 'Comedy', 'Thriller'],
-          rating: 8.9,
-          duration: '1h 59m',
-          certificate: 'UA16+',
-          release_date: '16 Oct, 2026',
-          interested_count: '50.7K+',
-          synopsis: 'Once inseparable fighters, Ryu and Ken are drawn out of their fractured lives when a covert force pulls them into the next World Warrior Tournament. What appears to be a contest of strength soon reveals a far more dangerous agenda, pushing them into a relentless battle not just for victory, but for survival against M. Bison and the shadowy syndicate of Shadaloo.',
-          poster: '/images/action_poster_1780401266913.png',
-          backdrop: '/images/cinematic_backdrop_1_1780401309164.png',
-          formats: ['2D', 'MX4D', 'ICE', 'DOLBY CINEMA 2D', '2D SCREEN X', '+2'],
-          languages: ['English', 'Hindi', '+2']
+      }
+
+      fetch(`${API}/api/movies/${id}`)
+        .then(res => res.json())
+        .then(data => {
+          if (!active) return;
+          setMovie(data);
+          if (data.showtimes) {
+            setShowtimes(data.showtimes);
+          }
+        })
+        .catch(() => {
+          if (!active) return;
+          setMovie({
+            id: 'mov_street_fighter',
+            title: 'Street Fighter',
+            genre: ['Action', 'Adventure', 'Comedy', 'Thriller'],
+            rating: 8.9,
+            duration: '1h 59m',
+            certificate: 'UA16+',
+            release_date: '16 Oct, 2026',
+            interested_count: '50.7K+',
+            synopsis: 'Once inseparable fighters, Ryu and Ken are drawn out of their fractured lives when a covert force pulls them into the next World Warrior Tournament.',
+            poster: '/images/action_poster_1780401266913.png',
+            backdrop: '/images/cinematic_backdrop_1_1780401309164.png',
+            formats: ['2D', 'MX4D', 'ICE', 'DOLBY CINEMA 2D', '2D SCREEN X'],
+            languages: ['English', 'Hindi']
+          });
         });
-      });
+    };
+
+    loadMovie();
+    return () => { active = false; };
   }, [id]);
 
   const handleBookTicketsClick = () => {
@@ -104,7 +124,7 @@ export default function MovieDetails() {
   const handleSelectShowtime = (theatre, timeStr, showtimeId) => {
     const targetShowtimeId = showtimeId || 'st_sf_kg';
     navigate(
-      `/tickets/booking/${targetShowtimeId}?time=${encodeURIComponent(timeStr)}&theatre=${encodeURIComponent(theatre.name)}&date=${selectedDateObj.iso}&lang=${selectedFormat.lang}&format=${selectedFormat.format}`
+      `/tickets/booking/${targetShowtimeId}?movie=${encodeURIComponent(id)}&time=${encodeURIComponent(timeStr)}&theatre=${encodeURIComponent(theatre.name)}&date=${selectedDateObj.iso}&lang=${selectedFormat.lang}&format=${selectedFormat.format}`
     );
   };
 
@@ -163,8 +183,8 @@ export default function MovieDetails() {
       {/* 1. BRIGHT COPPER SULPHATE BLUE HERO BANNER               */}
       {/* ======================================================== */}
       <div className="relative bg-gradient-to-r from-[#ea580c] via-[#f76e28] to-[#de5713] text-white overflow-hidden">
-        {/* Full-bleed Brightened Backdrop Artwork */}
-        <div className="absolute inset-0 w-full h-full">
+        {/* Full-bleed Movie Trailer Background (with Backdrop Artwork fallback) */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden">
           <img 
             src={movie.backdrop || '/images/cinematic_backdrop_1_1780401309164.png'} 
             alt={movie.title}
@@ -174,6 +194,15 @@ export default function MovieDetails() {
               e.target.src = '/images/cinematic_backdrop_1_1780401309164.png';
             }}
           />
+          {movie.trailer_url && (
+            <iframe
+              src={`https://www.youtube.com/embed/${movie.trailer_url}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&showinfo=0&iv_load_policy=3&disablekb=1&fs=0`}
+              title={`${movie.title} Background Trailer`}
+              allow="autoplay; encrypted-media"
+              style={{ width: 'max(100%, 900px)', aspectRatio: '16 / 9', minHeight: '100%' }}
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-110 pointer-events-none opacity-90"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-r from-[#652304]/85 via-[#8c3207]/50 to-transparent"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-[#652304]/60 via-transparent to-transparent"></div>
         </div>

@@ -116,33 +116,34 @@ const LanguageSelector = ({ isTransparent = false, isMobile = false }) => {
         aria-label="Select website language"
         aria-expanded={isOpen}
         title={t("select_language", "Select Language")}
-        className={`inline-flex items-center justify-center gap-1.5 h-9 sm:h-9.5 px-2.5 sm:px-3 rounded-full transition-all duration-150 cursor-pointer font-bold text-xs tracking-wide shadow-2xs leading-none select-none ${
+        className={`inline-flex items-center justify-center gap-2 h-10 px-3 rounded-full transition-colors duration-150 cursor-pointer font-medium text-[13px] leading-none select-none ${
           isMobile
-            ? "h-9 px-2.5 bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-200"
+            ? "bg-[#FAFAFA] hover:bg-stone-100 text-[#252525] border border-[#EEEEEE]"
             : isTransparent
-              ? "bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30 hover:border-white/50"
-              : "bg-stone-50 hover:bg-stone-100 text-stone-700 hover:text-stone-900 border border-stone-200/80 hover:border-orange-300"
+              ? "bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30"
+              : "bg-white hover:bg-[#FAFAFA] text-[#252525] border border-[#EEEEEE] hover:border-[#f76e28]/50"
         }`}
       >
-        {/* Country Flag (Crisp SVG, horizontally synced) */}
+        {/* Country Flag */}
         <span className="inline-flex items-center justify-center shrink-0">
           <LanguageFlag
             code={currentLang.code}
-            className="w-4.5 h-3 rounded-xs shrink-0 shadow-2xs border border-stone-200/50"
+            className="w-4 h-3 rounded-[2px] shrink-0 border border-[#EEEEEE]"
           />
         </span>
 
-        {/* Language Code / Name - exact baseline sync */}
-        <span className="font-extrabold uppercase text-xs tracking-wider leading-none text-stone-900 flex items-center">
+        {/* Language Code */}
+        <span className="font-semibold uppercase text-xs leading-none text-[#252525] flex items-center">
           {currentLang.code}
         </span>
 
-        {/* Small Animated Chevron - exact baseline sync */}
+        {/* Dropdown Arrow */}
         <span className="inline-flex items-center justify-center shrink-0">
           <ChevronDown
             size={12}
+            strokeWidth={1.75}
             className={`transition-transform duration-200 ${
-              isOpen ? "rotate-180 text-orange-500" : isTransparent ? "text-white/70" : "text-stone-400"
+              isOpen ? "rotate-180 text-[#f76e28]" : isTransparent ? "text-white/70" : "text-[#858585]"
             }`}
           />
         </span>

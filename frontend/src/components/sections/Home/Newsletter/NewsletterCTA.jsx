@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
-import { Mail, Check, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Check, ArrowRight, X } from 'lucide-react';
 import { useShop } from '../../../../context/ShopContext';
 
 export default function NewsletterCTA() {
   const { t } = useShop();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+
+  if (dismissed) return null;
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -18,54 +21,53 @@ export default function NewsletterCTA() {
   };
 
   return (
-    <section className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-12 sm:py-16 lg:py-20">
-      <div className="relative rounded-3xl bg-gradient-to-br from-orange-600 via-amber-600 to-orange-700 px-6 py-12 sm:p-16 lg:p-20 text-white overflow-hidden shadow-md">
-        
-        {/* Decorative circle glow */}
-        <div className="absolute right-0 top-0 w-96 h-96 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+    <section className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 py-6 sm:py-8">
+      <div className="relative rounded-2xl bg-[#fff8f3] border border-[#f76e28]/25 px-5 py-6 sm:px-8 sm:py-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        {/* Dismiss button */}
+        <button
+          type="button"
+          onClick={() => setDismissed(true)}
+          aria-label="Dismiss welcome offer"
+          className="absolute top-3 right-3 p-1.5 rounded-full text-[#858585] hover:text-[#252525] hover:bg-white/80 transition-colors cursor-pointer"
+        >
+          <X size={14} />
+        </button>
 
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-orange-200 block mb-2">
-            {t("insiders_club", "GoMo Insiders Club")}
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white mb-3">
-            {t("newsletter_header", "Get ₹500 Off Your First Order")}
+        <div className="max-w-xl pr-6">
+          <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-[#252525]">
+            {t("first_order_headline", "A little something for your first order.")}
           </h2>
-          <p className="text-orange-100 text-xs sm:text-sm mb-6 max-w-lg mx-auto leading-relaxed">
-            {t("newsletter_desc_sub", "Subscribe for exclusive insider coupon drops, flash sales alerts, and weekly handpicked artisan deals.")}
+          <p className="text-xs sm:text-sm text-[#858585] mt-1 leading-relaxed">
+            {t("first_order_desc", "Get ₹500 off your first purchase when you subscribe and apply code WELCOME500 at checkout.")}
           </p>
+        </div>
 
+        <div className="w-full lg:w-auto lg:min-w-[400px]">
           {subscribed ? (
-            <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md border border-white/30 px-6 py-3 rounded-xl text-white text-sm font-bold animate-fade-in">
-              <Check size={18} className="text-white" />
-              <span>{t("newsletter_success", "Thank you! Your coupon code WELCOME500 has been activated.")}</span>
+            <div className="inline-flex items-center gap-2 bg-white border border-[#f76e28]/30 px-4 py-2.5 rounded-xl text-[#252525] text-xs sm:text-sm font-semibold">
+              <Check size={16} className="text-[#f76e28] shrink-0" />
+              <span>{t("newsletter_success", "Code WELCOME500 is ready to use at checkout.")}</span>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row items-center gap-3 max-w-md mx-auto">
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t("enter_email_addr", "Enter your email address")}
-                className="w-full h-11 px-4 rounded-xl text-stone-900 bg-white placeholder:text-stone-400 text-sm focus:outline-none focus:ring-2 focus:ring-white/40 shadow-xs font-medium"
+                className="flex-1 h-10.5 px-4 rounded-full text-[#252525] bg-white border border-[#EEEEEE] focus:border-[#f76e28] placeholder:text-[#858585] text-xs sm:text-sm focus:outline-none"
               />
               <button
                 type="submit"
-                className="w-full sm:w-auto h-11 px-7 rounded-xl bg-stone-900 hover:bg-stone-950 text-white text-sm font-bold transition-colors shadow-xs flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer"
+                className="h-10.5 px-5 rounded-full bg-[#f76e28] hover:bg-[#de5713] text-white text-xs sm:text-sm font-semibold transition-colors inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer"
               >
-                <span>{t("subscribe_btn", "Subscribe")}</span>
-                <ArrowRight size={15} />
+                <span>{t("claim_welcome_offer", "Claim your welcome offer")}</span>
+                <ArrowRight size={14} />
               </button>
             </form>
           )}
-
-          <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-orange-200">
-            <ShieldCheck size={13} />
-            <span>No spam guaranteed. Unsubscribe at any time.</span>
-          </div>
         </div>
-
       </div>
     </section>
   );

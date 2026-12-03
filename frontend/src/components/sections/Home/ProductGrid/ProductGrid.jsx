@@ -52,6 +52,7 @@ const ProductGrid = () => {
   const urlSection = searchParams.get('section') || 'all';
   const urlSubcategory = searchParams.get('subcategory') || 'all';
   const urlDeal = searchParams.get('deal') || 'all';
+  const urlMaxPrice = Number(searchParams.get('maxPrice') || 0);
 
   
   const uniqueBrands = useMemo(() => {
@@ -558,7 +559,9 @@ const ProductGrid = () => {
 
       // 3. Match Price Range
       let matchPrice = true;
-      if (priceRange !== 'all') {
+      if (urlMaxPrice > 0) {
+        matchPrice = Number(p.price) <= urlMaxPrice;
+      } else if (priceRange !== 'all') {
         const price = Number(p.price);
         if (priceRange === 'under-1000') {
           matchPrice = price < 1000;
@@ -742,7 +745,7 @@ const ProductGrid = () => {
     if (sortBy === 'high') result.sort((a, b) => b.price - a.price);
 
     return result;
-  }, [sellerProducts, filterCategory, filterSection, filterSubcategory, priceRange, filterDeal, sortBy, filterRecipient, filterOccasion, minRating, filterBrand, availability, filterGender, filterColor, filterSize, filterDiscount, urlSearchQuery, location.pathname]);
+  }, [sellerProducts, filterCategory, filterSection, filterSubcategory, priceRange, urlMaxPrice, filterDeal, sortBy, filterRecipient, filterOccasion, minRating, filterBrand, availability, filterGender, filterColor, filterSize, filterDiscount, urlSearchQuery, location.pathname]);
 
   // Reset display limit when filters change
   useEffect(() => {

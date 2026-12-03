@@ -1,11 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Outlet, Link, useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import {
-  Ticket, Search, X, LogOut, ChevronDown, ChevronRight, Clapperboard,
-  Film, MapPin, Menu, Bell, Check, Percent, Sparkles,
-  Train, Plane, Bus, Music, Mic, ShieldCheck, Globe, PhoneCall
+  Ticket, Search, X, LogOut, ChevronDown, ArrowLeft,
+  MapPin, Bell, Check, User, ShieldCheck, Globe, PhoneCall
 } from 'lucide-react';
-import { useCurrency } from '../context/CurrencyContext';
 import gmdLogo from '../assets/GMD_Logo.png';
 
 const POPULAR_CITIES = [
@@ -31,27 +29,43 @@ const NOTIFICATIONS_LIST = [
 export default function TicketsLayout() {
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showCityModal, setShowCityModal] = useState(false);
-  const [showNotifications, setShowNotifications] = useState(false);
-  const [showMobileDrawer, setShowMobileDrawer] = useState(false);
+  const [showAccountMenu, setShowAccountMenu] = useState(false);
   const [selectedCity, setSelectedCity] = useState(() => localStorage.getItem('tb_city') || 'Coimbatore');
   const [ssoUser, setSsoUser] = useState(null);
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const [searchTerm, setSearchTerm] = useState(searchParams.get('search') || '');
-  const { currency, setCurrency, EXCHANGE_RATES } = useCurrency();
+  const accountMenuRef = useRef(null);
+  const cityMenuRef = useRef(null);
 
   const [authMode, setAuthMode] = useState('login');
   const [authData, setAuthData] = useState({ email: '', password: '', full_name: '', otp: '', role: 'customer' });
   const [authLoading, setAuthLoading] = useState(false);
 
+  const isHomeRoute = location.pathname === '/tickets' || location.pathname === '/tickets/';
   const isTrainsRoute = location.pathname.startsWith('/tickets/trains');
   const isFlightsRoute = location.pathname.startsWith('/tickets/flights');
   const isBusesRoute = location.pathname.startsWith('/tickets/buses');
+  const isTravelRoute = isTrainsRoute || isFlightsRoute || isBusesRoute;
   const isConcertsRoute = location.pathname.startsWith('/tickets/concerts');
   const isComedyRoute = location.pathname.startsWith('/tickets/comedy');
+  const isExperiencesRoute = isConcertsRoute || isComedyRoute;
   const isMoviesRoute = location.pathname.startsWith('/tickets/movies') || location.pathname.startsWith('/tickets/movie/') || location.pathname.startsWith('/tickets/booking/');
-  const isEventsRoute = location.pathname.startsWith('/tickets/events') || isConcertsRoute || isComedyRoute || location.pathname.startsWith('/tickets/event/');
+  const isEventsRoute = location.pathname.startsWith('/tickets/events') || location.pathname.startsWith('/tickets/event/');
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (accountMenuRef.current && !accountMenuRef.current.contains(e.target)) {
+        setShowAccountMenu(false);
+      }
+      if (cityMenuRef.current && !cityMenuRef.current.contains(e.target)) {
+        setShowCityModal(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   useEffect(() => {
     const saved = localStorage.getItem('tb_user') || localStorage.getItem('gomo_customer_user');
@@ -107,109 +121,100 @@ export default function TicketsLayout() {
     }
   };
 
-  const scrollToOffers = () => {
-    const offersEl = document.getElementById('gomo-offers-section');
-    if (offersEl) {
-      offersEl.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      navigate('/tickets/movies');
-    }
-  };
+  const SECONDARY_LINKS = [
+    { label: 'Home', path: '/tickets', active: isHomeRoute },
+    { label: 'Movies', path: '/tickets/movies', active: isMoviesRoute },
+    { label: 'Events', path: '/tickets/events', active: isEventsRoute },
+    { label: 'Experiences', path: '/tickets/concerts', active: isExperiencesRoute },
+    { label: 'Travel', path: '/tickets/flights', active: isTravelRoute }
+  ];
 
   return (
-    <div className="min-h-screen bg-[#fdfaf6] text-stone-900 font-sans selection:bg-[#f76e28] selection:text-white flex flex-col">
-      {/* Top Utility Bar — Warm GoMo Linen Strip */}
-      <div className="bg-[#f7f2ec] text-stone-700 text-xs py-1.5 px-4 md:px-8 flex items-center justify-between border-b border-stone-200">
-        <span className="text-stone-600 font-medium truncate">
-          {isTrainsRoute
-            ? 'IRCTC Authorized Rail Booking Partner'
-            : isFlightsRoute
-              ? 'Smart Flight Compare • 0% Convenience Fee'
-              : `Live Ticketing & Experiences • Best Prices in ${selectedCity}`}
-        </span>
-        <div className="flex items-center gap-3 sm:gap-4 text-stone-600 shrink-0">
-          <Link to="/flea-market" className="hover:text-[#f76e28] transition-colors flex items-center gap-1.5 font-medium">
-            <span>Flea Market B2B</span>
-          </Link>
-        </div>
-      </div>
+    <div className="min-h-screen bg-[#fdfaf6] text-[#252525] font-sans selection:bg-[#f76e28] selection:text-white flex flex-col">
+      {/* Two-Level Ticketing Header */}
+      <header className="sticky top-0 z-50 bg-white border-b border-[#EEEEEE]">
+        {/* ROW 1: Brand + Label | Expandable Search | Location | My Bookings | Sign In */}
+        <div className="border-b border-[#EEEEEE]">
+          <div className="max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 h-[66px] md:h-[76px] flex items-center justify-between gap-3 sm:gap-5">
 
-      {/* Main GoMo Deals Navbar */}
-      <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-2xs">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 sm:h-18 gap-3 sm:gap-6">
-
-            {/* GoMo Logo (redirects to store homepage '/') + GoMo tickets and Travels ('/tickets') */}
-            <div className="flex items-center gap-2.5 flex-shrink-0">
-              <Link to="/" className="group shrink-0" title="Go to GoMo Deals Homepage">
+            {/* 1. GoMo Deals Logo (links to '/') + Tickets & Experiences Section Label */}
+            <div className="flex items-center gap-2.5 sm:gap-3 flex-shrink-0">
+              <Link to="/" className="shrink-0 focus:outline-none" title="Back to GoMo Deals Homepage">
                 <img
                   src={gmdLogo}
                   alt="GoMo Deals"
-                  className="h-9 sm:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                  className="h-9 sm:h-11 w-auto object-contain"
                 />
               </Link>
-              <Link to="/tickets" className="flex items-center gap-1.5 leading-none whitespace-nowrap group">
-                <span className="text-base sm:text-lg xl:text-xl font-black tracking-tight text-stone-900 group-hover:text-[#f76e28] transition-colors">GoMo</span>
-                <span className="text-base sm:text-lg xl:text-xl font-black tracking-tight text-[#f76e28]">tickets and Travels</span>
+              <span className="h-5 w-px bg-[#EEEEEE] hidden xs:inline-block" />
+              <Link
+                to="/tickets"
+                className="text-xs sm:text-sm font-semibold text-[#252525] hover:text-[#f76e28] transition-colors whitespace-nowrap"
+              >
+                Tickets &amp; Experiences
               </Link>
             </div>
 
-            {/* Central Search Bar */}
-            <form onSubmit={handleSearchSubmit} className="hidden md:flex flex-1 max-w-xl lg:max-w-2xl relative text-stone-700">
-              <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#f76e28] pointer-events-none" />
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder={
-                  isTrainsRoute
-                    ? 'Search trains, stations, PNR or routes...'
-                    : isFlightsRoute
-                      ? 'Search flights, airlines, airports or destinations...'
-                      : isEventsRoute
-                        ? 'Search concerts, comedians, artists or venues...'
-                        : 'Search movies, cinemas, genres or languages...'
-                }
-                className="w-full pl-11 pr-10 py-2.5 bg-[#fdfaf6] hover:bg-white focus:bg-white border border-stone-200 focus:border-[#f76e28] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#f76e28]/20 text-xs sm:text-sm font-normal placeholder-stone-400 transition-all text-stone-900"
-              />
-              {searchTerm && (
+            {/* 2. Expandable Prominent Search Bar (Desktop & Tablet) */}
+            <form
+              onSubmit={handleSearchSubmit}
+              className="hidden md:flex flex-1 max-w-xl focus-within:max-w-2xl transition-all duration-200 relative"
+            >
+              <div className="w-full flex items-center h-11 rounded-full bg-[#FAFAFA] border border-[#EEEEEE] hover:border-stone-300 focus-within:bg-white focus-within:border-[#f76e28] focus-within:ring-2 focus-within:ring-[#f76e28]/15 pl-4 pr-1 transition-all">
+                <input
+                  type="text"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  placeholder="Search movies, events, experiences and more..."
+                  className="bg-transparent text-sm text-[#252525] placeholder-[#858585] w-full focus:outline-none pr-2"
+                />
+                {searchTerm && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchTerm('');
+                      navigate(location.pathname);
+                    }}
+                    className="p-1 text-[#858585] hover:text-[#252525] mr-1 cursor-pointer"
+                    aria-label="Clear search"
+                  >
+                    <X size={15} />
+                  </button>
+                )}
                 <button
-                  type="button"
-                  onClick={() => {
-                    setSearchTerm('');
-                    navigate(location.pathname);
-                  }}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 p-1"
+                  type="submit"
+                  aria-label="Search tickets and experiences"
+                  className="w-9 h-9 rounded-full bg-[#f76e28] hover:bg-[#de5713] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
                 >
-                  <X size={14} />
+                  <Search size={16} strokeWidth={2} />
                 </button>
-              )}
+              </div>
             </form>
 
-            {/* Right Actions */}
+            {/* 3, 4, 5. Location Selector | My Bookings | Sign In (with Notifications inside Account) */}
             <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
-              {/* Location Selector */}
-              <div className="relative">
+              {/* 3. Location Selector */}
+              <div ref={cityMenuRef} className="relative">
                 <button
                   type="button"
-                  onClick={() => { setShowCityModal(!showCityModal); setShowNotifications(false); }}
-                  className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#fff8f3] hover:bg-orange-100/70 border border-orange-200 text-xs font-semibold text-stone-800 transition-colors cursor-pointer"
+                  onClick={() => { setShowCityModal(!showCityModal); setShowAccountMenu(false); }}
+                  className="flex items-center gap-1.5 px-2.5 sm:px-3 h-9 rounded-full bg-[#FAFAFA] hover:bg-[#fff8f3] border border-[#EEEEEE] hover:border-[#f76e28]/40 text-xs font-medium text-[#252525] transition-colors cursor-pointer"
                   title="Change Location"
                 >
-                  <MapPin size={13} className="text-[#f76e28]" />
-                  <span className="max-w-[80px] sm:max-w-none truncate">{selectedCity}</span>
-                  <ChevronDown size={13} className="text-stone-400" />
+                  <MapPin size={14} strokeWidth={1.75} className="text-[#f76e28] shrink-0" />
+                  <span className="max-w-[72px] sm:max-w-none truncate">{selectedCity}</span>
+                  <ChevronDown size={12} strokeWidth={1.75} className="text-[#858585]" />
                 </button>
 
                 {showCityModal && (
-                  <div className="absolute right-0 top-full mt-2 w-72 bg-white rounded-2xl shadow-2xl border border-stone-200 p-4 z-50 animate-fadeIn">
-                    <div className="flex items-center justify-between pb-3 border-b border-stone-100 mb-3">
-                      <div className="flex items-center gap-2">
-                        <MapPin size={16} className="text-[#f76e28]" />
-                        <span className="text-xs font-bold uppercase tracking-wider text-stone-900">Select City</span>
+                  <div className="absolute right-0 top-full mt-2 w-68 bg-white rounded-2xl shadow-lg border border-[#EEEEEE] p-3.5 z-50">
+                    <div className="flex items-center justify-between pb-2.5 border-b border-[#EEEEEE] mb-2.5">
+                      <div className="flex items-center gap-1.5">
+                        <MapPin size={14} className="text-[#f76e28]" />
+                        <span className="text-xs font-semibold text-[#252525]">Select City</span>
                       </div>
-                      <button onClick={() => setShowCityModal(false)} className="text-stone-400 hover:text-stone-700 cursor-pointer">
-                        <X size={15} />
+                      <button type="button" onClick={() => setShowCityModal(false)} className="text-[#858585] hover:text-[#252525] cursor-pointer">
+                        <X size={14} />
                       </button>
                     </div>
 
@@ -217,15 +222,17 @@ export default function TicketsLayout() {
                       {POPULAR_CITIES.map((c) => (
                         <button
                           key={c.name}
+                          type="button"
                           onClick={() => handleSelectCity(c.name)}
-                          className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${selectedCity === c.name
-                              ? 'bg-orange-50 text-[#f76e28] font-bold'
-                              : 'text-stone-700 hover:bg-stone-50'
-                            }`}
+                          className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${
+                            selectedCity === c.name
+                              ? 'bg-[#fff8f3] text-[#f76e28] font-semibold'
+                              : 'text-[#252525] hover:bg-[#FAFAFA]'
+                          }`}
                         >
                           <div>
                             <span className="block">{c.name}</span>
-                            <span className="text-[10px] text-stone-400">{c.state}</span>
+                            <span className="text-[10px] text-[#858585]">{c.state}</span>
                           </div>
                           {selectedCity === c.name && <Check size={14} className="text-[#f76e28]" />}
                         </button>
@@ -235,269 +242,161 @@ export default function TicketsLayout() {
                 )}
               </div>
 
-              {/* Offers */}
-              <button
-                type="button"
-                onClick={scrollToOffers}
-                className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-orange-50 text-xs font-semibold text-stone-700 hover:text-[#f76e28] transition-colors cursor-pointer"
+              {/* 4. My Bookings */}
+              <Link
+                to="/tickets/my-tickets"
+                className="flex items-center gap-1.5 px-2.5 sm:px-3.5 h-9 rounded-full hover:bg-[#FAFAFA] border border-transparent hover:border-[#EEEEEE] text-xs font-medium text-[#252525] hover:text-[#f76e28] transition-colors"
+                title="My Bookings"
               >
-                <Percent size={14} className="text-[#f76e28]" />
-                <span>Offers</span>
-              </button>
+                <Ticket size={16} strokeWidth={1.75} className="text-[#f76e28] shrink-0" />
+                <span className="hidden sm:inline whitespace-nowrap">My Bookings</span>
+              </Link>
 
-              {/* Notifications Popover */}
-              <div className="relative hidden sm:block">
-                <button
-                  type="button"
-                  onClick={() => { setShowNotifications(!showNotifications); setShowCityModal(false); }}
-                  className="relative p-2 rounded-lg hover:bg-orange-50 text-stone-600 hover:text-[#f76e28] transition-colors cursor-pointer"
-                  title="Notifications"
-                >
-                  <Bell size={17} />
-                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#f76e28]"></span>
-                </button>
+              {/* 5. Sign In / Account Area (includes Notifications inside dropdown) */}
+              <div ref={accountMenuRef} className="relative">
+                {ssoUser ? (
+                  <button
+                    type="button"
+                    onClick={() => { setShowAccountMenu(!showAccountMenu); setShowCityModal(false); }}
+                    className="flex items-center gap-2 px-2.5 sm:px-3 h-9 rounded-full bg-[#fff8f3] border border-[#f76e28]/30 text-xs font-semibold text-[#252525] cursor-pointer"
+                  >
+                    <span className="w-5 h-5 rounded-full bg-[#f76e28] text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                      {ssoUser.full_name?.charAt(0)?.toUpperCase() || 'U'}
+                    </span>
+                    <span className="hidden sm:inline max-w-[90px] truncate">{ssoUser.full_name}</span>
+                    <ChevronDown size={12} className="text-[#858585]" />
+                  </button>
+                ) : (
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setShowAuthModal(true)}
+                      className="px-3.5 sm:px-4 h-9 rounded-full bg-[#f76e28] hover:bg-[#de5713] text-white font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      Sign In
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setShowAccountMenu(!showAccountMenu); setShowCityModal(false); }}
+                      className="hidden sm:flex items-center justify-center w-8 h-9 rounded-full hover:bg-[#FAFAFA] text-[#858585] hover:text-[#252525] cursor-pointer relative"
+                      aria-label="Account notifications"
+                      title="Account & Alerts"
+                    >
+                      <User size={16} strokeWidth={1.75} />
+                    </button>
+                  </div>
+                )}
 
-                {showNotifications && (
-                  <div className="absolute right-0 top-full mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-stone-200 p-4 z-50 animate-fadeIn">
-                    <div className="flex items-center justify-between pb-2.5 border-b border-stone-100 mb-2.5">
-                      <span className="text-xs font-black uppercase tracking-wider text-stone-900">Live Alerts</span>
-                      <button onClick={() => setShowNotifications(false)} className="text-stone-400 hover:text-stone-700 cursor-pointer">
-                        <X size={14} />
-                      </button>
-                    </div>
-                    <div className="space-y-2">
+                {/* Account & Notifications Popover */}
+                {showAccountMenu && (
+                  <div className="absolute right-0 top-full mt-2 w-72 sm:w-80 bg-white rounded-2xl shadow-lg border border-[#EEEEEE] p-3.5 z-50">
+                    {ssoUser ? (
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#EEEEEE]">
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-[#252525] truncate">{ssoUser.full_name}</p>
+                          <p className="text-[11px] text-[#858585] truncate">{ssoUser.email}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => { setShowAccountMenu(false); handleLogout(); }}
+                          className="inline-flex items-center gap-1 text-xs font-medium text-rose-600 hover:underline cursor-pointer shrink-0"
+                        >
+                          <LogOut size={13} />
+                          <span>Sign Out</span>
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="pb-3 mb-3 border-b border-[#EEEEEE] flex items-center justify-between">
+                        <span className="text-xs font-semibold text-[#252525]">Account &amp; Alerts</span>
+                        <button
+                          type="button"
+                          onClick={() => { setShowAccountMenu(false); setShowAuthModal(true); }}
+                          className="text-xs font-semibold text-[#f76e28] hover:underline cursor-pointer"
+                        >
+                          Sign In →
+                        </button>
+                      </div>
+                    )}
+
+                    <div className="space-y-1.5">
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#858585] px-1">
+                        <Bell size={12} className="text-[#f76e28]" />
+                        <span>Notifications</span>
+                      </div>
                       {NOTIFICATIONS_LIST.map((n) => (
                         <Link
                           key={n.id}
                           to={n.link}
-                          onClick={() => setShowNotifications(false)}
-                          className="block p-2.5 rounded-xl bg-[#fdfaf6] hover:bg-orange-50 transition-colors border border-stone-100"
+                          onClick={() => setShowAccountMenu(false)}
+                          className="block p-2.5 rounded-xl bg-[#FAFAFA] hover:bg-[#fff8f3] transition-colors border border-[#EEEEEE]"
                         >
-                          <p className="text-xs font-bold text-stone-800">{n.title}</p>
-                          <span className="text-[10px] text-[#f76e28] font-semibold">{n.time}</span>
+                          <p className="text-xs font-medium text-[#252525]">{n.title}</p>
+                          <span className="text-[10px] text-[#f76e28] font-medium">{n.time}</span>
                         </Link>
                       ))}
                     </div>
                   </div>
                 )}
               </div>
-
-              {/* Currency Selector */}
-              <div className="relative hidden xl:block">
-                <select
-                  value={currency}
-                  onChange={(e) => setCurrency(e.target.value)}
-                  className="appearance-none bg-[#fdfaf6] border border-stone-200 text-stone-700 font-semibold py-1.5 pl-2.5 pr-6 rounded-lg hover:border-[#f76e28] transition-colors focus:outline-none cursor-pointer text-xs"
-                >
-                  {Object.keys(EXCHANGE_RATES).map(curr => (
-                    <option key={curr} value={curr}>
-                      {EXCHANGE_RATES[curr].symbol} {curr}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown size={12} className="absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none" />
-              </div>
-
-              {/* My Bookings */}
-              <Link
-                to="/tickets/my-tickets"
-                className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-orange-50 text-xs font-semibold text-stone-700 hover:text-[#f76e28] transition-all"
-              >
-                <Ticket size={14} className="text-[#f76e28]" />
-                <span>My Bookings</span>
-              </Link>
-
-              {/* Sign In / Profile */}
-              {ssoUser ? (
-                <div className="flex items-center gap-2 bg-orange-50 px-2.5 sm:px-3 py-1.5 rounded-lg border border-orange-200">
-                  <div className="w-5 h-5 rounded-full bg-[#f76e28] flex items-center justify-center text-[10px] font-black text-white">
-                    {ssoUser.full_name?.charAt(0)?.toUpperCase() || 'U'}
-                  </div>
-                  <span className="hidden sm:inline text-xs font-bold text-stone-800 max-w-[90px] truncate">{ssoUser.full_name}</span>
-                  <button
-                    onClick={handleLogout}
-                    className="text-stone-400 hover:text-rose-600 transition-colors p-0.5 cursor-pointer"
-                    title="Sign Out"
-                  >
-                    <LogOut size={13} />
-                  </button>
-                </div>
-              ) : (
-                <button
-                  onClick={() => setShowAuthModal(true)}
-                  className="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-[#f76e28] hover:bg-[#de5713] text-white font-bold text-xs shadow-xs transition-all cursor-pointer"
-                >
-                  Sign in
-                </button>
-              )}
-
-              {/* Menu icon */}
-              <button
-                type="button"
-                onClick={() => setShowMobileDrawer(true)}
-                className="p-1.5 text-stone-700 hover:text-[#f76e28] hover:bg-orange-50 rounded-lg transition-colors cursor-pointer"
-                title="Menu & Categories"
-              >
-                <Menu size={20} />
-              </button>
             </div>
           </div>
 
-          {/* Mobile Search Bar */}
-          <form onSubmit={handleSearchSubmit} className="md:hidden pb-3">
-            <div className="relative text-stone-700">
-              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#f76e28] pointer-events-none" />
+          {/* Mobile Search Bar (Separate Row on Mobile < md) */}
+          <form onSubmit={handleSearchSubmit} className="md:hidden px-3.5 pb-2.5">
+            <div className="flex items-center h-10 rounded-full bg-[#FAFAFA] border border-[#EEEEEE] focus-within:bg-white focus-within:border-[#f76e28] pl-3.5 pr-1">
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search movies, trains, flights, events..."
-                className="w-full pl-9 pr-4 py-2 bg-[#fdfaf6] border border-stone-200 focus:border-[#f76e28] rounded-xl text-xs focus:outline-none text-stone-900"
+                placeholder="Search movies, events, experiences and more..."
+                className="bg-transparent text-xs text-[#252525] placeholder-[#858585] w-full focus:outline-none pr-2"
               />
+              <button
+                type="submit"
+                aria-label="Search"
+                className="w-8 h-8 rounded-full bg-[#f76e28] text-white flex items-center justify-center shrink-0 cursor-pointer"
+              >
+                <Search size={14} />
+              </button>
             </div>
           </form>
         </div>
-      </nav>
 
-      {/* Slide-out Quick Menu Drawer */}
-      {showMobileDrawer && (
-        <div className="fixed inset-0 z-[100] flex justify-end bg-stone-900/40 backdrop-blur-xs animate-fadeIn">
-          <div className="w-full max-w-xs bg-white h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
-            <div>
-              <div className="flex items-center justify-between pb-4 border-b border-stone-100">
-                <span className="text-sm font-black text-stone-900 uppercase tracking-wider">GoMo tickets and Travels</span>
-                <button onClick={() => setShowMobileDrawer(false)} className="p-1.5 text-stone-400 hover:text-stone-700 cursor-pointer">
-                  <X size={18} />
-                </button>
-              </div>
-
-              <div className="mt-5 space-y-2">
-                <p className="text-[10px] font-black uppercase tracking-wider text-stone-400 px-2">Booking Categories</p>
-                {[
-                  { label: 'Movies & Cinemas', path: '/tickets/movies', icon: Film, badge: 'NOW SHOWING' },
-                  { label: 'Train Tickets (IRCTC)', path: '/tickets/trains', icon: Train, badge: 'IRCTC' },
-                  { label: 'Flight Tickets', path: '/tickets/flights', icon: Plane, badge: 'COMPARE' },
-                  { label: 'Bus Tickets', path: '/tickets/buses', icon: Bus, badge: 'VOLVO AC' },
-                  { label: 'Concerts & Festivals', path: '/tickets/concerts', icon: Music, badge: 'LIVE' },
-                  { label: 'Stand-up Comedy', path: '/tickets/comedy', icon: Mic, badge: 'CLUBS' },
-                ].map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <Link
-                      key={item.path}
-                      to={item.path}
-                      onClick={() => setShowMobileDrawer(false)}
-                      className="flex items-center justify-between p-3 rounded-xl hover:bg-orange-50 text-stone-800 hover:text-[#f76e28] transition-colors font-semibold text-xs"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <Icon size={16} className="text-[#f76e28]" />
-                        {item.label}
-                      </span>
-                      <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-orange-50 text-[#f76e28] border border-orange-200">{item.badge}</span>
-                    </Link>
-                  );
-                })}
-              </div>
-
-              <div className="mt-6 pt-5 border-t border-stone-100 space-y-2">
-                <p className="text-[10px] font-black uppercase tracking-wider text-stone-400 px-2">Account & Partners</p>
-                <Link to="/tickets/my-tickets" onClick={() => setShowMobileDrawer(false)} className="flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-orange-50 text-xs font-semibold text-stone-700">
-                  <Ticket size={15} className="text-[#f76e28]" /> My Bookings & QR Passes
-                </Link>
-                <Link to="/tickets/owner" onClick={() => setShowMobileDrawer(false)} className="flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-orange-50 text-xs font-semibold text-stone-700">
-                  <Sparkles size={15} className="text-[#f76e28]" /> ListYourShow / Theatre Portal
-                </Link>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-stone-100 text-[11px] text-stone-500">
-              Need help? 24x7 GoMo Concierge Support
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Persistent Primary Booking & Live Experiences Strip Across All Tickets Pages */}
-      <div className="bg-[#fdfaf6] border-b border-stone-200/80 py-3 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3">
-          {/* Primary Booking */}
-          <div className="lg:col-span-8 bg-white rounded-2xl p-3 sm:p-4 border border-stone-200 shadow-2xs">
-            <span className="text-[10px] font-black uppercase tracking-widest text-[#f76e28] block mb-2">
-              Primary Booking
-            </span>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              {[
-                { id: 'movies', label: 'Movies', desc: 'IMAX, 4DX & Dolby Atmos', Icon: Clapperboard, path: '/tickets/movies', active: isMoviesRoute },
-                { id: 'buses', label: 'Bus Tickets', desc: 'AC Sleepers & Volvo Coaches', Icon: Bus, path: '/tickets/buses', active: isBusesRoute },
-                { id: 'trains', label: 'Train Tickets', desc: 'IRCTC Rail & PNR Status', Icon: Train, path: '/tickets/trains', active: isTrainsRoute },
-                { id: 'flights', label: 'Flight Tickets', desc: 'Compare Domestic & Global', Icon: Plane, path: '/tickets/flights', active: isFlightsRoute }
-              ].map(({ id, label, desc, Icon, path, active }) => (
+        {/* ROW 2: Secondary Category Navigation + Back to GoMo Deals */}
+        <div className="bg-white">
+          <div className="max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 xl:px-10 h-11 sm:h-12 flex items-center justify-between gap-4">
+            {/* Horizontally Scrollable Category Links */}
+            <nav
+              aria-label="Tickets & Experiences Navigation"
+              className="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar h-full"
+            >
+              {SECONDARY_LINKS.map((item) => (
                 <Link
-                  key={id}
-                  to={path}
-                  className={`p-2.5 sm:p-3 rounded-xl border transition-all group flex flex-col items-start gap-1.5 ${
-                    active
-                      ? 'bg-orange-50/90 border-[#f76e28] shadow-xs'
-                      : 'bg-[#fdfaf6] hover:bg-orange-50/60 border-stone-200 hover:border-[#f76e28]'
+                  key={item.label}
+                  to={item.path}
+                  className={`h-full inline-flex items-center text-xs sm:text-[13.5px] whitespace-nowrap transition-colors border-b-2 ${
+                    item.active
+                      ? 'text-[#f76e28] font-semibold border-[#f76e28]'
+                      : 'text-[#252525] hover:text-[#f76e28] font-medium border-transparent'
                   }`}
                 >
-                  <div className={`w-8 h-8 rounded-lg border flex items-center justify-center transition-colors ${
-                    active
-                      ? 'bg-[#f76e28] border-[#f76e28] text-white'
-                      : 'bg-white border-orange-200 text-[#f76e28] group-hover:bg-[#f76e28] group-hover:text-white'
-                  }`}>
-                    <Icon size={16} />
-                  </div>
-                  <div className="min-w-0 w-full">
-                    <span className={`font-black text-xs sm:text-sm block truncate ${active ? 'text-[#de5713]' : 'text-stone-900 group-hover:text-[#f76e28]'}`}>
-                      {label}
-                    </span>
-                    <span className="text-[10px] text-stone-500 line-clamp-1">{desc}</span>
-                  </div>
+                  {item.label}
                 </Link>
               ))}
-            </div>
-          </div>
+            </nav>
 
-          {/* Live Experiences */}
-          <div className="lg:col-span-4 bg-white rounded-2xl p-3 sm:p-4 border border-stone-200 shadow-2xs">
-            <span className="text-[10px] font-black uppercase tracking-widest text-stone-500 block mb-2">
-              Live Experiences
-            </span>
-            <div className="grid grid-cols-2 lg:grid-cols-1 gap-2">
-              {[
-                { id: 'concerts', label: 'Live Concerts', desc: 'Stadium tours & festivals', Icon: Music, path: '/tickets/concerts', active: isConcertsRoute },
-                { id: 'comedy', label: 'Stand-up Comedy', desc: 'Live comedy clubs & specials', Icon: Mic, path: '/tickets/comedy', active: isComedyRoute }
-              ].map(({ id, label, desc, Icon, path, active }) => (
-                <Link
-                  key={id}
-                  to={path}
-                  className={`p-2.5 rounded-xl border transition-all group flex items-center justify-between gap-2.5 ${
-                    active
-                      ? 'bg-orange-50/90 border-[#f76e28] shadow-xs'
-                      : 'bg-[#fdfaf6] hover:bg-orange-50/60 border-stone-200 hover:border-[#f76e28]'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                      active ? 'bg-[#f76e28] text-white' : 'bg-orange-50 text-[#f76e28]'
-                    }`}>
-                      <Icon size={15} />
-                    </div>
-                    <div className="min-w-0">
-                      <span className={`font-black text-xs block truncate ${active ? 'text-[#de5713]' : 'text-stone-900 group-hover:text-[#f76e28]'}`}>
-                        {label}
-                      </span>
-                      <span className="text-[10px] text-stone-500 block truncate">{desc}</span>
-                    </div>
-                  </div>
-                  <ChevronRight size={14} className={`shrink-0 ${active ? 'text-[#f76e28]' : 'text-stone-400 group-hover:text-[#f76e28]'}`} />
-                </Link>
-              ))}
-            </div>
+            {/* Visible Back to GoMo Deals Link on Right */}
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#252525] hover:text-[#f76e28] transition-colors shrink-0 whitespace-nowrap"
+            >
+              <ArrowLeft size={14} className="text-[#f76e28]" />
+              <span className="hidden xs:inline">Back to GoMo Deals</span>
+              <span className="xs:hidden">GoMo Deals</span>
+            </Link>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Main Content Viewport */}
       <main className="flex-1">

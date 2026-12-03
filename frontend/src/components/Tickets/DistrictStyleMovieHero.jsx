@@ -61,7 +61,7 @@ export default function DistrictStyleMovieHero({ selectedCity = 'Coimbatore', mo
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative rounded-[28px] overflow-hidden border border-orange-200/90 bg-white shadow-[0_24px_60px_-18px_rgba(247,110,40,0.2)]">
-            {/* Ambient Blurred Backdrop Layer (Warm Light Frost Blend — Zero Black Theme) */}
+            {/* Ambient Trailer Video + Blurred Backdrop Layer */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
               <AnimatePresence mode="wait">
                 <motion.img
@@ -79,13 +79,23 @@ export default function DistrictStyleMovieHero({ selectedCity = 'Coimbatore', mo
                   }}
                 />
               </AnimatePresence>
-              <div className="absolute inset-0 bg-gradient-to-br from-[#fffaf5]/92 via-[#fff4e9]/84 to-[#ffe5cf]/90" />
+              {activeMovie.trailer_url && (
+                <iframe
+                  key={activeMovie.id + '-trailer-bg'}
+                  src={`https://www.youtube.com/embed/${activeMovie.trailer_url}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&showinfo=0&iv_load_policy=3&disablekb=1&fs=0`}
+                  title={`${activeMovie.title} Trailer`}
+                  allow="autoplay; encrypted-media"
+                  style={{ width: 'max(100%, 900px)', aspectRatio: '16 / 9', minHeight: '100%' }}
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-110 opacity-60 pointer-events-none"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-br from-[#fffaf5]/88 via-[#fff4e9]/75 to-[#ffe5cf]/82" />
               <div className="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-[#f76e28]/12 blur-3xl" />
               <div className="absolute -left-20 -bottom-24 w-72 h-72 rounded-full bg-amber-300/20 blur-3xl" />
             </div>
 
             {/* Spotlight Content Grid */}
-            <div className="relative z-10 px-6 sm:px-10 lg:px-14 py-8 sm:py-10 min-h-[420px] sm:min-h-[470px] flex items-center overflow-hidden">
+            <div className="relative z-10 px-6 sm:px-10 lg:px-14 py-10 sm:py-12 min-h-[460px] sm:min-h-[540px] lg:min-h-[580px] flex items-center overflow-hidden">
               <AnimatePresence mode="wait" custom={direction}>
                 <motion.div
                   key={activeMovie.id}
@@ -228,24 +238,6 @@ export default function DistrictStyleMovieHero({ selectedCity = 'Coimbatore', mo
                 </motion.div>
               </AnimatePresence>
             </div>
-
-            {/* Subtle Edge Arrow Navigation */}
-            <button
-              type="button"
-              onClick={handlePrev}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white border border-stone-200 hover:border-[#f76e28] text-stone-800 hover:text-[#f76e28] flex items-center justify-center shadow-md z-20 cursor-pointer transition-all"
-              aria-label="Previous spotlight movie"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white border border-stone-200 hover:border-[#f76e28] text-stone-800 hover:text-[#f76e28] flex items-center justify-center shadow-md z-20 cursor-pointer transition-all"
-              aria-label="Next spotlight movie"
-            >
-              <ChevronRight size={20} />
-            </button>
           </div>
         </div>
       </section>

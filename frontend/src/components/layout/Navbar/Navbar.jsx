@@ -29,11 +29,11 @@ const Navbar = () => {
 
     return (
         <header
-            className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-md ${
+            className={`fixed top-0 left-0 w-full z-50 transition-colors duration-200 bg-white ${
                 scrolledPastHero
-                    ? 'shadow-sm border-b border-stone-200'
-                    : 'border-b border-stone-100'
-            } text-stone-900`}
+                    ? 'shadow-[0_2px_12px_rgba(0,0,0,0.04)] border-b border-[#EEEEEE]'
+                    : 'border-b border-[#EEEEEE]'
+            } text-[#252525]`}
         >
             <NavMain isTransparent={false} isHome={isHome} />
         </header>
