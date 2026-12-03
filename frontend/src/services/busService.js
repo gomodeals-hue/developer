@@ -1,4 +1,5 @@
 import { api } from './api';
+import { rapidTravelApi } from '../config/ticketApi';
 
 export const busService = {
   /**
@@ -19,8 +20,26 @@ export const busService = {
    */
   async searchTrips(params = {}) {
     try {
-      const res = await api.get('/buses/search', { params });
-      return res.data;
+      const [backendRes, rapidTrips] = await Promise.allSettled([
+        api.get('/buses/search', { params }),
+        rapidTravelApi.searchBuses({
+          fromCity: params.from,
+          toCity: params.to,
+          date: params.date
+        })
+      ]);
+
+      const localTrips =
+        backendRes.status === 'fulfilled' && Array.isArray(backendRes.value?.data?.trips)
+          ? backendRes.value.data.trips
+          : [];
+      const liveRapidTrips =
+        rapidTrips.status === 'fulfilled' && Array.isArray(rapidTrips.value)
+          ? rapidTrips.value
+          : [];
+
+      const merged = [...liveRapidTrips, ...localTrips];
+      return { success: true, trips: merged, count: merged.length };
     } catch (err) {
       console.error('[BusService] Failed to search bus trips:', err);
       return { success: false, trips: [], count: 0 };

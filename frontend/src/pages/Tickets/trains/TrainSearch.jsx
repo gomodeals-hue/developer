@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -8,6 +8,7 @@ import {
   ArrowLeft, Compass, Percent, Copy, BookOpen, RefreshCw, Activity
 } from 'lucide-react';
 import { MOCK_TRAINS, saveBookingRecord } from '../../../data/mockTicketData';
+import { rapidTravelApi } from '../../../config/ticketApi';
 import { useToast } from '../../../context/ToastContext';
 import { useCurrency } from '../../../context/CurrencyContext';
 
@@ -83,6 +84,17 @@ export default function TrainSearch() {
   const [pnrInput, setPnrInput] = useState('4512890341');
   const [pnrResult, setPnrResult] = useState(null);
   const [copiedCode, setCopiedCode] = useState(null);
+  const [liveTrains, setLiveTrains] = useState([]);
+
+  useEffect(() => {
+    let active = true;
+    rapidTravelApi.searchTrains({ fromCity, toCity, journeyDate }).then((res) => {
+      if (active && Array.isArray(res) && res.length > 0) {
+        setLiveTrains(res);
+      }
+    });
+    return () => { active = false; };
+  }, [fromCity, toCity, journeyDate]);
 
   // Booking Modal States
   const [selectedTrainForBooking, setSelectedTrainForBooking] = useState(null);
@@ -136,7 +148,8 @@ export default function TrainSearch() {
   };
 
   const filteredTrains = useMemo(() => {
-    return MOCK_TRAINS.filter(train => {
+    const allTrains = [...liveTrains, ...MOCK_TRAINS];
+    return allTrains.filter(train => {
       const qFrom = fromCity.trim().toLowerCase();
       const qTo = toCity.trim().toLowerCase();
       const matchFrom = !qFrom || train.from_city.toLowerCase().includes(qFrom) || train.from_station.toLowerCase().includes(qFrom);
@@ -145,7 +158,7 @@ export default function TrainSearch() {
       const matchAvail = !availableSeatsOnly || train.classes.some(c => c.statusType === 'avail');
       return (matchFrom || matchTo) && matchClass && matchAvail;
     });
-  }, [fromCity, toCity, selectedClass, availableSeatsOnly]);
+  }, [liveTrains, fromCity, toCity, selectedClass, availableSeatsOnly]);
 
   const handleConfirmTrainBooking = (e) => {
     e.preventDefault();

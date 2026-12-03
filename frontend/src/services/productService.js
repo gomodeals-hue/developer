@@ -233,11 +233,186 @@ const dedupedProducts = rawCombinedProducts.filter(p => {
 
 let catalogProducts = enrichProducts(dedupedProducts);
 
+// External Products API Integration:
+// 1. Kolzsticks/Free-Ecommerce-Products-Api
+// 2. public-apis (DummyJSON & FakeStoreAPI)
+const KOLZSTICKS_PRODUCTS_URL = 'https://kolzsticks.github.io/Free-Ecommerce-Products-Api/main/products.json';
+const DUMMYJSON_PRODUCTS_URL = 'https://dummyjson.com/products?limit=60';
+const FAKESTORE_PRODUCTS_URL = 'https://fakestoreapi.com/products';
+
+const mapExternalCategory = (rawCat = '', rawSub = '') => {
+  const combined = `${rawCat} ${rawSub}`.toLowerCase();
+  if (combined.includes('beauty') || combined.includes('skin') || combined.includes('hair') || combined.includes('fragrance') || combined.includes('cosmetic')) return 'beauty';
+  if (combined.includes('electronic') || combined.includes('laptop') || combined.includes('smartphone') || combined.includes('phone') || combined.includes('audio') || combined.includes('camera') || combined.includes('tech')) return 'electronics';
+  if (combined.includes('shoe') || combined.includes('sneaker') || combined.includes('footwear')) return 'footwear';
+  if (combined.includes('jewel') || combined.includes('watch') || combined.includes('ring')) return 'jewellery';
+  if (combined.includes('women') || combined.includes('dress') || combined.includes('top')) return 'clothing';
+  if (combined.includes('men') || combined.includes('shirt') || combined.includes('apparel') || combined.includes('cloth')) return 'clothing';
+  if (combined.includes('home') || combined.includes('kitchen') || combined.includes('furniture') || combined.includes('decor')) return 'home-living';
+  if (combined.includes('grocer') || combined.includes('food') || combined.includes('health') || combined.includes('fitness')) return 'healthy-foods';
+  if (combined.includes('pet')) return 'pet-accessories';
+  return 'accessories';
+};
+
+const normalizeKolzsticksProduct = (p) => {
+  const usd = Number(p.priceCents || 1999) / 100;
+  const price = Math.max(199, Math.round(usd * 84));
+  const mrp = Math.round(price * 1.25);
+  const catSlug = mapExternalCategory(p.category, p.subCategory);
+  return {
+    id: `ext_kolz_${p.id}`,
+    product_id: `ext_kolz_${p.id}`,
+    name: p.name,
+    title: p.name,
+    brand: p.subCategory || 'GoMo Global',
+    category: catSlug,
+    category_name: p.category || catSlug,
+    subcategory: (p.subCategory || catSlug).toLowerCase().replace(/\s+/g, '-'),
+    department: catSlug,
+    gender: 'unisex',
+    section: catSlug,
+    price,
+    mrp,
+    original_price: mrp,
+    discount_percentage: 20,
+    stock_quantity: 28,
+    stock: 28,
+    in_stock: true,
+    is_active: true,
+    rating: Number(p.rating?.stars || 4.4),
+    rating_count: Number(p.rating?.count || 45),
+    reviews_count: Number(p.rating?.count || 45),
+    thumbnail: p.image,
+    image: p.image,
+    images: [p.image].filter(Boolean),
+    tags: Array.isArray(p.keywords) ? p.keywords : [catSlug],
+    description: p.description || `${p.name} — imported from Global Partner Catalog.`,
+    source: 'kolzsticks-api'
+  };
+};
+
+const normalizeDummyJsonProduct = (p) => {
+  const price = Math.max(149, Math.round(Number(p.price || 15) * 84));
+  const discount = Math.min(60, Math.max(5, Math.round(Number(p.discountPercentage || 15))));
+  const mrp = Math.round(price / (1 - discount / 100));
+  const catSlug = mapExternalCategory(p.category, p.title);
+  const imgs = Array.isArray(p.images) && p.images.length > 0 ? p.images : [p.thumbnail].filter(Boolean);
+  return {
+    id: `ext_dj_${p.id}`,
+    product_id: `ext_dj_${p.id}`,
+    name: p.title,
+    title: p.title,
+    brand: p.brand || 'GoMo Global',
+    category: catSlug,
+    category_name: p.category || catSlug,
+    subcategory: (p.category || catSlug).toLowerCase().replace(/\s+/g, '-'),
+    department: catSlug,
+    gender: (p.category || '').includes('women') ? 'women' : (p.category || '').includes('men') ? 'men' : 'unisex',
+    section: catSlug,
+    price,
+    mrp,
+    original_price: mrp,
+    discount_percentage: discount,
+    stock_quantity: Number(p.stock ?? 20),
+    stock: Number(p.stock ?? 20),
+    in_stock: Number(p.stock ?? 20) > 0,
+    is_active: true,
+    rating: Number(p.rating || 4.3),
+    rating_count: Array.isArray(p.reviews) ? p.reviews.length * 14 + 25 : 42,
+    reviews_count: Array.isArray(p.reviews) ? p.reviews.length * 14 + 25 : 42,
+    thumbnail: p.thumbnail || imgs[0],
+    image: p.thumbnail || imgs[0],
+    images: imgs,
+    tags: Array.isArray(p.tags) ? p.tags : [catSlug],
+    description: p.description || `${p.title} — verified global catalog item.`,
+    source: 'dummyjson-api'
+  };
+};
+
+const normalizeFakeStoreProduct = (p) => {
+  const price = Math.max(199, Math.round(Number(p.price || 20) * 84));
+  const mrp = Math.round(price * 1.25);
+  const catSlug = mapExternalCategory(p.category, p.title);
+  return {
+    id: `ext_fs_${p.id}`,
+    product_id: `ext_fs_${p.id}`,
+    name: p.title,
+    title: p.title,
+    brand: 'GoMo Select',
+    category: catSlug,
+    category_name: p.category || catSlug,
+    subcategory: (p.category || catSlug).toLowerCase().replace(/\s+/g, '-'),
+    department: catSlug,
+    gender: (p.category || '').includes('women') ? 'women' : (p.category || '').includes('men') ? 'men' : 'unisex',
+    section: catSlug,
+    price,
+    mrp,
+    original_price: mrp,
+    discount_percentage: 20,
+    stock_quantity: 24,
+    stock: 24,
+    in_stock: true,
+    is_active: true,
+    rating: Number(p.rating?.rate || 4.2),
+    rating_count: Number(p.rating?.count || 60),
+    reviews_count: Number(p.rating?.count || 60),
+    thumbnail: p.image,
+    image: p.image,
+    images: [p.image].filter(Boolean),
+    tags: [catSlug, p.category].filter(Boolean),
+    description: p.description || `${p.title} — curated global product.`,
+    source: 'fakestore-api'
+  };
+};
+
+let externalProductsLoaded = false;
+let externalProductsPromise = null;
+
+async function ensureExternalProductsLoaded() {
+  if (externalProductsLoaded) return;
+  if (!externalProductsPromise) {
+    externalProductsPromise = (async () => {
+      try {
+        const [kolzRes, djRes, fsRes] = await Promise.allSettled([
+          fetch(KOLZSTICKS_PRODUCTS_URL).then((r) => (r.ok ? r.json() : [])),
+          fetch(DUMMYJSON_PRODUCTS_URL).then((r) => (r.ok ? r.json() : { products: [] })),
+          fetch(FAKESTORE_PRODUCTS_URL).then((r) => (r.ok ? r.json() : []))
+        ]);
+
+        const externalRaw = [];
+        if (kolzRes.status === 'fulfilled' && Array.isArray(kolzRes.value)) {
+          externalRaw.push(...kolzRes.value.map(normalizeKolzsticksProduct));
+        }
+        if (djRes.status === 'fulfilled' && Array.isArray(djRes.value?.products)) {
+          externalRaw.push(...djRes.value.products.map(normalizeDummyJsonProduct));
+        }
+        if (fsRes.status === 'fulfilled' && Array.isArray(fsRes.value)) {
+          externalRaw.push(...fsRes.value.map(normalizeFakeStoreProduct));
+        }
+
+        if (externalRaw.length > 0) {
+          const existingIds = new Set(catalogProducts.map((p) => p.product_id || p.id));
+          const fresh = externalRaw.filter((p) => !existingIds.has(p.id));
+          if (fresh.length > 0) {
+            catalogProducts = [...catalogProducts, ...enrichProducts(fresh)];
+          }
+        }
+      } catch (err) {
+        console.warn('External products API load skipped:', err?.message);
+      } finally {
+        externalProductsLoaded = true;
+      }
+    })();
+  }
+  await externalProductsPromise;
+}
+
 export const productService = {
   /**
    * Get filtered, sorted, and paginated products list for the store
    */
   async getProducts(params = {}) {
+    await ensureExternalProductsLoaded();
     if (!API_CONFIG.USE_MOCK) {
       try {
         const res = await apiClient.get(API_CONFIG.ENDPOINTS.PRODUCTS.LIST, { params });
@@ -553,6 +728,7 @@ export const productService = {
    * Get details of a single product by ID
    */
   async getProductById(productId) {
+    await ensureExternalProductsLoaded();
     if (!API_CONFIG.USE_MOCK) {
       try {
         const res = await apiClient.get(API_CONFIG.ENDPOINTS.PRODUCTS.DETAIL(productId));
@@ -582,6 +758,7 @@ export const productService = {
    * Get related products based on category, tags, or occasion, excluding the current product
    */
   async getRelatedProducts(productId, limit = 4) {
+    await ensureExternalProductsLoaded();
     if (!API_CONFIG.USE_MOCK) {
       try {
         const res = await apiClient.get(`${API_CONFIG.ENDPOINTS.PRODUCTS.LIST}/related/${productId}`, { params: { limit } });

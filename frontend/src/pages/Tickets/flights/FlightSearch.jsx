@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -8,6 +8,7 @@ import {
   Percent, Copy, Hotel, Car, Smartphone, QrCode, SlidersHorizontal, Sparkles
 } from 'lucide-react';
 import { MOCK_FLIGHTS, saveBookingRecord } from '../../../data/mockTicketData';
+import { rapidTravelApi } from '../../../config/ticketApi';
 import { useToast } from '../../../context/ToastContext';
 import { useCurrency } from '../../../context/CurrencyContext';
 
@@ -88,6 +89,17 @@ export default function FlightSearch() {
   const [includeNearbyAirports, setIncludeNearbyAirports] = useState(false);
   const [sortBy, setSortBy] = useState('best'); // 'cheapest' | 'fastest' | 'best'
   const [selectedAirlineFilter, setSelectedAirlineFilter] = useState('ALL');
+  const [liveFlights, setLiveFlights] = useState([]);
+
+  useEffect(() => {
+    let active = true;
+    rapidTravelApi.searchFlights({ fromCode, toCode, departDate }).then((res) => {
+      if (active && Array.isArray(res) && res.length > 0) {
+        setLiveFlights(res);
+      }
+    });
+    return () => { active = false; };
+  }, [fromCode, toCode, departDate]);
   const [destTab, setDestTab] = useState('Domestic');
   const [everywhereFrom, setEverywhereFrom] = useState('Coimbatore');
   const [everywhereWhen, setEverywhereWhen] = useState('December 2026');
@@ -128,7 +140,8 @@ export default function FlightSearch() {
   };
 
   const filteredFlights = useMemo(() => {
-    let list = MOCK_FLIGHTS.filter(f => {
+    const allFlights = [...liveFlights, ...MOCK_FLIGHTS];
+    let list = allFlights.filter(f => {
       const matchRoute = (!fromCode || f.from_code === fromCode) && (!toCode || f.to_code === toCode);
       const matchLoose = !fromCode || f.from_code === fromCode || f.to_code === toCode;
       const matchDirect = !directOnly || f.isDirect;
@@ -146,7 +159,7 @@ export default function FlightSearch() {
       list = [...list].sort((a, b) => (a.isDirect ? -1 : 1) || a.price - b.price);
     }
     return list;
-  }, [fromCode, toCode, directOnly, baggage20Only, selectedAirlineFilter, sortBy]);
+  }, [liveFlights, fromCode, toCode, directOnly, baggage20Only, selectedAirlineFilter, sortBy]);
 
   const addonTotal = (addons.extraBaggage ? 950 : 0) + (addons.mealPack ? 450 : 0) + (addons.insurance ? 249 : 0) + (addons.airportTransfer ? 699 : 0);
 
