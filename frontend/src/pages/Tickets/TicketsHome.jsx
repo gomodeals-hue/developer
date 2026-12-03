@@ -13,7 +13,8 @@ import {
   MOCK_CITIES,
   toggleTicketWishlist,
   isTicketWishlisted,
-  fetchMoviesWithTrailers
+  fetchMoviesWithTrailers,
+  fetchImdbPopularMovies
 } from '../../data/mockTicketData';
 import { useCurrency } from '../../context/CurrencyContext';
 import { useToast } from '../../context/ToastContext';
@@ -43,11 +44,17 @@ export default function TicketsHome() {
 
   useEffect(() => {
     let active = true;
-    fetchMoviesWithTrailers(4).then((liveMovies) => {
-      if (active && liveMovies.length > 0) {
-        setMovies(liveMovies);
+    Promise.all([fetchMoviesWithTrailers(4), fetchImdbPopularMovies()]).then(
+      ([tmdbList, imdbList]) => {
+        if (!active) return;
+        const seen = new Set(tmdbList.map((m) => m.title.toLowerCase().trim()));
+        const extra = imdbList.filter((m) => !seen.has(m.title.toLowerCase().trim()));
+        const combined = [...tmdbList, ...extra];
+        if (combined.length > 0) {
+          setMovies(combined);
+        }
       }
-    });
+    );
     return () => { active = false; };
   }, []);
 

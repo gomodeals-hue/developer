@@ -1430,9 +1430,13 @@ export async function searchTmdbMovies(query) {
 
 export async function fetchTmdbMovieDetails(movieId) {
   if (!movieId) return null;
-  const rawId = String(movieId).startsWith('tmdb_')
-    ? String(movieId).replace('tmdb_', '')
-    : String(movieId);
+  const idStr = String(movieId);
+  if (idStr.startsWith('imdb_') || idStr.startsWith('tt')) {
+    return fetchImdbMovieDetails(idStr);
+  }
+  const rawId = idStr.startsWith('tmdb_')
+    ? idStr.replace('tmdb_', '')
+    : idStr;
 
   if (!/^\d+$/.test(rawId)) return null;
 
@@ -1484,4 +1488,95 @@ export async function fetchMoviesWithTrailers(limit = 5) {
     })
   );
   return [...enriched, ...movies.slice(limit)];
+}
+
+// =========================================================================
+// LIVE RAPIDAPI IMDb (imdb236.p.rapidapi.com) INTEGRATION
+// =========================================================================
+const IMDB_RAPIDAPI_HOST = 'imdb236.p.rapidapi.com';
+const IMDB_RAPIDAPI_KEY =
+  import.meta.env?.VITE_RAPIDAPI_KEY || '901a844993msh30104b3658f71a3p1e1f41jsnfaa6b483a1e6';
+
+function extractYoutubeId(url = '') {
+  if (!url || typeof url !== 'string') return '';
+  const match = url.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+  return match ? match[1] : '';
+}
+
+export function mapImdbMovie(m) {
+  if (!m || !m.id) return null;
+  const title = m.primaryTitle || m.originalTitle || 'Untitled';
+  const poster = m.primaryImage || m.thumbnails?.[2]?.url || m.thumbnails?.[0]?.url || '/images/action_poster_1780401266913.png';
+  const genres = Array.isArray(m.genres) && m.genres.length > 0 ? m.genres : ['Drama', 'Action'];
+  const lang = Array.isArray(m.spokenLanguages) && m.spokenLanguages[0] ? m.spokenLanguages[0] : 'English';
+  const votes = Number(m.numVotes || 1200);
+  const trailerId = extractYoutubeId(m.trailer || '');
+
+  const mapped = {
+    id: `imdb_${m.id}`,
+    imdb_id: m.id,
+    title,
+    genre: genres,
+    rating: Number((m.averageRating || 7.6).toFixed(1)),
+    votes: formatTmdbVotes(votes),
+    bookedCount: `${formatTmdbVotes(Math.max(150, Math.round(votes / 10)))}+ booked`,
+    duration: formatTmdbRuntime(m.runtimeMinutes),
+    certificate: m.contentRating || (m.isAdult ? 'A' : 'UA16+'),
+    release_date: m.releaseDate || `${m.startYear || 2026}-01-01`,
+    interested_count: formatTmdbVotes(Math.max(500, votes)),
+    description: m.description || 'Experience this IMDb trending release in theatres.',
+    synopsis: m.description || 'Experience this IMDb trending release in theatres.',
+    poster,
+    backdrop: poster,
+    trailer_url: trailerId,
+    languages: Array.from(new Set([lang, 'English', 'Hindi'])).slice(0, 4),
+    formats: ['2D', 'IMAX 2D', 'DOLBY ATMOS'],
+    is_promoted: votes > 10000,
+    is_popular: true,
+    language: lang,
+    is_active: true,
+    cast: [],
+    crew: [],
+    source: 'imdb-rapidapi'
+  };
+
+  tmdbMovieCache.set(mapped.id, mapped);
+  return mapped;
+}
+
+export async function fetchImdbPopularMovies() {
+  try {
+    const res = await fetch(`https://${IMDB_RAPIDAPI_HOST}/api/imdb/most-popular-movies`, {
+      headers: {
+        'x-rapidapi-key': IMDB_RAPIDAPI_KEY,
+        'x-rapidapi-host': IMDB_RAPIDAPI_HOST
+      }
+    });
+    if (!res.ok) throw new Error(`IMDb RapidAPI error ${res.status}`);
+    const data = await res.json();
+    const list = Array.isArray(data) ? data : [];
+    return list.filter((m) => m.primaryImage).slice(0, 20).map(mapImdbMovie).filter(Boolean);
+  } catch (err) {
+    console.warn('IMDb RapidAPI popular fetch failed:', err?.message);
+    return [];
+  }
+}
+
+export async function fetchImdbMovieDetails(movieId) {
+  if (!movieId) return null;
+  const rawId = String(movieId).replace(/^imdb_/, '');
+  const cached = tmdbMovieCache.get(`imdb_${rawId}`);
+  try {
+    const res = await fetch(`https://${IMDB_RAPIDAPI_HOST}/api/imdb/${encodeURIComponent(rawId)}`, {
+      headers: {
+        'x-rapidapi-key': IMDB_RAPIDAPI_KEY,
+        'x-rapidapi-host': IMDB_RAPIDAPI_HOST
+      }
+    });
+    if (!res.ok) return cached || null;
+    const data = await res.json();
+    return mapImdbMovie(data) || cached || null;
+  } catch {
+    return cached || null;
+  }
 }

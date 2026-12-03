@@ -23,7 +23,8 @@ import {
   isTicketWishlisted,
   fetchMoviesWithTrailers,
   fetchUpcomingMovies,
-  searchTmdbMovies
+  searchTmdbMovies,
+  fetchImdbPopularMovies
 } from '../../data/mockTicketData';
 
 const CATEGORIES_NAV = [
@@ -98,7 +99,13 @@ export default function MovieBookingSections({ showCategoryHub = true }) {
     let active = true;
     const loader = searchQuery.trim()
       ? searchTmdbMovies(searchQuery)
-      : fetchMoviesWithTrailers(5);
+      : Promise.all([fetchMoviesWithTrailers(5), fetchImdbPopularMovies()]).then(
+          ([tmdbList, imdbList]) => {
+            const seen = new Set(tmdbList.map((m) => m.title.toLowerCase().trim()));
+            const extra = imdbList.filter((m) => !seen.has(m.title.toLowerCase().trim()));
+            return [...tmdbList, ...extra];
+          }
+        );
 
     loader.then((liveMovies) => {
       if (!active) return;
