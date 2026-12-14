@@ -222,24 +222,27 @@ export default function FlightSearch() {
       {/* ===================================================================== */}
       {/* 2. SKYSCANNER-INSPIRED FLIGHT SEARCH HERO                             */}
       {/* ===================================================================== */}
-      <section className="bg-gradient-to-br from-[#ea580c] via-[#f76e28] to-[#de5713] text-white pt-8 pb-14 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <section className="bg-[#f76e28] text-white pt-10 sm:pt-12 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <img
             src="/images/tickets/flight-hero-bg.jpg"
-            alt=""
-            className="w-full h-full object-cover object-center opacity-42 brightness-105"
+            alt="Commercial jet flying over sunlit golden clouds"
+            className="w-full h-full object-cover object-[center_62%] saturate-[1.15]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#d84c0c]/72 via-[#f76e28]/60 to-[#de5713]/78" />
+          {/* Balanced warm theme blend: keeps plane & sunset clouds clear while ensuring white headline contrast */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#2f1608]/60 via-[#9b3d10]/32 to-[#f76e28]/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#2a1206]/45 via-transparent to-[#f76e28]/15" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#fdfaf6] via-[#fdfaf6]/70 to-transparent" />
         </div>
         <div className="max-w-[1440px] mx-auto relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-7">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold mb-3">
-              <Plane size={13} /> Compare Airlines • Direct Flights • Cheapest Month • Price Alerts
+          <div className="text-center max-w-3xl mx-auto mb-8">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-stone-950/30 backdrop-blur-md border border-white/30 text-xs font-bold text-white mb-3 shadow-xs">
+              <Plane size={13} className="text-orange-300" /> Compare Airlines • Direct Flights • Cheapest Month • Price Alerts
             </span>
-            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight text-white drop-shadow-[0_2px_12px_rgba(24,10,2,0.5)]">
               Compare &amp; Book Flights Worldwide
             </h1>
-            <p className="text-xs sm:text-sm text-orange-100 mt-2">
+            <p className="text-xs sm:text-sm text-orange-50 mt-2 font-medium drop-shadow-[0_1px_6px_rgba(24,10,2,0.55)]">
               Find the cheapest, fastest, and best value flights across domestic &amp; international routes with 0% convenience fee.
             </p>
           </div>
@@ -250,7 +253,7 @@ export default function FlightSearch() {
               e.preventDefault();
               resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
-            className="bg-white rounded-3xl p-5 sm:p-7 shadow-2xl border border-stone-200 text-stone-900 max-w-6xl mx-auto"
+            className="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-7 shadow-[0_24px_60px_-15px_rgba(120,45,10,0.28)] border border-orange-100 text-stone-900 max-w-6xl mx-auto"
           >
             {/* Booking Type Tabs: Round Trip | One Way | Multi-City */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-stone-200">

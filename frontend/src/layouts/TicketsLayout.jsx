@@ -46,13 +46,14 @@ export default function TicketsLayout() {
   const isHomeRoute = location.pathname === '/tickets' || location.pathname === '/tickets/';
   const isTrainsRoute = location.pathname.startsWith('/tickets/trains');
   const isFlightsRoute = location.pathname.startsWith('/tickets/flights');
-  const isBusesRoute = location.pathname.startsWith('/tickets/buses');
-  const isTravelRoute = isTrainsRoute || isFlightsRoute || isBusesRoute;
   const isConcertsRoute = location.pathname.startsWith('/tickets/concerts');
   const isComedyRoute = location.pathname.startsWith('/tickets/comedy');
-  const isExperiencesRoute = isConcertsRoute || isComedyRoute;
   const isMoviesRoute = location.pathname.startsWith('/tickets/movies') || location.pathname.startsWith('/tickets/movie/') || location.pathname.startsWith('/tickets/booking/');
-  const isEventsRoute = location.pathname.startsWith('/tickets/events') || location.pathname.startsWith('/tickets/event/');
+  const isEventsRoute =
+    location.pathname.startsWith('/tickets/events') ||
+    location.pathname.startsWith('/tickets/event/') ||
+    isConcertsRoute ||
+    isComedyRoute;
   const hasHeroTrailerNavbar =
     isHomeRoute ||
     location.pathname.startsWith('/tickets/movies') ||
@@ -136,9 +137,9 @@ export default function TicketsLayout() {
   const SECONDARY_LINKS = [
     { label: 'Home', path: '/tickets', active: isHomeRoute },
     { label: 'Movies', path: '/tickets/movies', active: isMoviesRoute },
-    { label: 'Events', path: '/tickets/events', active: isEventsRoute },
-    { label: 'Experiences', path: '/tickets/concerts', active: isExperiencesRoute },
-    { label: 'Travel', path: '/tickets/flights', active: isTravelRoute }
+    { label: 'Trains', path: '/tickets/trains', active: isTrainsRoute },
+    { label: 'Flights', path: '/tickets/flights', active: isFlightsRoute },
+    { label: 'Events', path: '/tickets/events', active: isEventsRoute }
   ];
 
   return (

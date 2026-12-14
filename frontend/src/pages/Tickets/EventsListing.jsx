@@ -111,11 +111,23 @@ export default function EventsListing({ defaultCategory = '' }) {
         </div>
       </div>
 
-      {/* Hero Section — Bright Copper Sulphate Blue */}
-      <section className="bg-gradient-to-br from-[#ea580c] via-[#f76e28] to-[#de5713] text-white py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+      {/* Hero Section — Concert Stage & Golden Sunset Theme Blend */}
+      <section className="relative overflow-hidden bg-[#f76e28] text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="absolute inset-0 pointer-events-none">
+          <img
+            src="/images/tickets/events-hero-bg.jpg"
+            alt="Open-air live music concert amphitheatre glowing with warm amber stage lights"
+            className="w-full h-full object-cover object-[center_58%] saturate-[1.12]"
+          />
+          {/* Balanced warm theme blend: preserves glowing stage spotlights on right while keeping left headline crisp */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#2c1507]/72 via-[#7a2f0c]/45 to-[#f76e28]/20" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#2e1508]/50 via-transparent to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#fdfaf6] via-[#fdfaf6]/65 to-transparent" />
+        </div>
+
+        <div className="max-w-[1440px] mx-auto relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-black uppercase tracking-wider text-orange-200 mb-3">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-stone-950/35 backdrop-blur-md border border-white/30 text-xs font-black uppercase tracking-wider text-orange-200 mb-3 shadow-xs">
               {isComedyMode ? <Mic size={13} /> : <Music size={13} />}
               {isComedyMode
                 ? 'Intimate Comedy Clubs & Auditorium Tours'
@@ -123,14 +135,14 @@ export default function EventsListing({ defaultCategory = '' }) {
                 ? 'Arena Headliners, Music Festivals & Symphonies'
                 : 'Verified GoMo Live Passes'}
             </span>
-            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight drop-shadow-[0_2px_12px_rgba(24,10,2,0.55)]">
               {isComedyMode
                 ? `Stand-Up Comedy Specials & Open Mics`
                 : isConcertsMode
                 ? `Live Music Concerts & Festival Passes`
                 : `Concerts, Stand-Up Comedy & Live Shows`}
             </h1>
-            <p className="text-xs sm:text-sm text-orange-100 mt-2 leading-relaxed">
+            <p className="text-xs sm:text-sm text-orange-50 mt-2 leading-relaxed font-medium drop-shadow-[0_1px_6px_rgba(24,10,2,0.55)]">
               {isComedyMode
                 ? 'Reserve Front-Row Cabaret tables, Club Seating, or Auditorium Stalls at top venues including The Comedy Theatre, The Music Academy, Medai & CODISSIA.'
                 : 'Book official Phase-1 & Phase-2 General Admission (GA), Super Fan Pit barricades, and VIP Elevated Deck passes with guaranteed QR entry.'}
@@ -138,7 +150,7 @@ export default function EventsListing({ defaultCategory = '' }) {
           </div>
 
           {/* Quick Search Input */}
-          <div className="w-full md:w-80 bg-white rounded-2xl p-2 shadow-xl text-stone-900">
+          <div className="w-full md:w-80 bg-white/95 backdrop-blur-md rounded-2xl p-2 shadow-[0_20px_50px_-15px_rgba(120,45,10,0.3)] border border-orange-100 text-stone-900">
             <div className="relative flex items-center">
               <Search size={16} className="absolute left-3 text-[#f76e28]" />
               <input

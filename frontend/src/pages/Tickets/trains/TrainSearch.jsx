@@ -222,23 +222,26 @@ export default function TrainSearch() {
       {/* ===================================================================== */}
       {/* 2. HERO SECTION + IRCTC-STYLE TRAIN SEARCH                            */}
       {/* ===================================================================== */}
-      <section className="bg-gradient-to-br from-[#ea580c] via-[#f76e28] to-[#de5713] text-white pt-8 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <section className="bg-[#f76e28] text-white pt-10 sm:pt-12 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <img
             src="/images/tickets/train-hero-bg.jpg"
-            alt=""
-            className="w-full h-full object-cover object-center opacity-40 brightness-105"
+            alt="High-speed express train crossing a sunlit scenic viaduct"
+            className="w-full h-full object-cover object-[center_58%] saturate-[1.12]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#d84c0c]/75 via-[#f76e28]/62 to-[#de5713]/78" />
+          {/* Balanced warm theme blend: keeps express train & sunlit valley clear while preserving headline contrast */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#2c1507]/62 via-[#8e370d]/32 to-[#f76e28]/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#281105]/40 via-transparent to-[#281105]/25" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#fdfaf6] via-[#fdfaf6]/70 to-transparent" />
         </div>
 
         <div className="max-w-[1440px] mx-auto relative z-10">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <span className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-xs border border-white/25 px-3.5 py-1 rounded-full text-xs font-bold">
+            <span className="inline-flex items-center gap-2 bg-stone-950/35 backdrop-blur-md border border-white/30 px-3.5 py-1 rounded-full text-xs font-bold text-white shadow-xs">
               <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
               IRCTC Authorized Partner • 0% UPI Payment Gateway Charges
             </span>
-            <span className="text-xs font-semibold text-orange-100 hidden sm:inline">
+            <span className="text-xs font-semibold text-orange-50 hidden sm:inline drop-shadow-[0_1px_6px_rgba(24,10,2,0.55)]">
               Vande Bharat • Shatabdi • Rajdhani • Superfast Express
             </span>
           </div>
@@ -247,17 +250,17 @@ export default function TrainSearch() {
             <motion.h1
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-tight"
+              className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-tight drop-shadow-[0_2px_12px_rgba(24,10,2,0.5)]"
             >
               Book <span className="text-orange-300">IRCTC Train Tickets</span> Online
             </motion.h1>
-            <p className="text-xs sm:text-sm text-orange-100 mt-2 font-medium">
+            <p className="text-xs sm:text-sm text-orange-50 mt-2 font-medium drop-shadow-[0_1px_6px_rgba(24,10,2,0.55)]">
               Check live PNR confirmation probability, quota-based seat availability, and reserve confirmed railway berths in seconds.
             </p>
           </div>
 
           {/* TRAIN SEARCH CARD */}
-          <form onSubmit={handleSearchSubmit} className="bg-white rounded-3xl p-5 sm:p-7 shadow-2xl border border-stone-200 text-stone-900 max-w-6xl mx-auto">
+          <form onSubmit={handleSearchSubmit} className="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-7 shadow-[0_24px_60px_-15px_rgba(120,45,10,0.28)] border border-orange-100 text-stone-900 max-w-6xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
               {/* FROM STATION */}
               <div className="md:col-span-3 bg-[#fdfaf6] border border-orange-200 rounded-xl p-3 hover:border-[#f76e28] transition-colors">
